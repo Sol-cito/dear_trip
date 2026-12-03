@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DearTripReplyV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "replyLocale", "headline", "replyBody", "signature", "coverMediaId", "mood", "storyFrames"],
+  "properties": {
+    "schemaVersion": {"type": "integer", "enum": [1]},
+    "replyLocale": {"type": "string", "enum": ["en", "ko", "es", "ja", "fr", "de", "pt-BR", "zh-CN"]},
+    "headline": {"type": "string"},
+    "replyBody": {"type": "string"},
+    "signature": {"type": "string"},
+    "coverMediaId": {"type": ["string", "null"]},
+    "mood": {"type": "string", "enum": ["calm", "warm", "nostalgic", "dreamy", "none"]},
+    "storyFrames": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["mediaId", "caption"], "properties": {"mediaId": {"type": "string"}, "caption": {"type": "string"}}}}
+  }
+}

@@ -1,0 +1,12 @@
+# Repository instructions for Codex
+
+Read `docs/product/MVP_SPEC.md`, `docs/product/ai_prompt.md`, `docs/product/reply.schema.json`, and the UI mockup before editing. If the handoff folder is placed elsewhere, locate these exact filenames. MVP_SPEC is authoritative over visual examples. Preserve existing repo instructions if merging.
+
+- Build in milestones, starting with a working offline vertical slice, not a speculative full-stack rewrite. Keep domain/data/UI separate, inject clock and adapters, and use typed contracts. Do not introduce ads, subscriptions, generated imagery, gallery scanning, login, trip planning, or cloud sync.
+- Use local storage and system media picker. Never upload before explicit consent. Never embed private Gemini API keys, service-account or receipt verification secrets in Flutter. Use Firebase AI Logic + App Check + Remote Config; no NestJS, MySQL, custom proxy, Firebase Auth, Firestore, Storage or Functions. Keep letter, media and reply in SQLite/app-private files except explicitly consented AI transfer. Do not log sensitive payloads. Do not claim zero provider retention.
+- Preserve user media and letters verbatim. No fabricated trip imagery or events. No watermark anywhere; standard save/share free. Premium unlock is per trip with platform-specific local checks and atomic local ledger; never claim server verification. Keep billing disabled until release gates pass.
+- All UI, errors, consent, notifications and semantics are localized; no hardcoded production strings. Use gen-l10n and complete ARB keys. Use accessible layouts and responsive text.
+- Prefer maintained dependencies with versions compatible with actual installed Flutter; read official docs, pin lockfiles, no fictional APIs. Do not install proprietary assets without verified licenses.
+- Write tests for state/clock/timezone, schema, consent, media bounds, storage, export and billing. Run flutter format/analyze/test, AI adapter/contract tests and native build checks when possible. Report what was actually run, failures and unresolved platform requirements. Do not pretend device/store tests ran.
+- Never enable live AI or live purchases until their production gates are met. Fake implementations only in dev/test, visibly marked. Never use a fake successful payment in production.
+- Keep implementation changes scoped, review git diff, do not overwrite existing user work, update README and record technical decisions. Ask only when a decision materially affects scope or security and cannot be resolved using spec defaults.
