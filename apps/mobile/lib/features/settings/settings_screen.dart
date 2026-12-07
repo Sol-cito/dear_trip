@@ -1,15 +1,18 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dear_trip/core/theme/dear_trip_theme.dart';
 import 'package:dear_trip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../notifications/notification_controls.dart';
+import '../trips/data/trip_providers.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
     final type = Theme.of(context).textTheme;
     return Scaffold(
@@ -57,6 +60,18 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 const NotificationControls(),
+                if (kDebugMode)
+                  SwitchListTile.adaptive(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.fiveMinuteOpeningTest),
+                    subtitle: Text(l.fiveMinuteOpeningTestHint),
+                    value: ref.watch(fiveMinuteOpeningTestProvider),
+                    onChanged:
+                        (value) =>
+                            ref
+                                .read(fiveMinuteOpeningTestProvider.notifier)
+                                .state = value,
+                  ),
                 Material(
                   color: DearTripColors.paper,
                   shape: RoundedRectangleBorder(

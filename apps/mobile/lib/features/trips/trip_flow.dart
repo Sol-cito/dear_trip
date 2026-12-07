@@ -580,8 +580,13 @@ class _LetterScreenState extends ConsumerState<LetterScreen>
     try {
       final now = ref.read(clockProvider).nowUtc();
       final unlock = ref
-          .read(tripDatesProvider)
-          .openingAtWritingTime(trip!.endDate.toUtc(), now, trip!.timezoneId);
+          .read(letterOpeningScheduleProvider)
+          .atSeal(
+            trip!.endDate.toUtc(),
+            now,
+            trip!.timezoneId,
+            testInFiveMinutes: ref.read(fiveMinuteOpeningTestProvider),
+          );
       if (unlock.isBefore(now)) {
         setState(() {
           sealing = false;

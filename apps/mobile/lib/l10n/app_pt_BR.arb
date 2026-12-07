@@ -161,5 +161,7 @@
   "notificationError": "Não foi possível atualizar os lembretes. Tente novamente.",
   "hideDestination": "Ocultar destino nas notificações",
   "openedLetter": "Sua carta está aberta",
-  "openedLetterNext": "Releia sua saudação. Adicionar memórias e receber respostas estará disponível em uma atualização futura."
+  "openedLetterNext": "Releia sua saudação. Adicionar memórias e receber respostas estará disponível em uma atualização futura.",
+  "fiveMinuteOpeningTest": "Teste de desenvolvimento · Abrir 5 minutos após selar",
+  "fiveMinuteOpeningTestHint": "Para cartas seladas a partir de agora · O sistema pode atrasar as notificações."
 }

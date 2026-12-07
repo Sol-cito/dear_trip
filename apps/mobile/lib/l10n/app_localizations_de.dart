@@ -321,4 +321,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get openedLetterNext =>
       'Lies deinen Gruß noch einmal. Erinnerungen und Antworten folgen in einem späteren Update.';
+
+  @override
+  String get fiveMinuteOpeningTest =>
+      'Entwicklertest · 5 Minuten nach dem Versiegeln öffnen';
+
+  @override
+  String get fiveMinuteOpeningTestHint =>
+      'Gilt für neu versiegelte Briefe · Das Betriebssystem kann Mitteilungen verzögern.';
 }

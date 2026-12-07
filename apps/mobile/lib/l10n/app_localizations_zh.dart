@@ -303,6 +303,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get openedLetterNext => '重读出发前的问候。添加回忆和接收回信将在后续更新中推出。';
+
+  @override
+  String get fiveMinuteOpeningTest => '开发测试 · 封存5分钟后开启';
+
+  @override
+  String get fiveMinuteOpeningTestHint => '仅适用于新封存的信件 · 系统可能延迟通知。';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -604,4 +610,10 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get openedLetterNext => '重读出发前的问候。添加回忆和接收回信将在后续更新中推出。';
+
+  @override
+  String get fiveMinuteOpeningTest => '开发测试 · 封存5分钟后开启';
+
+  @override
+  String get fiveMinuteOpeningTestHint => '仅适用于新封存的信件 · 系统可能延迟通知。';
 }

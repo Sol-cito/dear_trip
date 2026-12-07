@@ -651,6 +651,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep this greeting close. Adding memories and receiving a reply will be available in a later update.'**
   String get openedLetterNext;
+
+  /// No description provided for @fiveMinuteOpeningTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer test · Open 5 minutes after sealing'**
+  String get fiveMinuteOpeningTest;
+
+  /// No description provided for @fiveMinuteOpeningTestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to newly sealed letters · The OS may delay notifications.'**
+  String get fiveMinuteOpeningTestHint;
 }
 
 class _AppLocalizationsDelegate

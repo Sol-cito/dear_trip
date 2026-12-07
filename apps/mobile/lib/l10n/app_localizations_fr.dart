@@ -322,4 +322,12 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get openedLetterNext =>
       'Relisez votre mot avant le départ. L’ajout de souvenirs et les réponses arriveront dans une prochaine mise à jour.';
+
+  @override
+  String get fiveMinuteOpeningTest =>
+      'Test développeur · Ouvrir 5 minutes après scellement';
+
+  @override
+  String get fiveMinuteOpeningTestHint =>
+      'Pour les nouvelles lettres scellées · Le système peut retarder les notifications.';
 }

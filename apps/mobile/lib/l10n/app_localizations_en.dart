@@ -316,4 +316,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get openedLetterNext =>
       'Keep this greeting close. Adding memories and receiving a reply will be available in a later update.';
+
+  @override
+  String get fiveMinuteOpeningTest =>
+      'Developer test · Open 5 minutes after sealing';
+
+  @override
+  String get fiveMinuteOpeningTestHint =>
+      'Applies to newly sealed letters · The OS may delay notifications.';
 }

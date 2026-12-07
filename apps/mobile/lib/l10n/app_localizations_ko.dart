@@ -307,4 +307,11 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get openedLetterNext =>
       '여행 전 남긴 인사를 다시 읽어보세요. 추억 추가와 답장 받기는 다음 업데이트에서 만날 수 있어요.';
+
+  @override
+  String get fiveMinuteOpeningTest => '개발용 · 봉인 5분 뒤 개봉';
+
+  @override
+  String get fiveMinuteOpeningTestHint =>
+      '새로 봉인하는 편지에 적용 · 알림은 OS에 따라 지연될 수 있어요.';
 }

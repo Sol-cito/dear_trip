@@ -161,5 +161,7 @@
   "notificationError": "无法更新提醒，请重试。",
   "hideDestination": "在通知中隐藏目的地",
   "openedLetter": "信已开启",
-  "openedLetterNext": "重读出发前的问候。添加回忆和接收回信将在后续更新中推出。"
+  "openedLetterNext": "重读出发前的问候。添加回忆和接收回信将在后续更新中推出。",
+  "fiveMinuteOpeningTest": "开发测试 · 封存5分钟后开启",
+  "fiveMinuteOpeningTestHint": "仅适用于新封存的信件 · 系统可能延迟通知。"
 }

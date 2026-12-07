@@ -305,4 +305,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get openedLetterNext => '旅の前の挨拶を読み返しましょう。思い出の追加と返信は今後のアップデートで利用できます。';
+
+  @override
+  String get fiveMinuteOpeningTest => '開発用 · 封をして5分後に開封';
+
+  @override
+  String get fiveMinuteOpeningTestHint => '新しく封をする手紙に適用 · OSにより通知が遅れる場合があります。';
 }

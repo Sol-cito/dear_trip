@@ -95,3 +95,10 @@ SQLite schema v3는 편지별 `notificationEnabled`, `openedAtUtc`와 전역 설
 자동 검증은 초기 요청의 영속성, 봉인 후 거절/허용 안내, 전역·편지별 설정, 목적지 숨김과 언어 변경, 예약 실패/유실 후 복구, 예약 중 삭제, 개봉 경계, 지난 편지의 무알림 개봉, 콜드/웜 탭과 삭제된 편지 탭, v1/v2 마이그레이션을 포함한다. 어댑터 계약 테스트는 기기 시간대와 무관한 UTC 등록, inexact 모드와 최소 payload를 확인한다. 실제 기기에서의 표시·재부팅·절전·강제 종료 검증은 아직 수행하지 않았다.
 
 검증 결과: `flutter analyze` 경고 없음, `flutter test` 31개 통과, Android debug APK와 iOS simulator debug 빌드 성공. `git diff --check`와 Dart 포맷 검사도 통과했다.
+
+
+## 개발용 5분 개봉 테스트
+
+설정의 debug 전용 스위치를 켜면 새 봉인 시 `AppClock.nowUtc() + 5분`을 개봉 시각과 예약 의도에 함께 저장한다. 알림만 앞당겨 개봉 경로가 잠기는 불일치를 피하며 실제 OS 어댑터와 기존 예약·취소 경로를 그대로 사용한다. 기존 봉인 편지는 변경하지 않는다. 스위치는 세션 동안만 유지하고 기본값은 끔이다. 저장된 개봉 시각과 예약은 앱 재시작 후에도 유지된다. `LetterOpeningSchedule`의 `allowTestOverride`는 실제 앱에서 `kDebugMode`로 고정하므로 profile/release에서는 스위치와 테스트 시각 변경을 모두 차단한다. Android inexact 예약의 지연 가능성은 그대로 적용된다. 관련 근거: [Android 알림 예약 정책](https://developer.android.com/develop/background-work/services/alarms).
+
+5분 테스트 설정 추가 후 검증: 정적 분석 경고 없음, 전체 테스트 33개 통과, Android APK·iOS 시뮬레이터 debug 빌드 성공. 실제 5분 뒤 OS 표시/수신은 기기에서 확인해야 한다.

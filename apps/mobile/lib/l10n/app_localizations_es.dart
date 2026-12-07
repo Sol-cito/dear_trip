@@ -319,4 +319,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get openedLetterNext =>
       'Vuelve a leer tu saludo. Añadir recuerdos y recibir respuestas estará disponible en una próxima actualización.';
+
+  @override
+  String get fiveMinuteOpeningTest =>
+      'Prueba de desarrollo · Abrir 5 minutos después de sellar';
+
+  @override
+  String get fiveMinuteOpeningTestHint =>
+      'Para cartas que selles a partir de ahora · El sistema puede retrasar los avisos.';
 }

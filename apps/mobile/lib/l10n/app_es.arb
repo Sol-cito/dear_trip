@@ -161,5 +161,7 @@
   "notificationError": "No se pudieron actualizar los avisos. Inténtalo de nuevo.",
   "hideDestination": "Ocultar destino en las notificaciones",
   "openedLetter": "Tu carta está abierta",
-  "openedLetterNext": "Vuelve a leer tu saludo. Añadir recuerdos y recibir respuestas estará disponible en una próxima actualización."
+  "openedLetterNext": "Vuelve a leer tu saludo. Añadir recuerdos y recibir respuestas estará disponible en una próxima actualización.",
+  "fiveMinuteOpeningTest": "Prueba de desarrollo · Abrir 5 minutos después de sellar",
+  "fiveMinuteOpeningTestHint": "Para cartas que selles a partir de ahora · El sistema puede retrasar los avisos."
 }

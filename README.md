@@ -51,3 +51,9 @@ Opening reminders use device-local notifications (`flutter_local_notifications` 
 The notification tap opens the matching letter, checks the current clock and handles future, draft and deleted records. The original text stays hidden until the saved opening instant, independently of notification delivery. No letter body is included in notification content or payload. Android uses inexact alarms and reboot/update receivers; battery policies can delay delivery. Device clock changes can affect a local time capsule. See [the notification decision](docs/decisions/0010-opening-notifications.md) for implementation details and device verification requirements.
 
 Notification verification: automated state, permission, adapter, migration and widget tests; Android debug APK and iOS simulator debug builds. Physical-device delivery, reboot, force-stop and manufacturer battery-policy checks remain release/device checks. D-3/D-1 reminders and GPS notifications remain future work.
+
+### Five-minute notification test (debug builds)
+
+Open Settings and turn on **Developer test · Open 5 minutes after sealing**, then create or resume a draft and seal it. The saved opening instant and its real local notification are set to five minutes after sealing. Allow notifications, leave reminders enabled and put the app in the background to observe delivery. Android's inexact alarms may arrive later than the requested time; this setting cannot guarantee delivery within five minutes.
+
+The switch defaults to off, is session-only and is absent from profile/release builds. It applies only when sealing a new letter; existing sealed letters keep their saved opening instant. A test letter's saved five-minute instant and its OS registration survive an app restart even though the switch resets to off. Turn the switch off to return newly sealed letters to the trip-date schedule.

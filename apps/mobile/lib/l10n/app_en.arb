@@ -189,5 +189,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "fiveMinuteOpeningTest": "Developer test · Open 5 minutes after sealing",
+  "fiveMinuteOpeningTestHint": "Applies to newly sealed letters · The OS may delay notifications."
 }

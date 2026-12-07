@@ -22,6 +22,7 @@ class FakeScheduler implements NotificationScheduler {
   Completer<void>? scheduleGate;
   final scheduled = Completer<void>();
   final pending = <int, String>{};
+  final scheduledTimes = <int, DateTime>{};
   @override
   Future<String?> initialize(void Function(String?) callback) async {
     onTap = callback;
@@ -59,6 +60,7 @@ class FakeScheduler implements NotificationScheduler {
     if (scheduleGate != null) await scheduleGate!.future;
     if (failSchedule) throw StateError('OS unavailable');
     pending[id] = body;
+    scheduledTimes[id] = atUtc;
   }
 
   @override

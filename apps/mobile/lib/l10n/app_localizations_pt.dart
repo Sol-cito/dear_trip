@@ -318,6 +318,14 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get openedLetterNext =>
       'Releia sua saudação. Adicionar memórias e receber respostas estará disponível em uma atualização futura.';
+
+  @override
+  String get fiveMinuteOpeningTest =>
+      'Teste de desenvolvimento · Abrir 5 minutos após selar';
+
+  @override
+  String get fiveMinuteOpeningTestHint =>
+      'Para cartas seladas a partir de agora · O sistema pode atrasar as notificações.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -634,4 +642,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get openedLetterNext =>
       'Releia sua saudação. Adicionar memórias e receber respostas estará disponível em uma atualização futura.';
+
+  @override
+  String get fiveMinuteOpeningTest =>
+      'Teste de desenvolvimento · Abrir 5 minutos após selar';
+
+  @override
+  String get fiveMinuteOpeningTestHint =>
+      'Para cartas seladas a partir de agora · O sistema pode atrasar as notificações.';
 }
