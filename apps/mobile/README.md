@@ -1,3 +1,3 @@
 # Dear Trip mobile
 
-Flutter iOS and Android app. Run and validation instructions are in the [repository README](../../README.md). The current screens are a setup shell; see `docs/product/CODEX_START.md` for the offline milestone implementation contract.
+Flutter iOS and Android app. The welcome CTA leads through local trip details, letter writing, and a sealed time capsule. Run and validation instructions are in the [repository README](../../README.md). Media, AI reply and export work remain in the product milestones.
