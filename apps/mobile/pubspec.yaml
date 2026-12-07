@@ -74,8 +74,13 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/places/
     - assets/fonts/IBMPlexSansKR-OFL.txt
+    - assets/fonts/NanumPenScript-OFL.txt
   fonts:
+    - family: Nanum Pen Script
+      fonts:
+        - asset: assets/fonts/NanumPenScript-Regular.ttf
     - family: IBM Plex Sans KR
       fonts:
         - asset: assets/fonts/IBMPlexSansKR-Regular.ttf

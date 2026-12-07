@@ -87,9 +87,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get beforeWeMeet => '出会う前に。';
 
   @override
-  String get letterHint => '一文か二文で十分です。';
-
-  @override
   String dearDestination(String destination) {
     return '$destinationへ、';
   }
@@ -190,14 +187,39 @@ class AppLocalizationsJa extends AppLocalizations {
   String get letterBodyLabel => '手紙の本文';
 
   @override
-  String get letterPromptTitle => '書き出しに迷ったら';
+  String tripLimitReached(int limit) {
+    return '下書きを含め、旅の手紙は$limit通まで保存できます。旅の一覧から手紙を続けて書けます。';
+  }
 
   @override
-  String get letterPromptPromise => '旅への約束「今回はきっと…するよ」';
+  String tripSlotsUsed(int count, int limit) {
+    return '旅の手紙 $count / $limit通';
+  }
 
   @override
-  String get letterPromptWish => '旅への願い「…を見せてくれたらうれしいな」';
+  String get countryLabel => '国・地域';
 
   @override
-  String get letterPromptTakeaway => '持ち帰りたいもの「…を持ち帰りたい」';
+  String get countrySearchHint => '国・地域を検索';
+
+  @override
+  String get cityOptionalLabel => '都市（任意）';
+
+  @override
+  String get citySearchHint => '都市を検索';
+
+  @override
+  String get cityOptionalHint => '都市は一覧から選択するか、空欄のまま進めます。';
+
+  @override
+  String get clearCity => '都市をクリア';
+
+  @override
+  String get destinationSelectionRequired => '一覧から国・地域を選択してください。都市は一覧から選ぶか、空欄にしてください。';
+
+  @override
+  String get destinationLoadError => '旅行先を読み込めませんでした。';
+
+  @override
+  String get retryDestinationSearch => '再試行';
 }

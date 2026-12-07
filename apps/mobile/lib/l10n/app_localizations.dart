@@ -68,8 +68,7 @@ import 'app_localizations_zh.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -77,8 +76,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -90,13 +88,12 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -109,7 +106,7 @@ abstract class AppLocalizations {
     Locale('pt'),
     Locale('pt', 'BR'),
     Locale('zh'),
-    Locale('zh', 'CN'),
+    Locale('zh', 'CN')
   ];
 
   /// No description provided for @appName.
@@ -267,12 +264,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Before we meet.'**
   String get beforeWeMeet;
-
-  /// No description provided for @letterHint.
-  ///
-  /// In en, this message translates to:
-  /// **'A sentence or two is enough.'**
-  String get letterHint;
 
   /// No description provided for @dearDestination.
   ///
@@ -442,33 +433,74 @@ abstract class AppLocalizations {
   /// **'Letter text'**
   String get letterBodyLabel;
 
-  /// No description provided for @letterPromptTitle.
+  /// No description provided for @tripLimitReached.
   ///
   /// In en, this message translates to:
-  /// **'Need an opening line?'**
-  String get letterPromptTitle;
+  /// **'You can keep up to {limit} travel letters, including drafts. Continue a letter in your journeys.'**
+  String tripLimitReached(int limit);
 
-  /// No description provided for @letterPromptPromise.
+  /// No description provided for @tripSlotsUsed.
   ///
   /// In en, this message translates to:
-  /// **'A promise: “This time, I’ll make time to…”'**
-  String get letterPromptPromise;
+  /// **'{count} of {limit} travel letters'**
+  String tripSlotsUsed(int count, int limit);
 
-  /// No description provided for @letterPromptWish.
+  /// No description provided for @countryLabel.
   ///
   /// In en, this message translates to:
-  /// **'A wish: “I hope you’ll show me…”'**
-  String get letterPromptWish;
+  /// **'Country'**
+  String get countryLabel;
 
-  /// No description provided for @letterPromptTakeaway.
+  /// No description provided for @countrySearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Something to bring home: “I want to come back with…”'**
-  String get letterPromptTakeaway;
+  /// **'Search countries'**
+  String get countrySearchHint;
+
+  /// No description provided for @cityOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City (optional)'**
+  String get cityOptionalLabel;
+
+  /// No description provided for @citySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search cities'**
+  String get citySearchHint;
+
+  /// No description provided for @cityOptionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a city from the list, or leave it blank to travel to the country.'**
+  String get cityOptionalHint;
+
+  /// No description provided for @clearCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear city'**
+  String get clearCity;
+
+  /// No description provided for @destinationSelectionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a country from the list. Choose a city from the list or leave the city blank.'**
+  String get destinationSelectionRequired;
+
+  /// No description provided for @destinationLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load destinations.'**
+  String get destinationLoadError;
+
+  /// No description provided for @retryDestinationSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retryDestinationSearch;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -477,66 +509,46 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) => <String>[
-    'de',
-    'en',
-    'es',
-    'fr',
-    'ja',
-    'ko',
-    'pt',
-    'zh',
-  ].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['de', 'en', 'es', 'fr', 'ja', 'ko', 'pt', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
   // Lookup logic when language+country codes are specified.
   switch (locale.languageCode) {
-    case 'pt':
-      {
-        switch (locale.countryCode) {
-          case 'BR':
-            return AppLocalizationsPtBr();
-        }
-        break;
-      }
-    case 'zh':
-      {
-        switch (locale.countryCode) {
-          case 'CN':
-            return AppLocalizationsZhCn();
-        }
-        break;
-      }
+    case 'pt': {
+  switch (locale.countryCode) {
+    case 'BR': return AppLocalizationsPtBr();
+   }
+  break;
+   }
+    case 'zh': {
+  switch (locale.countryCode) {
+    case 'CN': return AppLocalizationsZhCn();
+   }
+  break;
+   }
   }
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'de':
-      return AppLocalizationsDe();
-    case 'en':
-      return AppLocalizationsEn();
-    case 'es':
-      return AppLocalizationsEs();
-    case 'fr':
-      return AppLocalizationsFr();
-    case 'ja':
-      return AppLocalizationsJa();
-    case 'ko':
-      return AppLocalizationsKo();
-    case 'pt':
-      return AppLocalizationsPt();
-    case 'zh':
-      return AppLocalizationsZh();
+    case 'de': return AppLocalizationsDe();
+    case 'en': return AppLocalizationsEn();
+    case 'es': return AppLocalizationsEs();
+    case 'fr': return AppLocalizationsFr();
+    case 'ja': return AppLocalizationsJa();
+    case 'ko': return AppLocalizationsKo();
+    case 'pt': return AppLocalizationsPt();
+    case 'zh': return AppLocalizationsZh();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

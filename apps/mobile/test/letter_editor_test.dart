@@ -2,6 +2,7 @@ import 'package:dear_trip/app/dear_trip_app.dart';
 import 'package:dear_trip/core/clock/app_clock.dart';
 import 'package:dear_trip/core/storage/dear_trip_database.dart';
 import 'package:dear_trip/features/trips/data/trip_providers.dart';
+import 'package:dear_trip/features/trips/letter_postcard.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -53,6 +54,20 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+
+    final paper = find.byType(LetterPostcard);
+    final initialHeight = tester.getSize(paper).height;
+    await tester.binding.setSurfaceSize(const Size(400, 980));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(paper).height, greaterThan(initialHeight));
+    await tester.binding.setSurfaceSize(const Size(400, 780));
+    await tester.pumpAndSettle();
+    tester.view.viewInsets = FakeViewPadding(
+      bottom: 320 * tester.view.devicePixelRatio,
+    );
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
 
     final editor = find.byType(TextField);
     final seal = find.widgetWithText(FilledButton, '편지 봉인하기');

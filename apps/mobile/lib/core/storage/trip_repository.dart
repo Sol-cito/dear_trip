@@ -2,16 +2,31 @@ import 'package:drift/drift.dart';
 
 import 'dear_trip_database.dart';
 
+class TripLimitReached implements Exception {
+  const TripLimitReached();
+}
+
 class TripRepository {
   const TripRepository(this.database);
 
   final DearTripDatabase database;
+  static const maxTrips = 10;
 
   Stream<List<TripRecord>> watchAll() =>
       database.select(database.tripRecords).watch();
 
   Future<void> save(TripRecordsCompanion trip) async {
-    await database.into(database.tripRecords).insertOnConflictUpdate(trip);
+    await database.transaction(() async {
+      final existing = trip.id.present ? await findById(trip.id.value) : null;
+      if (existing == null) {
+        final count = database.tripRecords.id.count();
+        final query = database.selectOnly(database.tripRecords)
+          ..addColumns([count]);
+        final total = (await query.getSingle()).read(count)!;
+        if (total >= maxTrips) throw const TripLimitReached();
+      }
+      await database.into(database.tripRecords).insertOnConflictUpdate(trip);
+    });
   }
 
   Future<bool> updateDraftLetter(

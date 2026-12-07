@@ -24,8 +24,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get emptyCollection => 'Deine Briefe erscheinen hier.';
 
   @override
-  String get setupOnly =>
-      'Das Projekt ist vorbereitet. Reisen kannst du im nächsten Schritt erstellen.';
+  String get setupOnly => 'Das Projekt ist vorbereitet. Reisen kannst du im nächsten Schritt erstellen.';
 
   @override
   String get settings => 'Einstellungen';
@@ -34,8 +33,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get back => 'Zurück';
 
   @override
-  String get localFirstNotice =>
-      'Deine Reisen werden auf diesem Gerät gespeichert. KI und Käufe sind während der Einrichtung deaktiviert.';
+  String get localFirstNotice => 'Deine Reisen werden auf diesem Gerät gespeichert. KI und Käufe sind während der Einrichtung deaktiviert.';
 
   @override
   String get writeFirstLetter => 'Meinen ersten Brief schreiben';
@@ -65,15 +63,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tripTimezone => 'Zeitzone der Reise';
 
   @override
-  String get sealUntilTime =>
-      'Dein Brief bleibt bis zu diesem Moment verschlossen.';
+  String get sealUntilTime => 'Dein Brief bleibt bis zu diesem Moment verschlossen.';
 
   @override
   String get continueToLetter => 'Weiter zum Brief';
 
   @override
-  String get tripDetailsError =>
-      'Gib ein Reiseziel und gültige Reisedaten ein.';
+  String get tripDetailsError => 'Gib ein Reiseziel und gültige Reisedaten ein.';
 
   @override
   String get invalidUnlockTime => 'Wähle eine gültige Ortszeit.';
@@ -91,9 +87,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get beforeWeMeet => 'Bevor wir uns begegnen.';
 
   @override
-  String get letterHint => 'Ein oder zwei Sätze reichen.';
-
-  @override
   String dearDestination(String destination) {
     return 'Liebes $destination,';
   }
@@ -107,8 +100,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get sealWarning =>
-      'Nach dem Versiegeln kannst du den Brief bis zur Öffnung weder lesen noch bearbeiten.';
+  String get sealWarning => 'Nach dem Versiegeln kannst du den Brief bis zur Öffnung weder lesen noch bearbeiten.';
 
   @override
   String letterError(int limit) {
@@ -122,8 +114,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sealConfirmTitle => 'Den Brief in den Umschlag legen?';
 
   @override
-  String get sealConfirmBody =>
-      'Du kannst ihn bis zur Öffnung weder lesen noch bearbeiten.';
+  String get sealConfirmBody => 'Du kannst ihn bis zur Öffnung weder lesen noch bearbeiten.';
 
   @override
   String get tripUnavailable => 'Dieser Brief ist nicht verfügbar.';
@@ -167,8 +158,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get automaticOpeningNote =>
-      'Dein Brief bleibt bis nach der Reise verschlossen.';
+  String get automaticOpeningNote => 'Dein Brief bleibt bis nach der Reise verschlossen.';
 
   @override
   String tripStep(int step) {
@@ -188,8 +178,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get destinationRequired => 'Gib ein Reiseziel ein.';
 
   @override
-  String get departureDateExpired =>
-      'Wähle heute oder ein späteres Abreisedatum.';
+  String get departureDateExpired => 'Wähle heute oder ein späteres Abreisedatum.';
 
   @override
   String get returnDateUnavailable => 'Wähle ein späteres Rückkehrdatum.';
@@ -198,16 +187,39 @@ class AppLocalizationsDe extends AppLocalizations {
   String get letterBodyLabel => 'Brieftext';
 
   @override
-  String get letterPromptTitle => 'Wie anfangen?';
+  String tripLimitReached(int limit) {
+    return 'Du kannst bis zu $limit Reisebriefe einschließlich Entwürfen aufbewahren. Schreibe unter „Meine Reisen“ an einem Brief weiter.';
+  }
 
   @override
-  String get letterPromptPromise =>
-      'Ein Versprechen: „Diesmal nehme ich mir Zeit für …“';
+  String tripSlotsUsed(int count, int limit) {
+    return '$count von $limit Reisebriefen';
+  }
 
   @override
-  String get letterPromptWish => 'Ein Wunsch: „Ich hoffe, du zeigst mir …“';
+  String get countryLabel => 'Land';
 
   @override
-  String get letterPromptTakeaway =>
-      'Etwas für zu Hause: „Ich möchte mit … zurückkommen.“';
+  String get countrySearchHint => 'Länder suchen';
+
+  @override
+  String get cityOptionalLabel => 'Stadt (optional)';
+
+  @override
+  String get citySearchHint => 'Städte suchen';
+
+  @override
+  String get cityOptionalHint => 'Wähle eine Stadt aus der Liste oder lasse das Feld leer.';
+
+  @override
+  String get clearCity => 'Stadt löschen';
+
+  @override
+  String get destinationSelectionRequired => 'Wähle ein Land aus der Liste. Wähle eine Stadt aus der Liste oder lasse das Stadtfeld leer.';
+
+  @override
+  String get destinationLoadError => 'Reiseziele konnten nicht geladen werden.';
+
+  @override
+  String get retryDestinationSearch => 'Erneut versuchen';
 }

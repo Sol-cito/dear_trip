@@ -26,7 +26,6 @@
   "writeLetter": "Escribir una carta",
   "stepTwo": "PASO 2 / 2",
   "beforeWeMeet": "Antes de conocernos.",
-  "letterHint": "Con una o dos frases basta.",
   "dearDestination": "Querido {destination}:",
   "letterPlaceholder": "Escribe unas palabras a tu viaje…",
   "characterCount": "{count} / {limit} caracteres",
@@ -103,15 +102,39 @@
   "departureDateExpired": "Elige hoy o una fecha de salida posterior.",
   "returnDateUnavailable": "Elige una fecha de regreso posterior.",
   "letterBodyLabel": "Texto de la carta",
-  "letterPromptTitle": "¿Cómo empezar?",
-  "letterPromptPromise": "Una promesa: «Esta vez sacaré tiempo para…»",
-  "letterPromptWish": "Un deseo: «Espero que me enseñes…»",
-  "letterPromptTakeaway": "Algo que traer: «Quiero volver con…»",
   "@letterError": {
     "placeholders": {
       "limit": {
         "type": "int"
       }
     }
-  }
+  },
+  "tripLimitReached": "Puedes guardar hasta {limit} cartas de viaje, incluidos los borradores. Continúa una carta en tus viajes.",
+  "@tripLimitReached": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "tripSlotsUsed": "{count} de {limit} cartas de viaje",
+  "@tripSlotsUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "countryLabel": "País",
+  "countrySearchHint": "Buscar países",
+  "cityOptionalLabel": "Ciudad (opcional)",
+  "citySearchHint": "Buscar ciudades",
+  "cityOptionalHint": "Elige una ciudad de la lista o deja el campo vacío.",
+  "clearCity": "Borrar ciudad",
+  "destinationSelectionRequired": "Elige un país de la lista. Elige una ciudad de la lista o deja el campo vacío.",
+  "destinationLoadError": "No se pudieron cargar los destinos.",
+  "retryDestinationSearch": "Reintentar"
 }

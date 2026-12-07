@@ -24,8 +24,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emptyCollection => 'Suas cartas aparecerão aqui.';
 
   @override
-  String get setupOnly =>
-      'O projeto está preparado. A criação de viagens virá na próxima etapa.';
+  String get setupOnly => 'O projeto está preparado. A criação de viagens virá na próxima etapa.';
 
   @override
   String get settings => 'Configurações';
@@ -34,8 +33,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get back => 'Voltar';
 
   @override
-  String get localFirstNotice =>
-      'Suas viagens serão armazenadas neste dispositivo. IA e compras estão desativadas durante a preparação.';
+  String get localFirstNotice => 'Suas viagens serão armazenadas neste dispositivo. IA e compras estão desativadas durante a preparação.';
 
   @override
   String get writeFirstLetter => 'Escrever a primeira carta';
@@ -89,9 +87,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get beforeWeMeet => 'Antes de nos conhecermos.';
 
   @override
-  String get letterHint => 'Uma ou duas frases bastam.';
-
-  @override
   String dearDestination(String destination) {
     return 'Querido $destination,';
   }
@@ -105,8 +100,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get sealWarning =>
-      'Depois de lacrada, a carta não poderá ser lida nem editada até a abertura.';
+  String get sealWarning => 'Depois de lacrada, a carta não poderá ser lida nem editada até a abertura.';
 
   @override
   String letterError(int limit) {
@@ -120,8 +114,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get sealConfirmTitle => 'Colocar a carta no envelope?';
 
   @override
-  String get sealConfirmBody =>
-      'Você não poderá ler nem editar até a abertura.';
+  String get sealConfirmBody => 'Você não poderá ler nem editar até a abertura.';
 
   @override
   String get tripUnavailable => 'Esta carta não está disponível.';
@@ -165,8 +158,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get automaticOpeningNote =>
-      'Sua carta ficará lacrada até depois da viagem.';
+  String get automaticOpeningNote => 'Sua carta ficará lacrada até depois da viagem.';
 
   @override
   String tripStep(int step) {
@@ -186,8 +178,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get destinationRequired => 'Informe um destino.';
 
   @override
-  String get departureDateExpired =>
-      'Escolha hoje ou uma data de partida posterior.';
+  String get departureDateExpired => 'Escolha hoje ou uma data de partida posterior.';
 
   @override
   String get returnDateUnavailable => 'Escolha uma data de retorno posterior.';
@@ -196,22 +187,46 @@ class AppLocalizationsPt extends AppLocalizations {
   String get letterBodyLabel => 'Texto da carta';
 
   @override
-  String get letterPromptTitle => 'Precisa de uma frase para começar?';
+  String tripLimitReached(int limit) {
+    return 'Você pode guardar até $limit cartas de viagem, incluindo rascunhos. Continue uma carta nas suas viagens.';
+  }
 
   @override
-  String get letterPromptPromise =>
-      'Uma promessa: “Desta vez, vou reservar um tempo para…”';
+  String tripSlotsUsed(int count, int limit) {
+    return '$count de $limit cartas de viagem';
+  }
 
   @override
-  String get letterPromptWish => 'Um desejo: “Espero que você me mostre…”';
+  String get countryLabel => 'País';
 
   @override
-  String get letterPromptTakeaway => 'Algo para trazer: “Quero voltar com…”';
+  String get countrySearchHint => 'Buscar países';
+
+  @override
+  String get cityOptionalLabel => 'Cidade (opcional)';
+
+  @override
+  String get citySearchHint => 'Buscar cidades';
+
+  @override
+  String get cityOptionalHint => 'Escolha uma cidade na lista ou deixe o campo vazio.';
+
+  @override
+  String get clearCity => 'Limpar cidade';
+
+  @override
+  String get destinationSelectionRequired => 'Escolha um país na lista. Escolha uma cidade na lista ou deixe o campo vazio.';
+
+  @override
+  String get destinationLoadError => 'Não foi possível carregar os destinos.';
+
+  @override
+  String get retryDestinationSearch => 'Tentar novamente';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
 class AppLocalizationsPtBr extends AppLocalizationsPt {
-  AppLocalizationsPtBr() : super('pt_BR');
+  AppLocalizationsPtBr(): super('pt_BR');
 
   @override
   String get appName => 'Dear Trip';
@@ -229,8 +244,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get emptyCollection => 'Suas cartas aparecerão aqui.';
 
   @override
-  String get setupOnly =>
-      'O projeto está preparado. A criação de viagens virá na próxima etapa.';
+  String get setupOnly => 'O projeto está preparado. A criação de viagens virá na próxima etapa.';
 
   @override
   String get settings => 'Configurações';
@@ -239,8 +253,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get back => 'Voltar';
 
   @override
-  String get localFirstNotice =>
-      'Suas viagens serão armazenadas neste dispositivo. IA e compras estão desativadas durante a preparação.';
+  String get localFirstNotice => 'Suas viagens serão armazenadas neste dispositivo. IA e compras estão desativadas durante a preparação.';
 
   @override
   String get writeFirstLetter => 'Escrever a primeira carta';
@@ -294,9 +307,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get beforeWeMeet => 'Antes de nos conhecermos.';
 
   @override
-  String get letterHint => 'Uma ou duas frases bastam.';
-
-  @override
   String dearDestination(String destination) {
     return 'Querido $destination,';
   }
@@ -310,8 +320,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get sealWarning =>
-      'Depois de lacrada, a carta não poderá ser lida nem editada até a abertura.';
+  String get sealWarning => 'Depois de lacrada, a carta não poderá ser lida nem editada até a abertura.';
 
   @override
   String letterError(int limit) {
@@ -325,8 +334,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get sealConfirmTitle => 'Colocar a carta no envelope?';
 
   @override
-  String get sealConfirmBody =>
-      'Você não poderá ler nem editar até a abertura.';
+  String get sealConfirmBody => 'Você não poderá ler nem editar até a abertura.';
 
   @override
   String get tripUnavailable => 'Esta carta não está disponível.';
@@ -370,8 +378,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get automaticOpeningNote =>
-      'Sua carta ficará lacrada até depois da viagem.';
+  String get automaticOpeningNote => 'Sua carta ficará lacrada até depois da viagem.';
 
   @override
   String tripStep(int step) {
@@ -391,8 +398,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get destinationRequired => 'Informe um destino.';
 
   @override
-  String get departureDateExpired =>
-      'Escolha hoje ou uma data de partida posterior.';
+  String get departureDateExpired => 'Escolha hoje ou uma data de partida posterior.';
 
   @override
   String get returnDateUnavailable => 'Escolha uma data de retorno posterior.';
@@ -401,15 +407,39 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get letterBodyLabel => 'Texto da carta';
 
   @override
-  String get letterPromptTitle => 'Precisa de uma frase para começar?';
+  String tripLimitReached(int limit) {
+    return 'Você pode guardar até $limit cartas de viagem, incluindo rascunhos. Continue uma carta nas suas viagens.';
+  }
 
   @override
-  String get letterPromptPromise =>
-      'Uma promessa: “Desta vez, vou reservar um tempo para…”';
+  String tripSlotsUsed(int count, int limit) {
+    return '$count de $limit cartas de viagem';
+  }
 
   @override
-  String get letterPromptWish => 'Um desejo: “Espero que você me mostre…”';
+  String get countryLabel => 'País';
 
   @override
-  String get letterPromptTakeaway => 'Algo para trazer: “Quero voltar com…”';
+  String get countrySearchHint => 'Buscar países';
+
+  @override
+  String get cityOptionalLabel => 'Cidade (opcional)';
+
+  @override
+  String get citySearchHint => 'Buscar cidades';
+
+  @override
+  String get cityOptionalHint => 'Escolha uma cidade na lista ou deixe o campo vazio.';
+
+  @override
+  String get clearCity => 'Limpar cidade';
+
+  @override
+  String get destinationSelectionRequired => 'Escolha um país na lista. Escolha uma cidade na lista ou deixe o campo vazio.';
+
+  @override
+  String get destinationLoadError => 'Não foi possível carregar os destinos.';
+
+  @override
+  String get retryDestinationSearch => 'Tentar novamente';
 }

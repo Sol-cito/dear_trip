@@ -26,7 +26,6 @@
   "writeLetter": "Write a letter",
   "stepTwo": "STEP 2 / 2",
   "beforeWeMeet": "Before we meet.",
-  "letterHint": "A sentence or two is enough.",
   "dearDestination": "Dear {destination},",
   "letterPlaceholder": "Write a few words to your trip…",
   "characterCount": "{count} / {limit} characters",
@@ -110,15 +109,39 @@
     }
   },
   "letterBodyLabel": "Letter text",
-  "letterPromptTitle": "Need an opening line?",
-  "letterPromptPromise": "A promise: “This time, I’ll make time to…”",
-  "letterPromptWish": "A wish: “I hope you’ll show me…”",
-  "letterPromptTakeaway": "Something to bring home: “I want to come back with…”",
   "@letterError": {
     "placeholders": {
       "limit": {
         "type": "int"
       }
     }
-  }
+  },
+  "tripLimitReached": "You can keep up to {limit} travel letters, including drafts. Continue a letter in your journeys.",
+  "@tripLimitReached": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "tripSlotsUsed": "{count} of {limit} travel letters",
+  "@tripSlotsUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "countryLabel": "Country",
+  "countrySearchHint": "Search countries",
+  "cityOptionalLabel": "City (optional)",
+  "citySearchHint": "Search cities",
+  "cityOptionalHint": "Choose a city from the list, or leave it blank to travel to the country.",
+  "clearCity": "Clear city",
+  "destinationSelectionRequired": "Choose a country from the list. Choose a city from the list or leave the city blank.",
+  "destinationLoadError": "Could not load destinations.",
+  "retryDestinationSearch": "Retry"
 }

@@ -1,5 +1,6 @@
 import 'package:dear_trip/core/clock/app_clock.dart';
 import 'package:dear_trip/core/storage/dear_trip_database.dart';
+import 'package:dear_trip/core/storage/trip_repository.dart';
 import 'package:dear_trip/core/theme/dear_trip_theme.dart';
 import 'package:dear_trip/core/theme/travel_postage.dart';
 import 'package:dear_trip/features/trips/data/trip_providers.dart';
@@ -95,10 +96,33 @@ class CollectionScreen extends ConsumerWidget {
             constraints: const BoxConstraints(maxWidth: 640),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
-              child: FilledButton.icon(
-                onPressed: () => context.go('/trip/new?from=home'),
-                icon: const Icon(Icons.add, size: 20),
-                label: Text(l.newJourney),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (trips.hasValue) ...[
+                    Text(
+                      trips.requireValue.length >= TripRepository.maxTrips
+                          ? l.tripLimitReached(TripRepository.maxTrips)
+                          : l.tripSlotsUsed(
+                            trips.requireValue.length,
+                            TripRepository.maxTrips,
+                          ),
+                      style: type.bodySmall,
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  FilledButton.icon(
+                    onPressed:
+                        trips.hasValue &&
+                                trips.requireValue.length <
+                                    TripRepository.maxTrips
+                            ? () => context.go('/trip/new?from=home')
+                            : null,
+                    icon: const Icon(Icons.add, size: 20),
+                    label: Text(l.newJourney),
+                  ),
+                ],
               ),
             ),
           ),

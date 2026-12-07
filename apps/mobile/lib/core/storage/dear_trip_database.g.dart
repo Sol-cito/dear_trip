@@ -33,6 +33,72 @@ class $TripRecordsTable extends TripRecords
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _countryCodeMeta = const VerificationMeta(
+    'countryCode',
+  );
+  @override
+  late final GeneratedColumn<String> countryCode = GeneratedColumn<String>(
+    'country_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _countryNameMeta = const VerificationMeta(
+    'countryName',
+  );
+  @override
+  late final GeneratedColumn<String> countryName = GeneratedColumn<String>(
+    'country_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cityGeonameIdMeta = const VerificationMeta(
+    'cityGeonameId',
+  );
+  @override
+  late final GeneratedColumn<int> cityGeonameId = GeneratedColumn<int>(
+    'city_geoname_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cityNameMeta = const VerificationMeta(
+    'cityName',
+  );
+  @override
+  late final GeneratedColumn<String> cityName = GeneratedColumn<String>(
+    'city_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cityLatitudeMeta = const VerificationMeta(
+    'cityLatitude',
+  );
+  @override
+  late final GeneratedColumn<double> cityLatitude = GeneratedColumn<double>(
+    'city_latitude',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cityLongitudeMeta = const VerificationMeta(
+    'cityLongitude',
+  );
+  @override
+  late final GeneratedColumn<double> cityLongitude = GeneratedColumn<double>(
+    'city_longitude',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _startDateMeta = const VerificationMeta(
     'startDate',
   );
@@ -134,6 +200,12 @@ class $TripRecordsTable extends TripRecords
   List<GeneratedColumn> get $columns => [
     id,
     destination,
+    countryCode,
+    countryName,
+    cityGeonameId,
+    cityName,
+    cityLatitude,
+    cityLongitude,
     startDate,
     endDate,
     timezoneId,
@@ -171,6 +243,57 @@ class $TripRecordsTable extends TripRecords
       );
     } else if (isInserting) {
       context.missing(_destinationMeta);
+    }
+    if (data.containsKey('country_code')) {
+      context.handle(
+        _countryCodeMeta,
+        countryCode.isAcceptableOrUnknown(
+          data['country_code']!,
+          _countryCodeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('country_name')) {
+      context.handle(
+        _countryNameMeta,
+        countryName.isAcceptableOrUnknown(
+          data['country_name']!,
+          _countryNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('city_geoname_id')) {
+      context.handle(
+        _cityGeonameIdMeta,
+        cityGeonameId.isAcceptableOrUnknown(
+          data['city_geoname_id']!,
+          _cityGeonameIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('city_name')) {
+      context.handle(
+        _cityNameMeta,
+        cityName.isAcceptableOrUnknown(data['city_name']!, _cityNameMeta),
+      );
+    }
+    if (data.containsKey('city_latitude')) {
+      context.handle(
+        _cityLatitudeMeta,
+        cityLatitude.isAcceptableOrUnknown(
+          data['city_latitude']!,
+          _cityLatitudeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('city_longitude')) {
+      context.handle(
+        _cityLongitudeMeta,
+        cityLongitude.isAcceptableOrUnknown(
+          data['city_longitude']!,
+          _cityLongitudeMeta,
+        ),
+      );
     }
     if (data.containsKey('start_date')) {
       context.handle(
@@ -275,6 +398,30 @@ class $TripRecordsTable extends TripRecords
             DriftSqlType.string,
             data['${effectivePrefix}destination'],
           )!,
+      countryCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}country_code'],
+      ),
+      countryName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}country_name'],
+      ),
+      cityGeonameId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}city_geoname_id'],
+      ),
+      cityName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}city_name'],
+      ),
+      cityLatitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}city_latitude'],
+      ),
+      cityLongitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}city_longitude'],
+      ),
       startDate:
           attachedDatabase.typeMapping.read(
             DriftSqlType.dateTime,
@@ -332,6 +479,12 @@ class $TripRecordsTable extends TripRecords
 class TripRecord extends DataClass implements Insertable<TripRecord> {
   final String id;
   final String destination;
+  final String? countryCode;
+  final String? countryName;
+  final int? cityGeonameId;
+  final String? cityName;
+  final double? cityLatitude;
+  final double? cityLongitude;
   final DateTime startDate;
   final DateTime endDate;
   final String timezoneId;
@@ -344,6 +497,12 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
   const TripRecord({
     required this.id,
     required this.destination,
+    this.countryCode,
+    this.countryName,
+    this.cityGeonameId,
+    this.cityName,
+    this.cityLatitude,
+    this.cityLongitude,
     required this.startDate,
     required this.endDate,
     required this.timezoneId,
@@ -359,6 +518,24 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
     map['destination'] = Variable<String>(destination);
+    if (!nullToAbsent || countryCode != null) {
+      map['country_code'] = Variable<String>(countryCode);
+    }
+    if (!nullToAbsent || countryName != null) {
+      map['country_name'] = Variable<String>(countryName);
+    }
+    if (!nullToAbsent || cityGeonameId != null) {
+      map['city_geoname_id'] = Variable<int>(cityGeonameId);
+    }
+    if (!nullToAbsent || cityName != null) {
+      map['city_name'] = Variable<String>(cityName);
+    }
+    if (!nullToAbsent || cityLatitude != null) {
+      map['city_latitude'] = Variable<double>(cityLatitude);
+    }
+    if (!nullToAbsent || cityLongitude != null) {
+      map['city_longitude'] = Variable<double>(cityLongitude);
+    }
     map['start_date'] = Variable<DateTime>(startDate);
     map['end_date'] = Variable<DateTime>(endDate);
     map['timezone_id'] = Variable<String>(timezoneId);
@@ -375,6 +552,30 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
     return TripRecordsCompanion(
       id: Value(id),
       destination: Value(destination),
+      countryCode:
+          countryCode == null && nullToAbsent
+              ? const Value.absent()
+              : Value(countryCode),
+      countryName:
+          countryName == null && nullToAbsent
+              ? const Value.absent()
+              : Value(countryName),
+      cityGeonameId:
+          cityGeonameId == null && nullToAbsent
+              ? const Value.absent()
+              : Value(cityGeonameId),
+      cityName:
+          cityName == null && nullToAbsent
+              ? const Value.absent()
+              : Value(cityName),
+      cityLatitude:
+          cityLatitude == null && nullToAbsent
+              ? const Value.absent()
+              : Value(cityLatitude),
+      cityLongitude:
+          cityLongitude == null && nullToAbsent
+              ? const Value.absent()
+              : Value(cityLongitude),
       startDate: Value(startDate),
       endDate: Value(endDate),
       timezoneId: Value(timezoneId),
@@ -395,6 +596,12 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
     return TripRecord(
       id: serializer.fromJson<String>(json['id']),
       destination: serializer.fromJson<String>(json['destination']),
+      countryCode: serializer.fromJson<String?>(json['countryCode']),
+      countryName: serializer.fromJson<String?>(json['countryName']),
+      cityGeonameId: serializer.fromJson<int?>(json['cityGeonameId']),
+      cityName: serializer.fromJson<String?>(json['cityName']),
+      cityLatitude: serializer.fromJson<double?>(json['cityLatitude']),
+      cityLongitude: serializer.fromJson<double?>(json['cityLongitude']),
       startDate: serializer.fromJson<DateTime>(json['startDate']),
       endDate: serializer.fromJson<DateTime>(json['endDate']),
       timezoneId: serializer.fromJson<String>(json['timezoneId']),
@@ -412,6 +619,12 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
       'destination': serializer.toJson<String>(destination),
+      'countryCode': serializer.toJson<String?>(countryCode),
+      'countryName': serializer.toJson<String?>(countryName),
+      'cityGeonameId': serializer.toJson<int?>(cityGeonameId),
+      'cityName': serializer.toJson<String?>(cityName),
+      'cityLatitude': serializer.toJson<double?>(cityLatitude),
+      'cityLongitude': serializer.toJson<double?>(cityLongitude),
       'startDate': serializer.toJson<DateTime>(startDate),
       'endDate': serializer.toJson<DateTime>(endDate),
       'timezoneId': serializer.toJson<String>(timezoneId),
@@ -427,6 +640,12 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
   TripRecord copyWith({
     String? id,
     String? destination,
+    Value<String?> countryCode = const Value.absent(),
+    Value<String?> countryName = const Value.absent(),
+    Value<int?> cityGeonameId = const Value.absent(),
+    Value<String?> cityName = const Value.absent(),
+    Value<double?> cityLatitude = const Value.absent(),
+    Value<double?> cityLongitude = const Value.absent(),
     DateTime? startDate,
     DateTime? endDate,
     String? timezoneId,
@@ -439,6 +658,14 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
   }) => TripRecord(
     id: id ?? this.id,
     destination: destination ?? this.destination,
+    countryCode: countryCode.present ? countryCode.value : this.countryCode,
+    countryName: countryName.present ? countryName.value : this.countryName,
+    cityGeonameId:
+        cityGeonameId.present ? cityGeonameId.value : this.cityGeonameId,
+    cityName: cityName.present ? cityName.value : this.cityName,
+    cityLatitude: cityLatitude.present ? cityLatitude.value : this.cityLatitude,
+    cityLongitude:
+        cityLongitude.present ? cityLongitude.value : this.cityLongitude,
     startDate: startDate ?? this.startDate,
     endDate: endDate ?? this.endDate,
     timezoneId: timezoneId ?? this.timezoneId,
@@ -454,6 +681,23 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
       id: data.id.present ? data.id.value : this.id,
       destination:
           data.destination.present ? data.destination.value : this.destination,
+      countryCode:
+          data.countryCode.present ? data.countryCode.value : this.countryCode,
+      countryName:
+          data.countryName.present ? data.countryName.value : this.countryName,
+      cityGeonameId:
+          data.cityGeonameId.present
+              ? data.cityGeonameId.value
+              : this.cityGeonameId,
+      cityName: data.cityName.present ? data.cityName.value : this.cityName,
+      cityLatitude:
+          data.cityLatitude.present
+              ? data.cityLatitude.value
+              : this.cityLatitude,
+      cityLongitude:
+          data.cityLongitude.present
+              ? data.cityLongitude.value
+              : this.cityLongitude,
       startDate: data.startDate.present ? data.startDate.value : this.startDate,
       endDate: data.endDate.present ? data.endDate.value : this.endDate,
       timezoneId:
@@ -481,6 +725,12 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
     return (StringBuffer('TripRecord(')
           ..write('id: $id, ')
           ..write('destination: $destination, ')
+          ..write('countryCode: $countryCode, ')
+          ..write('countryName: $countryName, ')
+          ..write('cityGeonameId: $cityGeonameId, ')
+          ..write('cityName: $cityName, ')
+          ..write('cityLatitude: $cityLatitude, ')
+          ..write('cityLongitude: $cityLongitude, ')
           ..write('startDate: $startDate, ')
           ..write('endDate: $endDate, ')
           ..write('timezoneId: $timezoneId, ')
@@ -498,6 +748,12 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
   int get hashCode => Object.hash(
     id,
     destination,
+    countryCode,
+    countryName,
+    cityGeonameId,
+    cityName,
+    cityLatitude,
+    cityLongitude,
     startDate,
     endDate,
     timezoneId,
@@ -514,6 +770,12 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
       (other is TripRecord &&
           other.id == this.id &&
           other.destination == this.destination &&
+          other.countryCode == this.countryCode &&
+          other.countryName == this.countryName &&
+          other.cityGeonameId == this.cityGeonameId &&
+          other.cityName == this.cityName &&
+          other.cityLatitude == this.cityLatitude &&
+          other.cityLongitude == this.cityLongitude &&
           other.startDate == this.startDate &&
           other.endDate == this.endDate &&
           other.timezoneId == this.timezoneId &&
@@ -528,6 +790,12 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
 class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
   final Value<String> id;
   final Value<String> destination;
+  final Value<String?> countryCode;
+  final Value<String?> countryName;
+  final Value<int?> cityGeonameId;
+  final Value<String?> cityName;
+  final Value<double?> cityLatitude;
+  final Value<double?> cityLongitude;
   final Value<DateTime> startDate;
   final Value<DateTime> endDate;
   final Value<String> timezoneId;
@@ -541,6 +809,12 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
   const TripRecordsCompanion({
     this.id = const Value.absent(),
     this.destination = const Value.absent(),
+    this.countryCode = const Value.absent(),
+    this.countryName = const Value.absent(),
+    this.cityGeonameId = const Value.absent(),
+    this.cityName = const Value.absent(),
+    this.cityLatitude = const Value.absent(),
+    this.cityLongitude = const Value.absent(),
     this.startDate = const Value.absent(),
     this.endDate = const Value.absent(),
     this.timezoneId = const Value.absent(),
@@ -555,6 +829,12 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
   TripRecordsCompanion.insert({
     required String id,
     required String destination,
+    this.countryCode = const Value.absent(),
+    this.countryName = const Value.absent(),
+    this.cityGeonameId = const Value.absent(),
+    this.cityName = const Value.absent(),
+    this.cityLatitude = const Value.absent(),
+    this.cityLongitude = const Value.absent(),
     required DateTime startDate,
     required DateTime endDate,
     required String timezoneId,
@@ -579,6 +859,12 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
   static Insertable<TripRecord> custom({
     Expression<String>? id,
     Expression<String>? destination,
+    Expression<String>? countryCode,
+    Expression<String>? countryName,
+    Expression<int>? cityGeonameId,
+    Expression<String>? cityName,
+    Expression<double>? cityLatitude,
+    Expression<double>? cityLongitude,
     Expression<DateTime>? startDate,
     Expression<DateTime>? endDate,
     Expression<String>? timezoneId,
@@ -593,6 +879,12 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (destination != null) 'destination': destination,
+      if (countryCode != null) 'country_code': countryCode,
+      if (countryName != null) 'country_name': countryName,
+      if (cityGeonameId != null) 'city_geoname_id': cityGeonameId,
+      if (cityName != null) 'city_name': cityName,
+      if (cityLatitude != null) 'city_latitude': cityLatitude,
+      if (cityLongitude != null) 'city_longitude': cityLongitude,
       if (startDate != null) 'start_date': startDate,
       if (endDate != null) 'end_date': endDate,
       if (timezoneId != null) 'timezone_id': timezoneId,
@@ -609,6 +901,12 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
   TripRecordsCompanion copyWith({
     Value<String>? id,
     Value<String>? destination,
+    Value<String?>? countryCode,
+    Value<String?>? countryName,
+    Value<int?>? cityGeonameId,
+    Value<String?>? cityName,
+    Value<double?>? cityLatitude,
+    Value<double?>? cityLongitude,
     Value<DateTime>? startDate,
     Value<DateTime>? endDate,
     Value<String>? timezoneId,
@@ -623,6 +921,12 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
     return TripRecordsCompanion(
       id: id ?? this.id,
       destination: destination ?? this.destination,
+      countryCode: countryCode ?? this.countryCode,
+      countryName: countryName ?? this.countryName,
+      cityGeonameId: cityGeonameId ?? this.cityGeonameId,
+      cityName: cityName ?? this.cityName,
+      cityLatitude: cityLatitude ?? this.cityLatitude,
+      cityLongitude: cityLongitude ?? this.cityLongitude,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
       timezoneId: timezoneId ?? this.timezoneId,
@@ -644,6 +948,24 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
     }
     if (destination.present) {
       map['destination'] = Variable<String>(destination.value);
+    }
+    if (countryCode.present) {
+      map['country_code'] = Variable<String>(countryCode.value);
+    }
+    if (countryName.present) {
+      map['country_name'] = Variable<String>(countryName.value);
+    }
+    if (cityGeonameId.present) {
+      map['city_geoname_id'] = Variable<int>(cityGeonameId.value);
+    }
+    if (cityName.present) {
+      map['city_name'] = Variable<String>(cityName.value);
+    }
+    if (cityLatitude.present) {
+      map['city_latitude'] = Variable<double>(cityLatitude.value);
+    }
+    if (cityLongitude.present) {
+      map['city_longitude'] = Variable<double>(cityLongitude.value);
     }
     if (startDate.present) {
       map['start_date'] = Variable<DateTime>(startDate.value);
@@ -683,6 +1005,12 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
     return (StringBuffer('TripRecordsCompanion(')
           ..write('id: $id, ')
           ..write('destination: $destination, ')
+          ..write('countryCode: $countryCode, ')
+          ..write('countryName: $countryName, ')
+          ..write('cityGeonameId: $cityGeonameId, ')
+          ..write('cityName: $cityName, ')
+          ..write('cityLatitude: $cityLatitude, ')
+          ..write('cityLongitude: $cityLongitude, ')
           ..write('startDate: $startDate, ')
           ..write('endDate: $endDate, ')
           ..write('timezoneId: $timezoneId, ')
@@ -713,6 +1041,12 @@ typedef $$TripRecordsTableCreateCompanionBuilder =
     TripRecordsCompanion Function({
       required String id,
       required String destination,
+      Value<String?> countryCode,
+      Value<String?> countryName,
+      Value<int?> cityGeonameId,
+      Value<String?> cityName,
+      Value<double?> cityLatitude,
+      Value<double?> cityLongitude,
       required DateTime startDate,
       required DateTime endDate,
       required String timezoneId,
@@ -728,6 +1062,12 @@ typedef $$TripRecordsTableUpdateCompanionBuilder =
     TripRecordsCompanion Function({
       Value<String> id,
       Value<String> destination,
+      Value<String?> countryCode,
+      Value<String?> countryName,
+      Value<int?> cityGeonameId,
+      Value<String?> cityName,
+      Value<double?> cityLatitude,
+      Value<double?> cityLongitude,
       Value<DateTime> startDate,
       Value<DateTime> endDate,
       Value<String> timezoneId,
@@ -756,6 +1096,36 @@ class $$TripRecordsTableFilterComposer
 
   ColumnFilters<String> get destination => $composableBuilder(
     column: $table.destination,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get countryCode => $composableBuilder(
+    column: $table.countryCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get countryName => $composableBuilder(
+    column: $table.countryName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cityGeonameId => $composableBuilder(
+    column: $table.cityGeonameId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cityName => $composableBuilder(
+    column: $table.cityName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get cityLatitude => $composableBuilder(
+    column: $table.cityLatitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get cityLongitude => $composableBuilder(
+    column: $table.cityLongitude,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -824,6 +1194,36 @@ class $$TripRecordsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get countryCode => $composableBuilder(
+    column: $table.countryCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get countryName => $composableBuilder(
+    column: $table.countryName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cityGeonameId => $composableBuilder(
+    column: $table.cityGeonameId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cityName => $composableBuilder(
+    column: $table.cityName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get cityLatitude => $composableBuilder(
+    column: $table.cityLatitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get cityLongitude => $composableBuilder(
+    column: $table.cityLongitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get startDate => $composableBuilder(
     column: $table.startDate,
     builder: (column) => ColumnOrderings(column),
@@ -884,6 +1284,34 @@ class $$TripRecordsTableAnnotationComposer
 
   GeneratedColumn<String> get destination => $composableBuilder(
     column: $table.destination,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get countryCode => $composableBuilder(
+    column: $table.countryCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get countryName => $composableBuilder(
+    column: $table.countryName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get cityGeonameId => $composableBuilder(
+    column: $table.cityGeonameId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get cityName =>
+      $composableBuilder(column: $table.cityName, builder: (column) => column);
+
+  GeneratedColumn<double> get cityLatitude => $composableBuilder(
+    column: $table.cityLatitude,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get cityLongitude => $composableBuilder(
+    column: $table.cityLongitude,
     builder: (column) => column,
   );
 
@@ -961,6 +1389,12 @@ class $$TripRecordsTableTableManager
               ({
                 Value<String> id = const Value.absent(),
                 Value<String> destination = const Value.absent(),
+                Value<String?> countryCode = const Value.absent(),
+                Value<String?> countryName = const Value.absent(),
+                Value<int?> cityGeonameId = const Value.absent(),
+                Value<String?> cityName = const Value.absent(),
+                Value<double?> cityLatitude = const Value.absent(),
+                Value<double?> cityLongitude = const Value.absent(),
                 Value<DateTime> startDate = const Value.absent(),
                 Value<DateTime> endDate = const Value.absent(),
                 Value<String> timezoneId = const Value.absent(),
@@ -974,6 +1408,12 @@ class $$TripRecordsTableTableManager
               }) => TripRecordsCompanion(
                 id: id,
                 destination: destination,
+                countryCode: countryCode,
+                countryName: countryName,
+                cityGeonameId: cityGeonameId,
+                cityName: cityName,
+                cityLatitude: cityLatitude,
+                cityLongitude: cityLongitude,
                 startDate: startDate,
                 endDate: endDate,
                 timezoneId: timezoneId,
@@ -989,6 +1429,12 @@ class $$TripRecordsTableTableManager
               ({
                 required String id,
                 required String destination,
+                Value<String?> countryCode = const Value.absent(),
+                Value<String?> countryName = const Value.absent(),
+                Value<int?> cityGeonameId = const Value.absent(),
+                Value<String?> cityName = const Value.absent(),
+                Value<double?> cityLatitude = const Value.absent(),
+                Value<double?> cityLongitude = const Value.absent(),
                 required DateTime startDate,
                 required DateTime endDate,
                 required String timezoneId,
@@ -1002,6 +1448,12 @@ class $$TripRecordsTableTableManager
               }) => TripRecordsCompanion.insert(
                 id: id,
                 destination: destination,
+                countryCode: countryCode,
+                countryName: countryName,
+                cityGeonameId: cityGeonameId,
+                cityName: cityName,
+                cityLatitude: cityLatitude,
+                cityLongitude: cityLongitude,
                 startDate: startDate,
                 endDate: endDate,
                 timezoneId: timezoneId,

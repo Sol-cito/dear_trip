@@ -27,9 +27,11 @@ class LetterPostcard extends StatelessWidget {
     final theme = Theme.of(context);
     final count = controller.text.characters.length;
     final writingStyle = theme.textTheme.bodyLarge!.copyWith(
-      fontSize: 18,
+      fontFamily: 'Nanum Pen Script',
+      fontFamilyFallback: const [DearTripTheme.bodyFamily],
+      fontSize: 26,
       fontWeight: FontWeight.w400,
-      height: 1.7,
+      height: 1.5,
       letterSpacing: 0,
     );
     final lineMeasure = TextPainter(
@@ -53,28 +55,32 @@ class LetterPostcard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          CustomPaint(
-            painter: _WritingLines(lineHeight),
-            child: Semantics(
-              label: l.letterBodyLabel,
-              child: TextField(
-                controller: controller,
-                enabled: enabled,
-                minLines: 4,
-                maxLines: null,
-                maxLength: maxLength,
-                maxLengthEnforcement:
-                    editingLongDraft
-                        ? MaxLengthEnforcement.none
-                        : MaxLengthEnforcement.truncateAfterCompositionEnds,
-                textCapitalization: TextCapitalization.sentences,
-                keyboardType: TextInputType.multiline,
-                style: writingStyle,
-                decoration: InputDecoration.collapsed(
-                  hintText: l.letterPlaceholder,
-                  hintMaxLines: 4,
-                  hintStyle: writingStyle.copyWith(color: DearTripColors.muted),
-                ).copyWith(counterText: ''),
+          Expanded(
+            child: CustomPaint(
+              painter: _WritingLines(lineHeight),
+              child: Semantics(
+                label: l.letterBodyLabel,
+                child: TextField(
+                  controller: controller,
+                  enabled: enabled,
+                  expands: true,
+                  maxLines: null,
+                  maxLength: maxLength,
+                  maxLengthEnforcement:
+                      editingLongDraft
+                          ? MaxLengthEnforcement.none
+                          : MaxLengthEnforcement.truncateAfterCompositionEnds,
+                  textCapitalization: TextCapitalization.sentences,
+                  keyboardType: TextInputType.multiline,
+                  style: writingStyle,
+                  decoration: InputDecoration.collapsed(
+                    hintText: l.letterPlaceholder,
+                    hintMaxLines: 4,
+                    hintStyle: writingStyle.copyWith(
+                      color: DearTripColors.muted,
+                    ),
+                  ).copyWith(counterText: ''),
+                ),
               ),
             ),
           ),

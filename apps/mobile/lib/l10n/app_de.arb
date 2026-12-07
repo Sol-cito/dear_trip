@@ -26,7 +26,6 @@
   "writeLetter": "Brief schreiben",
   "stepTwo": "SCHRITT 2 / 2",
   "beforeWeMeet": "Bevor wir uns begegnen.",
-  "letterHint": "Ein oder zwei Sätze reichen.",
   "dearDestination": "Liebes {destination},",
   "letterPlaceholder": "Schreib ein paar Worte an deine Reise…",
   "characterCount": "{count} / {limit} Zeichen",
@@ -103,15 +102,39 @@
   "departureDateExpired": "Wähle heute oder ein späteres Abreisedatum.",
   "returnDateUnavailable": "Wähle ein späteres Rückkehrdatum.",
   "letterBodyLabel": "Brieftext",
-  "letterPromptTitle": "Wie anfangen?",
-  "letterPromptPromise": "Ein Versprechen: „Diesmal nehme ich mir Zeit für …“",
-  "letterPromptWish": "Ein Wunsch: „Ich hoffe, du zeigst mir …“",
-  "letterPromptTakeaway": "Etwas für zu Hause: „Ich möchte mit … zurückkommen.“",
   "@letterError": {
     "placeholders": {
       "limit": {
         "type": "int"
       }
     }
-  }
+  },
+  "tripLimitReached": "Du kannst bis zu {limit} Reisebriefe einschließlich Entwürfen aufbewahren. Schreibe unter „Meine Reisen“ an einem Brief weiter.",
+  "@tripLimitReached": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "tripSlotsUsed": "{count} von {limit} Reisebriefen",
+  "@tripSlotsUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "countryLabel": "Land",
+  "countrySearchHint": "Länder suchen",
+  "cityOptionalLabel": "Stadt (optional)",
+  "citySearchHint": "Städte suchen",
+  "cityOptionalHint": "Wähle eine Stadt aus der Liste oder lasse das Feld leer.",
+  "clearCity": "Stadt löschen",
+  "destinationSelectionRequired": "Wähle ein Land aus der Liste. Wähle eine Stadt aus der Liste oder lasse das Stadtfeld leer.",
+  "destinationLoadError": "Reiseziele konnten nicht geladen werden.",
+  "retryDestinationSearch": "Erneut versuchen"
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dear_trip/core/clock/app_clock.dart';
 import 'package:dear_trip/core/storage/dear_trip_database.dart';
+import 'package:dear_trip/core/storage/trip_repository.dart';
 import 'package:dear_trip/core/theme/dear_trip_theme.dart';
 import 'package:dear_trip/features/trips/data/trip_providers.dart';
 import 'package:dear_trip/l10n/app_localizations.dart';
@@ -10,8 +11,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
+import 'package:drift/drift.dart' show Value;
 
 import 'letter_postcard.dart';
+import 'destination_picker.dart';
+import 'domain/destination_catalogue.dart';
 import 'trip_stationery.dart';
 
 String _date(BuildContext context, DateTime value) =>
@@ -29,7 +33,7 @@ class TripDetailsScreen extends ConsumerStatefulWidget {
 enum _TripStep { destination, departure, returnDate }
 
 class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
-  final destination = TextEditingController();
+  TripDestination? destination;
   _TripStep step = _TripStep.destination;
   DateTime? start;
   DateTime? end;
@@ -46,12 +50,6 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
   Future<void> _resolveTimezone() async {
     final resolved = await ref.read(tripDatesProvider).deviceTimezone();
     if (mounted) setState(() => zone = resolved);
-  }
-
-  @override
-  void dispose() {
-    destination.dispose();
-    super.dispose();
   }
 
   DateTime _today(DateTime now) {
@@ -84,8 +82,8 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
     final l = AppLocalizations.of(context)!;
     switch (step) {
       case _TripStep.destination:
-        if (destination.text.trim().isEmpty) {
-          setState(() => error = l.destinationRequired);
+        if (destination == null) {
+          setState(() => error = l.destinationSelectionRequired);
           return;
         }
         _showStep(_TripStep.departure);
@@ -99,6 +97,8 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
   }
 
   Future<void> _saveDraft(AppLocalizations l) async {
+    final selectedDestination = destination;
+    if (selectedDestination == null) return;
     final departure = start;
     final returnDate = end;
     final timezone = zone;
@@ -135,7 +135,13 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
           .save(
             TripRecordsCompanion.insert(
               id: id,
-              destination: destination.text.trim(),
+              destination: selectedDestination.displayName,
+              countryCode: Value(selectedDestination.country.code),
+              countryName: Value(selectedDestination.countryName),
+              cityGeonameId: Value(selectedDestination.city?.id),
+              cityName: Value(selectedDestination.cityName),
+              cityLatitude: Value(selectedDestination.city?.latitude),
+              cityLongitude: Value(selectedDestination.city?.longitude),
               startDate: DateTime.utc(
                 departure.year,
                 departure.month,
@@ -156,6 +162,13 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
             ),
           );
       if (mounted) context.go('/trip/$id/write');
+    } on TripLimitReached {
+      if (mounted) {
+        setState(() {
+          saving = false;
+          error = l.tripLimitReached(TripRepository.maxTrips);
+        });
+      }
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -209,6 +222,52 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final trips = ref.watch(tripsProvider);
+    if (!trips.hasValue ||
+        trips.requireValue.length >= TripRepository.maxTrips) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(l.newJourney),
+          leading: IconButton(
+            tooltip: l.back,
+            icon: const BackButtonIcon(),
+            onPressed: _back,
+          ),
+        ),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: trips.when(
+                    data:
+                        (_) => Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              l.tripLimitReached(TripRepository.maxTrips),
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: 24),
+                            FilledButton(
+                              onPressed: () => context.go('/home'),
+                              child: Text(l.myJourneys),
+                            ),
+                          ],
+                        ),
+                    loading: () => const CircularProgressIndicator(),
+                    error: (_, __) => Text(l.storageError),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     final theme = Theme.of(context);
     final today = _today(ref.read(clockProvider).nowUtc());
     final canContinue =
@@ -311,40 +370,13 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                                       ),
                                     ),
                                     const SizedBox(height: 24),
-                                    TextField(
-                                      controller: destination,
-                                      maxLength: 100,
-                                      textCapitalization:
-                                          TextCapitalization.words,
-                                      textInputAction: TextInputAction.next,
-                                      onSubmitted: (_) => _continue(),
-                                      onChanged: (_) {
-                                        if (error != null) {
-                                          setState(() => error = null);
-                                        }
-                                      },
-                                      style: theme.textTheme.headlineSmall,
-                                      decoration: InputDecoration(
-                                        labelText: l.destination,
-                                        labelStyle: theme.textTheme.bodyLarge
-                                            ?.copyWith(
-                                              color: DearTripColors.muted,
-                                            ),
-                                        filled: false,
-                                        enabledBorder:
-                                            const UnderlineInputBorder(
-                                              borderSide: BorderSide(
-                                                color: DearTripColors.line,
-                                              ),
-                                            ),
-                                        focusedBorder:
-                                            const UnderlineInputBorder(
-                                              borderSide: BorderSide(
-                                                color: DearTripColors.cobalt,
-                                                width: 2,
-                                              ),
-                                            ),
-                                      ),
+                                    DestinationPicker(
+                                      initialValue: destination,
+                                      onChanged:
+                                          (value) => setState(() {
+                                            destination = value;
+                                            error = null;
+                                          }),
                                     ),
                                   ],
                                 ),
@@ -352,7 +384,7 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
                             else ...[
                               _TripNote(
                                 icon: Icons.place_outlined,
-                                text: destination.text.trim(),
+                                text: destination?.address ?? '',
                               ),
                               const SizedBox(height: 12),
                               _calendar(today),
@@ -615,92 +647,69 @@ class _LetterScreenState extends ConsumerState<LetterScreen>
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
-                      child: ListView(
-                        padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
-                        children: [
-                          Semantics(
-                            header: true,
-                            child: Text(
-                              l.beforeWeMeet,
-                              style: Theme.of(context).textTheme.headlineLarge,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            l.letterHint,
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-                          const SizedBox(height: 24),
-                          LetterPostcard(
-                            destination: trip!.destination,
-                            controller: body,
-                            maxLength: _letterLimit,
-                            editingLongDraft: editingLongDraft,
-                            enabled: !sealing,
-                          ),
-                          const SizedBox(height: 24),
-                          DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: DearTripColors.wash,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 16,
-                              ),
+                      child: CustomScrollView(
+                        slivers: [
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
+                            sliver: SliverFillRemaining(
+                              hasScrollBody: false,
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  Text(
-                                    l.letterPromptTitle,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.titleSmall?.copyWith(
-                                      color: DearTripColors.cobalt,
+                                  Semantics(
+                                    header: true,
+                                    child: Text(
+                                      l.beforeWeMeet,
+                                      style:
+                                          Theme.of(
+                                            context,
+                                          ).textTheme.headlineLarge,
                                     ),
                                   ),
-                                  for (final prompt in [
-                                    l.letterPromptPromise,
-                                    l.letterPromptWish,
-                                    l.letterPromptTakeaway,
-                                  ])
-                                    Padding(
-                                      padding: const EdgeInsets.only(top: 8),
-                                      child: Text(
-                                        prompt,
-                                        style:
-                                            Theme.of(
-                                              context,
-                                            ).textTheme.bodyMedium,
+                                  const SizedBox(height: 24),
+                                  Expanded(
+                                    child: ConstrainedBox(
+                                      constraints: const BoxConstraints(
+                                        minHeight: 320,
+                                      ),
+                                      child: LetterPostcard(
+                                        destination: trip!.destination,
+                                        controller: body,
+                                        maxLength: _letterLimit,
+                                        editingLongDraft: editingLongDraft,
+                                        enabled: !sealing,
                                       ),
                                     ),
+                                  ),
+                                  const SizedBox(height: 24),
+                                  _TripNote(
+                                    icon: Icons.lock_outline,
+                                    text: l.sealWarning,
+                                  ),
+                                  if (error != null)
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 12),
+                                      child: Semantics(
+                                        liveRegion: true,
+                                        child: Text(
+                                          error!,
+                                          style: TextStyle(
+                                            color:
+                                                Theme.of(
+                                                  context,
+                                                ).colorScheme.error,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  if (!pinAction) ...[
+                                    const SizedBox(height: 16),
+                                    action,
+                                  ],
                                 ],
                               ),
                             ),
                           ),
-                          const SizedBox(height: 24),
-                          _TripNote(
-                            icon: Icons.lock_outline,
-                            text: l.sealWarning,
-                          ),
-                          if (error != null)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 12),
-                              child: Semantics(
-                                liveRegion: true,
-                                child: Text(
-                                  error!,
-                                  style: TextStyle(
-                                    color: Theme.of(context).colorScheme.error,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          if (!pinAction) ...[
-                            const SizedBox(height: 16),
-                            action,
-                          ],
                         ],
                       ),
                     ),

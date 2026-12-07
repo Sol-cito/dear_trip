@@ -1,4 +1,7 @@
 import 'dart:ui' as ui;
+import 'dart:io';
+import 'package:dear_trip/features/trips/domain/destination_catalogue.dart';
+import 'package:dear_trip/features/trips/data/destination_providers.dart';
 
 import 'package:dear_trip/app/dear_trip_app.dart';
 import 'package:dear_trip/core/clock/app_clock.dart';
@@ -17,6 +20,25 @@ class _TestClock implements AppClock {
   DateTime nowUtc() => DateTime.utc(2026, 12, 4, 15);
 }
 
+final catalogue = DestinationCatalogue.parse(
+  File('assets/places/catalogue.json').readAsStringSync(),
+);
+
+Future<void> chooseDestination(WidgetTester tester) async {
+  final country = find.byKey(const ValueKey('Country'));
+  await tester.ensureVisible(country);
+  await tester.enterText(country, 'South Korea');
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('South Korea').last);
+  await tester.pumpAndSettle();
+  final city = find.byKey(const ValueKey('City (optional)'));
+  await tester.ensureVisible(city);
+  await tester.enterText(city, 'Seoul');
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Seoul').last);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   const timezone = MethodChannel('dear_trip/timezone');
 
@@ -32,8 +54,18 @@ void main() {
   testWidgets('the first trip step shows only destination and can go back', (
     tester,
   ) async {
+    final db = DearTripDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(db.close);
     appRouter.go('/welcome');
-    await tester.pumpWidget(const ProviderScope(child: DearTripApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          tripDatabaseProvider.overrideWithValue(db),
+          destinationCatalogueProvider.overrideWith((ref) async => catalogue),
+        ],
+        child: const DearTripApp(),
+      ),
+    );
     await tester.tap(find.text('Write my first letter'));
     await tester.pumpAndSettle();
 
@@ -45,29 +77,40 @@ void main() {
 
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('Enter a destination.'), findsOneWidget);
+    expect(
+      find.textContaining('Choose a country from the list.'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.text('Write my first letter'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 1));
   });
 
   testWidgets('calendar paints and moves the selected date fill', (
     tester,
   ) async {
+    final db = DearTripDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(db.close);
     const frameKey = ValueKey('calendar test frame');
     appRouter.go('/trip/new');
     await tester.pumpWidget(
       RepaintBoundary(
         key: frameKey,
         child: ProviderScope(
-          overrides: [clockProvider.overrideWithValue(_TestClock())],
+          overrides: [
+            clockProvider.overrideWithValue(_TestClock()),
+            destinationCatalogueProvider.overrideWith((ref) async => catalogue),
+            tripDatabaseProvider.overrideWithValue(db),
+          ],
           child: const DearTripApp(),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'Seoul');
+    await chooseDestination(tester);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
 
@@ -113,6 +156,8 @@ void main() {
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(await fillAboveNumber(anotherDay), DearTripColors.cobalt);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 1));
   });
 
   testWidgets(
@@ -127,6 +172,7 @@ void main() {
         ProviderScope(
           overrides: [
             clockProvider.overrideWithValue(_TestClock()),
+            destinationCatalogueProvider.overrideWith((ref) async => catalogue),
             tripDatabaseProvider.overrideWithValue(db),
           ],
           child: const DearTripApp(),
@@ -144,8 +190,7 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       await tester.pumpAndSettle();
       expect(find.text('Where are we going?'), findsOneWidget);
-      await tester.ensureVisible(find.byType(TextField));
-      await tester.enterText(find.byType(TextField), 'Seoul');
+      await chooseDestination(tester);
       await tap(find.text('Next'));
       expect(find.text('When do you leave?'), findsOneWidget);
       expect(find.byType(TextField), findsNothing);
@@ -177,7 +222,10 @@ void main() {
       );
       await tap(find.byTooltip('Back'));
       expect(
-        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        tester
+            .widget<TextField>(find.byKey(const ValueKey('City (optional)')))
+            .controller!
+            .text,
         'Seoul',
       );
       await tap(find.text('Next'));
@@ -189,14 +237,24 @@ void main() {
 
       await tap(find.text('Continue to letter'));
       expect(find.text('Write a letter'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Dear Seoul,'), 150);
+      await tester.scrollUntilVisible(
+        find.text('Dear Seoul,'),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Dear Seoul,'), findsOneWidget);
       final trips = await db.select(db.tripRecords).get();
       expect(trips, hasLength(1));
       expect(trips.single.status, 'draft');
       expect(trips.single.destination, 'Seoul');
+      expect(trips.single.countryCode, 'KR');
+      expect(trips.single.countryName, 'South Korea');
+      expect(trips.single.cityGeonameId, 1835848);
+      expect(trips.single.cityLatitude, isNotNull);
       expect(trips.single.startDate.toUtc(), DateTime.utc(2026, 12, 10));
       expect(trips.single.endDate.toUtc(), DateTime.utc(2026, 12, 14));
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(milliseconds: 1));
     },
   );
 }

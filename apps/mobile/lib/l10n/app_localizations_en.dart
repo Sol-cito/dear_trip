@@ -24,8 +24,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyCollection => 'Your correspondence will appear here.';
 
   @override
-  String get setupOnly =>
-      'Project setup is complete. Journey creation arrives in the next milestone.';
+  String get setupOnly => 'Project setup is complete. Journey creation arrives in the next milestone.';
 
   @override
   String get settings => 'Settings';
@@ -34,8 +33,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
-  String get localFirstNotice =>
-      'Your journeys will be stored on this device. AI and purchases are disabled during setup.';
+  String get localFirstNotice => 'Your journeys will be stored on this device. AI and purchases are disabled during setup.';
 
   @override
   String get writeFirstLetter => 'Write my first letter';
@@ -89,9 +87,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get beforeWeMeet => 'Before we meet.';
 
   @override
-  String get letterHint => 'A sentence or two is enough.';
-
-  @override
   String dearDestination(String destination) {
     return 'Dear $destination,';
   }
@@ -105,8 +100,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sealWarning =>
-      'Once sealed, you cannot read or edit this letter until the opening time.';
+  String get sealWarning => 'Once sealed, you cannot read or edit this letter until the opening time.';
 
   @override
   String letterError(int limit) {
@@ -120,8 +114,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sealConfirmTitle => 'Put this letter in its envelope?';
 
   @override
-  String get sealConfirmBody =>
-      'You cannot read or edit it until the chosen opening time.';
+  String get sealConfirmBody => 'You cannot read or edit it until the chosen opening time.';
 
   @override
   String get tripUnavailable => 'This letter is unavailable.';
@@ -165,8 +158,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get automaticOpeningNote =>
-      'Your letter will stay sealed until after your trip.';
+  String get automaticOpeningNote => 'Your letter will stay sealed until after your trip.';
 
   @override
   String tripStep(int step) {
@@ -195,16 +187,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get letterBodyLabel => 'Letter text';
 
   @override
-  String get letterPromptTitle => 'Need an opening line?';
+  String tripLimitReached(int limit) {
+    return 'You can keep up to $limit travel letters, including drafts. Continue a letter in your journeys.';
+  }
 
   @override
-  String get letterPromptPromise =>
-      'A promise: “This time, I’ll make time to…”';
+  String tripSlotsUsed(int count, int limit) {
+    return '$count of $limit travel letters';
+  }
 
   @override
-  String get letterPromptWish => 'A wish: “I hope you’ll show me…”';
+  String get countryLabel => 'Country';
 
   @override
-  String get letterPromptTakeaway =>
-      'Something to bring home: “I want to come back with…”';
+  String get countrySearchHint => 'Search countries';
+
+  @override
+  String get cityOptionalLabel => 'City (optional)';
+
+  @override
+  String get citySearchHint => 'Search cities';
+
+  @override
+  String get cityOptionalHint => 'Choose a city from the list, or leave it blank to travel to the country.';
+
+  @override
+  String get clearCity => 'Clear city';
+
+  @override
+  String get destinationSelectionRequired => 'Choose a country from the list. Choose a city from the list or leave the city blank.';
+
+  @override
+  String get destinationLoadError => 'Could not load destinations.';
+
+  @override
+  String get retryDestinationSearch => 'Retry';
 }

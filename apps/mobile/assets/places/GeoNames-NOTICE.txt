@@ -1,0 +1,11 @@
+GeoNames geographic data
+https://www.geonames.org/
+Source: https://download.geonames.org/export/dump/cities15000.zip
+Countries: https://download.geonames.org/export/dump/countryInfo.txt
+Regions: https://download.geonames.org/export/dump/admin1CodesASCII.txt
+Retrieved 2026-12-07. Adapted by selecting city IDs, names, aliases, countries,
+regions and coordinates and sorting cities by population.
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+GeoNames data is provided as is, without warranty of accuracy or completeness.
+City coverage follows cities15000 (cities over 15,000 inhabitants and capitals).

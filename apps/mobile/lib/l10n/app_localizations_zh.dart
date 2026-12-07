@@ -87,9 +87,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get beforeWeMeet => '在我们相遇之前。';
 
   @override
-  String get letterHint => '一两句话就够了。';
-
-  @override
   String dearDestination(String destination) {
     return '亲爱的$destination：';
   }
@@ -190,21 +187,46 @@ class AppLocalizationsZh extends AppLocalizations {
   String get letterBodyLabel => '信件正文';
 
   @override
-  String get letterPromptTitle => '不知道怎么开头？';
+  String tripLimitReached(int limit) {
+    return '最多可保存$limit封旅行信件，包含草稿。请前往我的旅程继续写信。';
+  }
 
   @override
-  String get letterPromptPromise => '一个承诺：“这一次，我一定会腾出时间去……”';
+  String tripSlotsUsed(int count, int limit) {
+    return '旅行信件 $count / $limit封';
+  }
 
   @override
-  String get letterPromptWish => '一个愿望：“希望你能让我看到……”';
+  String get countryLabel => '国家或地区';
 
   @override
-  String get letterPromptTakeaway => '想带回家的东西：“我想带着……回来。”';
+  String get countrySearchHint => '搜索国家或地区';
+
+  @override
+  String get cityOptionalLabel => '城市（选填）';
+
+  @override
+  String get citySearchHint => '搜索城市';
+
+  @override
+  String get cityOptionalHint => '从列表选择城市，也可以留空。';
+
+  @override
+  String get clearCity => '清除城市';
+
+  @override
+  String get destinationSelectionRequired => '请从列表选择国家或地区。城市请从列表选择或留空。';
+
+  @override
+  String get destinationLoadError => '无法加载目的地。';
+
+  @override
+  String get retryDestinationSearch => '重试';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
 class AppLocalizationsZhCn extends AppLocalizationsZh {
-  AppLocalizationsZhCn() : super('zh_CN');
+  AppLocalizationsZhCn(): super('zh_CN');
 
   @override
   String get appName => 'Dear Trip';
@@ -285,9 +307,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get beforeWeMeet => '在我们相遇之前。';
 
   @override
-  String get letterHint => '一两句话就够了。';
-
-  @override
   String dearDestination(String destination) {
     return '亲爱的$destination：';
   }
@@ -388,14 +407,39 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get letterBodyLabel => '信件正文';
 
   @override
-  String get letterPromptTitle => '不知道怎么开头？';
+  String tripLimitReached(int limit) {
+    return '最多可保存$limit封旅行信件，包含草稿。请前往我的旅程继续写信。';
+  }
 
   @override
-  String get letterPromptPromise => '一个承诺：“这一次，我一定会腾出时间去……”';
+  String tripSlotsUsed(int count, int limit) {
+    return '旅行信件 $count / $limit封';
+  }
 
   @override
-  String get letterPromptWish => '一个愿望：“希望你能让我看到……”';
+  String get countryLabel => '国家或地区';
 
   @override
-  String get letterPromptTakeaway => '想带回家的东西：“我想带着……回来。”';
+  String get countrySearchHint => '搜索国家或地区';
+
+  @override
+  String get cityOptionalLabel => '城市（选填）';
+
+  @override
+  String get citySearchHint => '搜索城市';
+
+  @override
+  String get cityOptionalHint => '从列表选择城市，也可以留空。';
+
+  @override
+  String get clearCity => '清除城市';
+
+  @override
+  String get destinationSelectionRequired => '请从列表选择国家或地区。城市请从列表选择或留空。';
+
+  @override
+  String get destinationLoadError => '无法加载目的地。';
+
+  @override
+  String get retryDestinationSearch => '重试';
 }

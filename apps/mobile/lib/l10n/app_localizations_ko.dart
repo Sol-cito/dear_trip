@@ -33,8 +33,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get back => '뒤로';
 
   @override
-  String get localFirstNotice =>
-      '여행 기록은 이 기기에 저장됩니다. 준비 단계에서는 AI와 결제가 꺼져 있습니다.';
+  String get localFirstNotice => '여행 기록은 이 기기에 저장됩니다. 준비 단계에서는 AI와 결제가 꺼져 있습니다.';
 
   @override
   String get writeFirstLetter => '여행에게 첫 편지 쓰기';
@@ -86,9 +85,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get beforeWeMeet => '우리가 만나기 전에.';
-
-  @override
-  String get letterHint => '한두 문장이면 충분해요.';
 
   @override
   String dearDestination(String destination) {
@@ -191,14 +187,39 @@ class AppLocalizationsKo extends AppLocalizations {
   String get letterBodyLabel => '편지 본문';
 
   @override
-  String get letterPromptTitle => '첫 문장이 막힌다면';
+  String tripLimitReached(int limit) {
+    return '작성 중인 편지를 포함해 여행 편지는 최대 $limit개까지 보관할 수 있어요. 나의 여행에서 편지를 이어 써 보세요.';
+  }
 
   @override
-  String get letterPromptPromise => '여행에게 약속하기 · “이번 여행에서는 꼭 …할게.”';
+  String tripSlotsUsed(int count, int limit) {
+    return '여행 편지 $count / $limit개';
+  }
 
   @override
-  String get letterPromptWish => '여행에게 바라기 · “네가 내게 …을 보여주면 좋겠어.”';
+  String get countryLabel => '나라';
 
   @override
-  String get letterPromptTakeaway => '여행에서 얻고 싶은 것 · “돌아올 때는 …을 안고 오고 싶어.”';
+  String get countrySearchHint => '나라를 검색해 주세요';
+
+  @override
+  String get cityOptionalLabel => '도시 (선택)';
+
+  @override
+  String get citySearchHint => '도시를 검색해 주세요';
+
+  @override
+  String get cityOptionalHint => '도시는 목록에서 선택하거나 비워 두어도 괜찮아요.';
+
+  @override
+  String get clearCity => '도시 선택 지우기';
+
+  @override
+  String get destinationSelectionRequired => '나라를 목록에서 선택해 주세요. 도시는 목록에서 선택하거나 비워 두세요.';
+
+  @override
+  String get destinationLoadError => '여행지 목록을 불러오지 못했어요.';
+
+  @override
+  String get retryDestinationSearch => '다시 시도';
 }
