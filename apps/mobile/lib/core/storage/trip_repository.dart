@@ -51,17 +51,30 @@ class TripRepository {
     DateTime nowUtc, {
     required DateTime unlockAtUtc,
   }) async {
-    final changed = await (database.update(database.tripRecords)..where(
-      (table) => table.id.equals(id) & table.status.equals('draft'),
-    )).write(
-      TripRecordsCompanion(
-        status: const Value('sealed'),
-        letterBody: Value(body),
-        updatedAtUtc: Value(nowUtc),
-        unlockAtUtc: Value(unlockAtUtc),
-      ),
-    );
-    return changed == 1;
+    return database.transaction(() async {
+      final changed = await (database.update(database.tripRecords)..where(
+        (table) => table.id.equals(id) & table.status.equals('draft'),
+      )).write(
+        TripRecordsCompanion(
+          status: const Value('sealed'),
+          letterBody: Value(body),
+          updatedAtUtc: Value(nowUtc),
+          unlockAtUtc: Value(unlockAtUtc),
+        ),
+      );
+      if (changed == 1) {
+        await database
+            .into(database.openingNotificationRecords)
+            .insert(
+              OpeningNotificationRecordsCompanion.insert(
+                tripId: id,
+                targetUtc: unlockAtUtc,
+              ),
+              mode: InsertMode.insertOrIgnore,
+            );
+      }
+      return changed == 1;
+    });
   }
 
   Future<TripRecord?> findById(String id) =>
@@ -69,7 +82,41 @@ class TripRepository {
         ..where((table) => table.id.equals(id))).getSingleOrNull();
 
   Future<void> delete(String id) async {
-    await (database.delete(database.tripRecords)
-      ..where((table) => table.id.equals(id))).go();
+    await database.transaction(() async {
+      await (database.update(database.openingNotificationRecords)
+        ..where((table) => table.tripId.equals(id))).write(
+        const OpeningNotificationRecordsCompanion(
+          state: Value('cancel_pending'),
+          contentKey: Value(''),
+        ),
+      );
+      await (database.delete(database.tripRecords)
+        ..where((table) => table.id.equals(id))).go();
+    });
+  }
+
+  Future<void> refreshOpeningStates(DateTime nowUtc) async {
+    final expired =
+        await (database.select(database.tripRecords)..where(
+          (table) =>
+              table.status.equals('sealed') &
+              table.unlockAtUtc.isSmallerOrEqualValue(nowUtc),
+        )).get();
+    if (expired.isEmpty) return;
+    await (database.update(database.tripRecords)..where(
+      (table) =>
+          table.status.equals('sealed') &
+          table.unlockAtUtc.isSmallerOrEqualValue(nowUtc),
+    )).write(const TripRecordsCompanion(status: Value('awaiting_media')));
+  }
+
+  Future<void> markOpened(String id, DateTime nowUtc) async {
+    await (database.update(database.tripRecords)..where(
+      (table) =>
+          table.id.equals(id) &
+          table.status.equals('awaiting_media') &
+          table.openedAtUtc.isNull() &
+          table.unlockAtUtc.isSmallerOrEqualValue(nowUtc),
+    )).write(TripRecordsCompanion(openedAtUtc: Value(nowUtc)));
   }
 }

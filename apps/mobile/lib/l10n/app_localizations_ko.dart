@@ -33,7 +33,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get back => '뒤로';
 
   @override
-  String get localFirstNotice => '여행 기록은 이 기기에 저장됩니다. 준비 단계에서는 AI와 결제가 꺼져 있습니다.';
+  String get localFirstNotice =>
+      '여행 기록은 이 기기에 저장됩니다. 준비 단계에서는 AI와 결제가 꺼져 있습니다.';
 
   @override
   String get writeFirstLetter => '여행에게 첫 편지 쓰기';
@@ -215,7 +216,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get clearCity => '도시 선택 지우기';
 
   @override
-  String get destinationSelectionRequired => '나라를 목록에서 선택해 주세요. 도시는 목록에서 선택하거나 비워 두세요.';
+  String get destinationSelectionRequired =>
+      '나라를 목록에서 선택해 주세요. 도시는 목록에서 선택하거나 비워 두세요.';
 
   @override
   String get destinationLoadError => '여행지 목록을 불러오지 못했어요.';
@@ -247,4 +249,62 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get viewEnvelope => '봉투 보기';
+
+  @override
+  String get openingNotificationTitle => '편지를 열 시간이에요';
+
+  @override
+  String openingNotificationBody(String destination) {
+    return '$destination에게 쓴 편지를 열어보세요.';
+  }
+
+  @override
+  String get openingNotificationPrivateBody => '봉인한 편지를 열어보세요.';
+
+  @override
+  String get openingNotificationChannel => '편지 개봉';
+
+  @override
+  String get openingNotificationDescription => '편지를 열 수 있을 때 알려드려요';
+
+  @override
+  String get openingReminder => '개봉 알림';
+
+  @override
+  String get openingReminderHint => '개봉 시간이 되면 알려드려요.';
+
+  @override
+  String get notificationOfferTitle => '개봉할 때 알려드릴까요?';
+
+  @override
+  String get notificationOfferBody =>
+      '알림을 허용하면 편지를 열 때 알려드려요. 권한이 차단되어 있다면 기기 설정에서 켤 수 있어요.';
+
+  @override
+  String get allowNotifications => '알림 허용하기';
+
+  @override
+  String get notificationLater => '나중에';
+
+  @override
+  String get notificationAccessOff => '기기 설정에서 알림이 꺼져 있어요.';
+
+  @override
+  String get notificationSettings => '알림 설정';
+
+  @override
+  String get notificationRetry => '다시 시도';
+
+  @override
+  String get notificationError => '알림을 설정하지 못했어요. 다시 시도해 주세요.';
+
+  @override
+  String get hideDestination => '알림에서 여행지 숨기기';
+
+  @override
+  String get openedLetter => '편지가 열렸어요';
+
+  @override
+  String get openedLetterNext =>
+      '여행 전 남긴 인사를 다시 읽어보세요. 추억 추가와 답장 받기는 다음 업데이트에서 만날 수 있어요.';
 }

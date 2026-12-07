@@ -3,6 +3,8 @@ import 'package:dear_trip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../notifications/notification_controls.dart';
+
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -54,6 +56,7 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 14),
+                const NotificationControls(),
                 Material(
                   color: DearTripColors.paper,
                   shape: RoundedRectangleBorder(

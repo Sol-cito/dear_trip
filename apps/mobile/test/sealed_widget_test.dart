@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:dear_trip/app/dear_trip_app.dart';
 import 'package:dear_trip/core/storage/dear_trip_database.dart';
 import 'package:dear_trip/features/trips/data/trip_providers.dart';
@@ -44,5 +45,7 @@ void main() {
     final localTime = DateFormat.jm('en').format(DateTime(2027, 1, 5, 20));
     expect(find.text('Opens: Jan 5, 2027 · $localTime'), findsOneWidget);
     expect(find.textContaining('Asia/Seoul'), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 1));
   });
 }

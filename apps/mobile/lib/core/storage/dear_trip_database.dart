@@ -24,19 +24,48 @@ class TripRecords extends Table {
   TextColumn get status => text()();
   DateTimeColumn get createdAtUtc => dateTime()();
   DateTimeColumn get updatedAtUtc => dateTime()();
+  BoolColumn get notificationEnabled =>
+      boolean().withDefault(const Constant(true))();
+  DateTimeColumn get openedAtUtc => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [TripRecords])
+class OpeningNotificationRecords extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get tripId => text().unique()();
+  DateTimeColumn get targetUtc => dateTime()();
+  TextColumn get state =>
+      text().withDefault(const Constant('needs_schedule'))();
+  TextColumn get contentKey => text().withDefault(const Constant(''))();
+}
+
+class NotificationSettingsRecords extends Table {
+  IntColumn get id => integer()();
+  BoolColumn get startupPrompted =>
+      boolean().withDefault(const Constant(false))();
+  BoolColumn get enabled => boolean().withDefault(const Constant(true))();
+  BoolColumn get hideDestination =>
+      boolean().withDefault(const Constant(false))();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DriftDatabase(
+  tables: [
+    TripRecords,
+    OpeningNotificationRecords,
+    NotificationSettingsRecords,
+  ],
+)
 class DearTripDatabase extends _$DearTripDatabase {
   DearTripDatabase() : super(_openConnection());
 
   DearTripDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -48,6 +77,12 @@ class DearTripDatabase extends _$DearTripDatabase {
         await migrator.addColumn(tripRecords, tripRecords.cityName);
         await migrator.addColumn(tripRecords, tripRecords.cityLatitude);
         await migrator.addColumn(tripRecords, tripRecords.cityLongitude);
+      }
+      if (from < 3) {
+        await migrator.addColumn(tripRecords, tripRecords.notificationEnabled);
+        await migrator.addColumn(tripRecords, tripRecords.openedAtUtc);
+        await migrator.createTable(openingNotificationRecords);
+        await migrator.createTable(notificationSettingsRecords);
       }
     },
   );

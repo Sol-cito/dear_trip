@@ -8,6 +8,8 @@ import '../features/collection/collection_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/trips/trip_flow.dart';
+import '../features/trips/opened_letter_screen.dart';
+import '../features/notifications/notification_host.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/welcome',
@@ -24,17 +26,34 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/trip/:id/write',
-      builder: (_, state) => LetterScreen(tripId: state.pathParameters['id']!),
+      builder:
+          (_, state) => LetterScreen(
+            key: ValueKey(state.pathParameters['id']),
+            tripId: state.pathParameters['id']!,
+          ),
+    ),
+    GoRoute(
+      path: '/trip/:id/open',
+      builder:
+          (_, state) => OpenedLetterScreen(
+            key: ValueKey(state.pathParameters['id']),
+            tripId: state.pathParameters['id']!,
+          ),
     ),
     GoRoute(
       path: '/trip/:id/sealed',
-      builder: (_, state) => SealedScreen(tripId: state.pathParameters['id']!),
+      builder:
+          (_, state) => SealedScreen(
+            key: ValueKey(state.pathParameters['id']),
+            tripId: state.pathParameters['id']!,
+          ),
     ),
   ],
 );
 
 class DearTripApp extends StatelessWidget {
-  const DearTripApp({super.key});
+  const DearTripApp({this.enableNotifications = false, super.key});
+  final bool enableNotifications;
 
   @override
   Widget build(BuildContext context) => MaterialApp.router(
@@ -48,7 +67,10 @@ class DearTripApp extends StatelessWidget {
             systemNavigationBarColor: DearTripColors.canvas,
             systemNavigationBarIconBrightness: Brightness.dark,
           ),
-          child: child!,
+          child:
+              enableNotifications
+                  ? NotificationHost(navigate: appRouter.go, child: child!)
+                  : child!,
         ),
     routerConfig: appRouter,
     localizationsDelegates: AppLocalizations.localizationsDelegates,

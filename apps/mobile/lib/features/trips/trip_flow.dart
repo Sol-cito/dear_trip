@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../notifications/notification_controls.dart';
+
 import 'package:dear_trip/core/clock/app_clock.dart';
 import 'package:dear_trip/core/storage/dear_trip_database.dart';
 import 'package:dear_trip/core/storage/trip_repository.dart';
@@ -592,6 +594,8 @@ class _LetterScreenState extends ConsumerState<LetterScreen>
           .sealDraft(widget.tripId, body.text, now, unlockAtUtc: unlock);
       if (mounted) {
         if (sealed) {
+          await offerOpeningNotifications(context, ref);
+          if (!mounted) return;
           context.go('/trip/${widget.tripId}/sealed');
         } else {
           setState(() {
@@ -742,19 +746,27 @@ class SealedScreen extends ConsumerStatefulWidget {
   ConsumerState<SealedScreen> createState() => _SealedScreenState();
 }
 
-class _SealedScreenState extends ConsumerState<SealedScreen> {
+class _SealedScreenState extends ConsumerState<SealedScreen>
+    with WidgetsBindingObserver {
   Timer? timer;
   late final Future<TripRecord?> tripFuture;
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
     tripFuture = ref.read(tripRepositoryProvider).findById(widget.tripId);
+    WidgetsBinding.instance.addObserver(this);
     timer = Timer.periodic(const Duration(minutes: 1), (_) => setState(() {}));
   }
 
   @override
   void dispose() {
     timer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
@@ -771,13 +783,23 @@ class _SealedScreenState extends ConsumerState<SealedScreen> {
           );
         }
         final trip = snapshot.data;
-        if (trip == null || trip.status != 'sealed') {
+        if (trip == null || trip.status == 'draft') {
           return Scaffold(
             appBar: AppBar(),
             body: Center(child: Text(l.tripUnavailable)),
           );
         }
         final now = ref.read(clockProvider).nowUtc();
+        if (!trip.unlockAtUtc.isAfter(now)) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) {
+              context.go('/trip/${Uri.encodeComponent(widget.tripId)}/open');
+            }
+          });
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
         final days = ref
             .read(tripDatesProvider)
             .calendarDaysUntil(now, trip.unlockAtUtc, trip.timezoneId);
@@ -858,6 +880,8 @@ class _SealedScreenState extends ConsumerState<SealedScreen> {
                     ),
                     const SizedBox(height: 16),
                     const Divider(height: 1, color: DearTripColors.line),
+                    const SizedBox(height: 20),
+                    NotificationControls(tripId: widget.tripId),
                     const SizedBox(height: 20),
                     Text(
                       l.letterTuckedAway,

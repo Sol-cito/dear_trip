@@ -24,5 +24,5 @@ void main() {
       ], await rootBundle.loadString('assets/places/$file'));
     }
   });
-  runApp(const ProviderScope(child: DearTripApp()));
+  runApp(const ProviderScope(child: DearTripApp(enableNotifications: true)));
 }

@@ -164,5 +164,30 @@
     }
   },
   "resumeDraft": "Continue writing",
-  "viewEnvelope": "View envelope"
+  "viewEnvelope": "View envelope",
+  "openingNotificationTitle": "Time to open your letter",
+  "openingNotificationBody": "Open your letter to {destination}.",
+  "openingNotificationPrivateBody": "Open your sealed letter.",
+  "openingNotificationChannel": "Letter openings",
+  "openingNotificationDescription": "Reminders when your letters are ready to open",
+  "openingReminder": "Opening reminders",
+  "openingReminderHint": "We’ll remind you when your letter is ready.",
+  "notificationOfferTitle": "Shall we remind you?",
+  "notificationOfferBody": "Allow notifications to hear when your letter opens. If permission is blocked, you can enable it in system settings.",
+  "allowNotifications": "Allow notifications",
+  "notificationLater": "Later",
+  "notificationAccessOff": "Notifications are off in system settings.",
+  "notificationSettings": "Notification settings",
+  "notificationRetry": "Retry",
+  "notificationError": "Couldn’t update reminders. Please try again.",
+  "hideDestination": "Hide destination in notifications",
+  "openedLetter": "Your letter is open",
+  "openedLetterNext": "Keep this greeting close. Adding memories and receiving a reply will be available in a later update.",
+  "@openingNotificationBody": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -247,11 +247,67 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get viewEnvelope => '查看信封';
+
+  @override
+  String get openingNotificationTitle => '该打开信了';
+
+  @override
+  String openingNotificationBody(String destination) {
+    return '打开写给$destination的信。';
+  }
+
+  @override
+  String get openingNotificationPrivateBody => '打开封存的信。';
+
+  @override
+  String get openingNotificationChannel => '信件开启';
+
+  @override
+  String get openingNotificationDescription => '信件可以打开时提醒你';
+
+  @override
+  String get openingReminder => '开信提醒';
+
+  @override
+  String get openingReminderHint => '信件可以打开时通知你。';
+
+  @override
+  String get notificationOfferTitle => '开启时提醒你吗？';
+
+  @override
+  String get notificationOfferBody => '允许通知以接收开信提醒。如果权限被阻止，可以在系统设置中开启。';
+
+  @override
+  String get allowNotifications => '允许通知';
+
+  @override
+  String get notificationLater => '稍后';
+
+  @override
+  String get notificationAccessOff => '系统设置中的通知已关闭。';
+
+  @override
+  String get notificationSettings => '通知设置';
+
+  @override
+  String get notificationRetry => '重试';
+
+  @override
+  String get notificationError => '无法更新提醒，请重试。';
+
+  @override
+  String get hideDestination => '在通知中隐藏目的地';
+
+  @override
+  String get openedLetter => '信已开启';
+
+  @override
+  String get openedLetterNext => '重读出发前的问候。添加回忆和接收回信将在后续更新中推出。';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
 class AppLocalizationsZhCn extends AppLocalizationsZh {
-  AppLocalizationsZhCn(): super('zh_CN');
+  AppLocalizationsZhCn() : super('zh_CN');
 
   @override
   String get appName => 'Dear Trip';
@@ -492,4 +548,60 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get viewEnvelope => '查看信封';
+
+  @override
+  String get openingNotificationTitle => '该打开信了';
+
+  @override
+  String openingNotificationBody(String destination) {
+    return '打开写给$destination的信。';
+  }
+
+  @override
+  String get openingNotificationPrivateBody => '打开封存的信。';
+
+  @override
+  String get openingNotificationChannel => '信件开启';
+
+  @override
+  String get openingNotificationDescription => '信件可以打开时提醒你';
+
+  @override
+  String get openingReminder => '开信提醒';
+
+  @override
+  String get openingReminderHint => '信件可以打开时通知你。';
+
+  @override
+  String get notificationOfferTitle => '开启时提醒你吗？';
+
+  @override
+  String get notificationOfferBody => '允许通知以接收开信提醒。如果权限被阻止，可以在系统设置中开启。';
+
+  @override
+  String get allowNotifications => '允许通知';
+
+  @override
+  String get notificationLater => '稍后';
+
+  @override
+  String get notificationAccessOff => '系统设置中的通知已关闭。';
+
+  @override
+  String get notificationSettings => '通知设置';
+
+  @override
+  String get notificationRetry => '重试';
+
+  @override
+  String get notificationError => '无法更新提醒，请重试。';
+
+  @override
+  String get hideDestination => '在通知中隐藏目的地';
+
+  @override
+  String get openedLetter => '信已开启';
+
+  @override
+  String get openedLetterNext => '重读出发前的问候。添加回忆和接收回信将在后续更新中推出。';
 }

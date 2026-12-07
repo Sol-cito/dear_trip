@@ -24,7 +24,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyCollection => 'Your correspondence will appear here.';
 
   @override
-  String get setupOnly => 'Project setup is complete. Journey creation arrives in the next milestone.';
+  String get setupOnly =>
+      'Project setup is complete. Journey creation arrives in the next milestone.';
 
   @override
   String get settings => 'Settings';
@@ -33,7 +34,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
-  String get localFirstNotice => 'Your journeys will be stored on this device. AI and purchases are disabled during setup.';
+  String get localFirstNotice =>
+      'Your journeys will be stored on this device. AI and purchases are disabled during setup.';
 
   @override
   String get writeFirstLetter => 'Write my first letter';
@@ -100,7 +102,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sealWarning => 'Once sealed, you cannot read or edit this letter until the opening time.';
+  String get sealWarning =>
+      'Once sealed, you cannot read or edit this letter until the opening time.';
 
   @override
   String letterError(int limit) {
@@ -114,7 +117,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sealConfirmTitle => 'Put this letter in its envelope?';
 
   @override
-  String get sealConfirmBody => 'You cannot read or edit it until the chosen opening time.';
+  String get sealConfirmBody =>
+      'You cannot read or edit it until the chosen opening time.';
 
   @override
   String get tripUnavailable => 'This letter is unavailable.';
@@ -158,7 +162,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get automaticOpeningNote => 'Your letter will stay sealed until after your trip.';
+  String get automaticOpeningNote =>
+      'Your letter will stay sealed until after your trip.';
 
   @override
   String tripStep(int step) {
@@ -209,13 +214,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get citySearchHint => 'Search cities';
 
   @override
-  String get cityOptionalHint => 'Choose a city from the list, or leave it blank to travel to the country.';
+  String get cityOptionalHint =>
+      'Choose a city from the list, or leave it blank to travel to the country.';
 
   @override
   String get clearCity => 'Clear city';
 
   @override
-  String get destinationSelectionRequired => 'Choose a country from the list. Choose a city from the list or leave the city blank.';
+  String get destinationSelectionRequired =>
+      'Choose a country from the list. Choose a city from the list or leave the city blank.';
 
   @override
   String get destinationLoadError => 'Could not load destinations.';
@@ -247,4 +254,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewEnvelope => 'View envelope';
+
+  @override
+  String get openingNotificationTitle => 'Time to open your letter';
+
+  @override
+  String openingNotificationBody(String destination) {
+    return 'Open your letter to $destination.';
+  }
+
+  @override
+  String get openingNotificationPrivateBody => 'Open your sealed letter.';
+
+  @override
+  String get openingNotificationChannel => 'Letter openings';
+
+  @override
+  String get openingNotificationDescription =>
+      'Reminders when your letters are ready to open';
+
+  @override
+  String get openingReminder => 'Opening reminders';
+
+  @override
+  String get openingReminderHint =>
+      'We’ll remind you when your letter is ready.';
+
+  @override
+  String get notificationOfferTitle => 'Shall we remind you?';
+
+  @override
+  String get notificationOfferBody =>
+      'Allow notifications to hear when your letter opens. If permission is blocked, you can enable it in system settings.';
+
+  @override
+  String get allowNotifications => 'Allow notifications';
+
+  @override
+  String get notificationLater => 'Later';
+
+  @override
+  String get notificationAccessOff =>
+      'Notifications are off in system settings.';
+
+  @override
+  String get notificationSettings => 'Notification settings';
+
+  @override
+  String get notificationRetry => 'Retry';
+
+  @override
+  String get notificationError =>
+      'Couldn’t update reminders. Please try again.';
+
+  @override
+  String get hideDestination => 'Hide destination in notifications';
+
+  @override
+  String get openedLetter => 'Your letter is open';
+
+  @override
+  String get openedLetterNext =>
+      'Keep this greeting close. Adding memories and receiving a reply will be available in a later update.';
 }

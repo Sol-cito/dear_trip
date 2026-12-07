@@ -114,5 +114,7 @@ void main() {
     expect(trip.status, 'sealed');
     expect(trip.letterBody, shortBody);
     expect(trip.unlockAtUtc.toUtc(), DateTime.utc(2026, 12, 6, 6, 17));
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 1));
   });
 }

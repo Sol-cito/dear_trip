@@ -196,6 +196,31 @@ class $TripRecordsTable extends TripRecords
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _notificationEnabledMeta =
+      const VerificationMeta('notificationEnabled');
+  @override
+  late final GeneratedColumn<bool> notificationEnabled = GeneratedColumn<bool>(
+    'notification_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("notification_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _openedAtUtcMeta = const VerificationMeta(
+    'openedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<DateTime> openedAtUtc = GeneratedColumn<DateTime>(
+    'opened_at_utc',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -215,6 +240,8 @@ class $TripRecordsTable extends TripRecords
     status,
     createdAtUtc,
     updatedAtUtc,
+    notificationEnabled,
+    openedAtUtc,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -379,6 +406,24 @@ class $TripRecordsTable extends TripRecords
     } else if (isInserting) {
       context.missing(_updatedAtUtcMeta);
     }
+    if (data.containsKey('notification_enabled')) {
+      context.handle(
+        _notificationEnabledMeta,
+        notificationEnabled.isAcceptableOrUnknown(
+          data['notification_enabled']!,
+          _notificationEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('opened_at_utc')) {
+      context.handle(
+        _openedAtUtcMeta,
+        openedAtUtc.isAcceptableOrUnknown(
+          data['opened_at_utc']!,
+          _openedAtUtcMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -467,6 +512,15 @@ class $TripRecordsTable extends TripRecords
             DriftSqlType.dateTime,
             data['${effectivePrefix}updated_at_utc'],
           )!,
+      notificationEnabled:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.bool,
+            data['${effectivePrefix}notification_enabled'],
+          )!,
+      openedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}opened_at_utc'],
+      ),
     );
   }
 
@@ -494,6 +548,8 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
   final String status;
   final DateTime createdAtUtc;
   final DateTime updatedAtUtc;
+  final bool notificationEnabled;
+  final DateTime? openedAtUtc;
   const TripRecord({
     required this.id,
     required this.destination,
@@ -512,6 +568,8 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
     required this.status,
     required this.createdAtUtc,
     required this.updatedAtUtc,
+    required this.notificationEnabled,
+    this.openedAtUtc,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -545,6 +603,10 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
     map['status'] = Variable<String>(status);
     map['created_at_utc'] = Variable<DateTime>(createdAtUtc);
     map['updated_at_utc'] = Variable<DateTime>(updatedAtUtc);
+    map['notification_enabled'] = Variable<bool>(notificationEnabled);
+    if (!nullToAbsent || openedAtUtc != null) {
+      map['opened_at_utc'] = Variable<DateTime>(openedAtUtc);
+    }
     return map;
   }
 
@@ -585,6 +647,11 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
       status: Value(status),
       createdAtUtc: Value(createdAtUtc),
       updatedAtUtc: Value(updatedAtUtc),
+      notificationEnabled: Value(notificationEnabled),
+      openedAtUtc:
+          openedAtUtc == null && nullToAbsent
+              ? const Value.absent()
+              : Value(openedAtUtc),
     );
   }
 
@@ -611,6 +678,10 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
       status: serializer.fromJson<String>(json['status']),
       createdAtUtc: serializer.fromJson<DateTime>(json['createdAtUtc']),
       updatedAtUtc: serializer.fromJson<DateTime>(json['updatedAtUtc']),
+      notificationEnabled: serializer.fromJson<bool>(
+        json['notificationEnabled'],
+      ),
+      openedAtUtc: serializer.fromJson<DateTime?>(json['openedAtUtc']),
     );
   }
   @override
@@ -634,6 +705,8 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
       'status': serializer.toJson<String>(status),
       'createdAtUtc': serializer.toJson<DateTime>(createdAtUtc),
       'updatedAtUtc': serializer.toJson<DateTime>(updatedAtUtc),
+      'notificationEnabled': serializer.toJson<bool>(notificationEnabled),
+      'openedAtUtc': serializer.toJson<DateTime?>(openedAtUtc),
     };
   }
 
@@ -655,6 +728,8 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
     String? status,
     DateTime? createdAtUtc,
     DateTime? updatedAtUtc,
+    bool? notificationEnabled,
+    Value<DateTime?> openedAtUtc = const Value.absent(),
   }) => TripRecord(
     id: id ?? this.id,
     destination: destination ?? this.destination,
@@ -675,6 +750,8 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
     status: status ?? this.status,
     createdAtUtc: createdAtUtc ?? this.createdAtUtc,
     updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    notificationEnabled: notificationEnabled ?? this.notificationEnabled,
+    openedAtUtc: openedAtUtc.present ? openedAtUtc.value : this.openedAtUtc,
   );
   TripRecord copyWithCompanion(TripRecordsCompanion data) {
     return TripRecord(
@@ -717,6 +794,12 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
           data.updatedAtUtc.present
               ? data.updatedAtUtc.value
               : this.updatedAtUtc,
+      notificationEnabled:
+          data.notificationEnabled.present
+              ? data.notificationEnabled.value
+              : this.notificationEnabled,
+      openedAtUtc:
+          data.openedAtUtc.present ? data.openedAtUtc.value : this.openedAtUtc,
     );
   }
 
@@ -739,7 +822,9 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
           ..write('letterBody: $letterBody, ')
           ..write('status: $status, ')
           ..write('createdAtUtc: $createdAtUtc, ')
-          ..write('updatedAtUtc: $updatedAtUtc')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('notificationEnabled: $notificationEnabled, ')
+          ..write('openedAtUtc: $openedAtUtc')
           ..write(')'))
         .toString();
   }
@@ -763,6 +848,8 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
     status,
     createdAtUtc,
     updatedAtUtc,
+    notificationEnabled,
+    openedAtUtc,
   );
   @override
   bool operator ==(Object other) =>
@@ -784,7 +871,9 @@ class TripRecord extends DataClass implements Insertable<TripRecord> {
           other.letterBody == this.letterBody &&
           other.status == this.status &&
           other.createdAtUtc == this.createdAtUtc &&
-          other.updatedAtUtc == this.updatedAtUtc);
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.notificationEnabled == this.notificationEnabled &&
+          other.openedAtUtc == this.openedAtUtc);
 }
 
 class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
@@ -805,6 +894,8 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
   final Value<String> status;
   final Value<DateTime> createdAtUtc;
   final Value<DateTime> updatedAtUtc;
+  final Value<bool> notificationEnabled;
+  final Value<DateTime?> openedAtUtc;
   final Value<int> rowid;
   const TripRecordsCompanion({
     this.id = const Value.absent(),
@@ -824,6 +915,8 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
     this.status = const Value.absent(),
     this.createdAtUtc = const Value.absent(),
     this.updatedAtUtc = const Value.absent(),
+    this.notificationEnabled = const Value.absent(),
+    this.openedAtUtc = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TripRecordsCompanion.insert({
@@ -844,6 +937,8 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
     required String status,
     required DateTime createdAtUtc,
     required DateTime updatedAtUtc,
+    this.notificationEnabled = const Value.absent(),
+    this.openedAtUtc = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        destination = Value(destination),
@@ -874,6 +969,8 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
     Expression<String>? status,
     Expression<DateTime>? createdAtUtc,
     Expression<DateTime>? updatedAtUtc,
+    Expression<bool>? notificationEnabled,
+    Expression<DateTime>? openedAtUtc,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -894,6 +991,9 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
       if (status != null) 'status': status,
       if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
       if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (notificationEnabled != null)
+        'notification_enabled': notificationEnabled,
+      if (openedAtUtc != null) 'opened_at_utc': openedAtUtc,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -916,6 +1016,8 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
     Value<String>? status,
     Value<DateTime>? createdAtUtc,
     Value<DateTime>? updatedAtUtc,
+    Value<bool>? notificationEnabled,
+    Value<DateTime?>? openedAtUtc,
     Value<int>? rowid,
   }) {
     return TripRecordsCompanion(
@@ -936,6 +1038,8 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
       status: status ?? this.status,
       createdAtUtc: createdAtUtc ?? this.createdAtUtc,
       updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      notificationEnabled: notificationEnabled ?? this.notificationEnabled,
+      openedAtUtc: openedAtUtc ?? this.openedAtUtc,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -994,6 +1098,12 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
     if (updatedAtUtc.present) {
       map['updated_at_utc'] = Variable<DateTime>(updatedAtUtc.value);
     }
+    if (notificationEnabled.present) {
+      map['notification_enabled'] = Variable<bool>(notificationEnabled.value);
+    }
+    if (openedAtUtc.present) {
+      map['opened_at_utc'] = Variable<DateTime>(openedAtUtc.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1020,7 +1130,701 @@ class TripRecordsCompanion extends UpdateCompanion<TripRecord> {
           ..write('status: $status, ')
           ..write('createdAtUtc: $createdAtUtc, ')
           ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('notificationEnabled: $notificationEnabled, ')
+          ..write('openedAtUtc: $openedAtUtc, ')
           ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $OpeningNotificationRecordsTable extends OpeningNotificationRecords
+    with
+        TableInfo<$OpeningNotificationRecordsTable, OpeningNotificationRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $OpeningNotificationRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _tripIdMeta = const VerificationMeta('tripId');
+  @override
+  late final GeneratedColumn<String> tripId = GeneratedColumn<String>(
+    'trip_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _targetUtcMeta = const VerificationMeta(
+    'targetUtc',
+  );
+  @override
+  late final GeneratedColumn<DateTime> targetUtc = GeneratedColumn<DateTime>(
+    'target_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('needs_schedule'),
+  );
+  static const VerificationMeta _contentKeyMeta = const VerificationMeta(
+    'contentKey',
+  );
+  @override
+  late final GeneratedColumn<String> contentKey = GeneratedColumn<String>(
+    'content_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    tripId,
+    targetUtc,
+    state,
+    contentKey,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'opening_notification_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<OpeningNotificationRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('trip_id')) {
+      context.handle(
+        _tripIdMeta,
+        tripId.isAcceptableOrUnknown(data['trip_id']!, _tripIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tripIdMeta);
+    }
+    if (data.containsKey('target_utc')) {
+      context.handle(
+        _targetUtcMeta,
+        targetUtc.isAcceptableOrUnknown(data['target_utc']!, _targetUtcMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetUtcMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    }
+    if (data.containsKey('content_key')) {
+      context.handle(
+        _contentKeyMeta,
+        contentKey.isAcceptableOrUnknown(data['content_key']!, _contentKeyMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  OpeningNotificationRecord map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return OpeningNotificationRecord(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      tripId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}trip_id'],
+          )!,
+      targetUtc:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.dateTime,
+            data['${effectivePrefix}target_utc'],
+          )!,
+      state:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}state'],
+          )!,
+      contentKey:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}content_key'],
+          )!,
+    );
+  }
+
+  @override
+  $OpeningNotificationRecordsTable createAlias(String alias) {
+    return $OpeningNotificationRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class OpeningNotificationRecord extends DataClass
+    implements Insertable<OpeningNotificationRecord> {
+  final int id;
+  final String tripId;
+  final DateTime targetUtc;
+  final String state;
+  final String contentKey;
+  const OpeningNotificationRecord({
+    required this.id,
+    required this.tripId,
+    required this.targetUtc,
+    required this.state,
+    required this.contentKey,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['trip_id'] = Variable<String>(tripId);
+    map['target_utc'] = Variable<DateTime>(targetUtc);
+    map['state'] = Variable<String>(state);
+    map['content_key'] = Variable<String>(contentKey);
+    return map;
+  }
+
+  OpeningNotificationRecordsCompanion toCompanion(bool nullToAbsent) {
+    return OpeningNotificationRecordsCompanion(
+      id: Value(id),
+      tripId: Value(tripId),
+      targetUtc: Value(targetUtc),
+      state: Value(state),
+      contentKey: Value(contentKey),
+    );
+  }
+
+  factory OpeningNotificationRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return OpeningNotificationRecord(
+      id: serializer.fromJson<int>(json['id']),
+      tripId: serializer.fromJson<String>(json['tripId']),
+      targetUtc: serializer.fromJson<DateTime>(json['targetUtc']),
+      state: serializer.fromJson<String>(json['state']),
+      contentKey: serializer.fromJson<String>(json['contentKey']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'tripId': serializer.toJson<String>(tripId),
+      'targetUtc': serializer.toJson<DateTime>(targetUtc),
+      'state': serializer.toJson<String>(state),
+      'contentKey': serializer.toJson<String>(contentKey),
+    };
+  }
+
+  OpeningNotificationRecord copyWith({
+    int? id,
+    String? tripId,
+    DateTime? targetUtc,
+    String? state,
+    String? contentKey,
+  }) => OpeningNotificationRecord(
+    id: id ?? this.id,
+    tripId: tripId ?? this.tripId,
+    targetUtc: targetUtc ?? this.targetUtc,
+    state: state ?? this.state,
+    contentKey: contentKey ?? this.contentKey,
+  );
+  OpeningNotificationRecord copyWithCompanion(
+    OpeningNotificationRecordsCompanion data,
+  ) {
+    return OpeningNotificationRecord(
+      id: data.id.present ? data.id.value : this.id,
+      tripId: data.tripId.present ? data.tripId.value : this.tripId,
+      targetUtc: data.targetUtc.present ? data.targetUtc.value : this.targetUtc,
+      state: data.state.present ? data.state.value : this.state,
+      contentKey:
+          data.contentKey.present ? data.contentKey.value : this.contentKey,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OpeningNotificationRecord(')
+          ..write('id: $id, ')
+          ..write('tripId: $tripId, ')
+          ..write('targetUtc: $targetUtc, ')
+          ..write('state: $state, ')
+          ..write('contentKey: $contentKey')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, tripId, targetUtc, state, contentKey);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is OpeningNotificationRecord &&
+          other.id == this.id &&
+          other.tripId == this.tripId &&
+          other.targetUtc == this.targetUtc &&
+          other.state == this.state &&
+          other.contentKey == this.contentKey);
+}
+
+class OpeningNotificationRecordsCompanion
+    extends UpdateCompanion<OpeningNotificationRecord> {
+  final Value<int> id;
+  final Value<String> tripId;
+  final Value<DateTime> targetUtc;
+  final Value<String> state;
+  final Value<String> contentKey;
+  const OpeningNotificationRecordsCompanion({
+    this.id = const Value.absent(),
+    this.tripId = const Value.absent(),
+    this.targetUtc = const Value.absent(),
+    this.state = const Value.absent(),
+    this.contentKey = const Value.absent(),
+  });
+  OpeningNotificationRecordsCompanion.insert({
+    this.id = const Value.absent(),
+    required String tripId,
+    required DateTime targetUtc,
+    this.state = const Value.absent(),
+    this.contentKey = const Value.absent(),
+  }) : tripId = Value(tripId),
+       targetUtc = Value(targetUtc);
+  static Insertable<OpeningNotificationRecord> custom({
+    Expression<int>? id,
+    Expression<String>? tripId,
+    Expression<DateTime>? targetUtc,
+    Expression<String>? state,
+    Expression<String>? contentKey,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (tripId != null) 'trip_id': tripId,
+      if (targetUtc != null) 'target_utc': targetUtc,
+      if (state != null) 'state': state,
+      if (contentKey != null) 'content_key': contentKey,
+    });
+  }
+
+  OpeningNotificationRecordsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? tripId,
+    Value<DateTime>? targetUtc,
+    Value<String>? state,
+    Value<String>? contentKey,
+  }) {
+    return OpeningNotificationRecordsCompanion(
+      id: id ?? this.id,
+      tripId: tripId ?? this.tripId,
+      targetUtc: targetUtc ?? this.targetUtc,
+      state: state ?? this.state,
+      contentKey: contentKey ?? this.contentKey,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (tripId.present) {
+      map['trip_id'] = Variable<String>(tripId.value);
+    }
+    if (targetUtc.present) {
+      map['target_utc'] = Variable<DateTime>(targetUtc.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (contentKey.present) {
+      map['content_key'] = Variable<String>(contentKey.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OpeningNotificationRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('tripId: $tripId, ')
+          ..write('targetUtc: $targetUtc, ')
+          ..write('state: $state, ')
+          ..write('contentKey: $contentKey')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $NotificationSettingsRecordsTable extends NotificationSettingsRecords
+    with
+        TableInfo<
+          $NotificationSettingsRecordsTable,
+          NotificationSettingsRecord
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NotificationSettingsRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startupPromptedMeta = const VerificationMeta(
+    'startupPrompted',
+  );
+  @override
+  late final GeneratedColumn<bool> startupPrompted = GeneratedColumn<bool>(
+    'startup_prompted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("startup_prompted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _enabledMeta = const VerificationMeta(
+    'enabled',
+  );
+  @override
+  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
+    'enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _hideDestinationMeta = const VerificationMeta(
+    'hideDestination',
+  );
+  @override
+  late final GeneratedColumn<bool> hideDestination = GeneratedColumn<bool>(
+    'hide_destination',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("hide_destination" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    startupPrompted,
+    enabled,
+    hideDestination,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'notification_settings_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<NotificationSettingsRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('startup_prompted')) {
+      context.handle(
+        _startupPromptedMeta,
+        startupPrompted.isAcceptableOrUnknown(
+          data['startup_prompted']!,
+          _startupPromptedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('enabled')) {
+      context.handle(
+        _enabledMeta,
+        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+      );
+    }
+    if (data.containsKey('hide_destination')) {
+      context.handle(
+        _hideDestinationMeta,
+        hideDestination.isAcceptableOrUnknown(
+          data['hide_destination']!,
+          _hideDestinationMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  NotificationSettingsRecord map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NotificationSettingsRecord(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      startupPrompted:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.bool,
+            data['${effectivePrefix}startup_prompted'],
+          )!,
+      enabled:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.bool,
+            data['${effectivePrefix}enabled'],
+          )!,
+      hideDestination:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.bool,
+            data['${effectivePrefix}hide_destination'],
+          )!,
+    );
+  }
+
+  @override
+  $NotificationSettingsRecordsTable createAlias(String alias) {
+    return $NotificationSettingsRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class NotificationSettingsRecord extends DataClass
+    implements Insertable<NotificationSettingsRecord> {
+  final int id;
+  final bool startupPrompted;
+  final bool enabled;
+  final bool hideDestination;
+  const NotificationSettingsRecord({
+    required this.id,
+    required this.startupPrompted,
+    required this.enabled,
+    required this.hideDestination,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['startup_prompted'] = Variable<bool>(startupPrompted);
+    map['enabled'] = Variable<bool>(enabled);
+    map['hide_destination'] = Variable<bool>(hideDestination);
+    return map;
+  }
+
+  NotificationSettingsRecordsCompanion toCompanion(bool nullToAbsent) {
+    return NotificationSettingsRecordsCompanion(
+      id: Value(id),
+      startupPrompted: Value(startupPrompted),
+      enabled: Value(enabled),
+      hideDestination: Value(hideDestination),
+    );
+  }
+
+  factory NotificationSettingsRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NotificationSettingsRecord(
+      id: serializer.fromJson<int>(json['id']),
+      startupPrompted: serializer.fromJson<bool>(json['startupPrompted']),
+      enabled: serializer.fromJson<bool>(json['enabled']),
+      hideDestination: serializer.fromJson<bool>(json['hideDestination']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'startupPrompted': serializer.toJson<bool>(startupPrompted),
+      'enabled': serializer.toJson<bool>(enabled),
+      'hideDestination': serializer.toJson<bool>(hideDestination),
+    };
+  }
+
+  NotificationSettingsRecord copyWith({
+    int? id,
+    bool? startupPrompted,
+    bool? enabled,
+    bool? hideDestination,
+  }) => NotificationSettingsRecord(
+    id: id ?? this.id,
+    startupPrompted: startupPrompted ?? this.startupPrompted,
+    enabled: enabled ?? this.enabled,
+    hideDestination: hideDestination ?? this.hideDestination,
+  );
+  NotificationSettingsRecord copyWithCompanion(
+    NotificationSettingsRecordsCompanion data,
+  ) {
+    return NotificationSettingsRecord(
+      id: data.id.present ? data.id.value : this.id,
+      startupPrompted:
+          data.startupPrompted.present
+              ? data.startupPrompted.value
+              : this.startupPrompted,
+      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+      hideDestination:
+          data.hideDestination.present
+              ? data.hideDestination.value
+              : this.hideDestination,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NotificationSettingsRecord(')
+          ..write('id: $id, ')
+          ..write('startupPrompted: $startupPrompted, ')
+          ..write('enabled: $enabled, ')
+          ..write('hideDestination: $hideDestination')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, startupPrompted, enabled, hideDestination);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is NotificationSettingsRecord &&
+          other.id == this.id &&
+          other.startupPrompted == this.startupPrompted &&
+          other.enabled == this.enabled &&
+          other.hideDestination == this.hideDestination);
+}
+
+class NotificationSettingsRecordsCompanion
+    extends UpdateCompanion<NotificationSettingsRecord> {
+  final Value<int> id;
+  final Value<bool> startupPrompted;
+  final Value<bool> enabled;
+  final Value<bool> hideDestination;
+  const NotificationSettingsRecordsCompanion({
+    this.id = const Value.absent(),
+    this.startupPrompted = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.hideDestination = const Value.absent(),
+  });
+  NotificationSettingsRecordsCompanion.insert({
+    this.id = const Value.absent(),
+    this.startupPrompted = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.hideDestination = const Value.absent(),
+  });
+  static Insertable<NotificationSettingsRecord> custom({
+    Expression<int>? id,
+    Expression<bool>? startupPrompted,
+    Expression<bool>? enabled,
+    Expression<bool>? hideDestination,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (startupPrompted != null) 'startup_prompted': startupPrompted,
+      if (enabled != null) 'enabled': enabled,
+      if (hideDestination != null) 'hide_destination': hideDestination,
+    });
+  }
+
+  NotificationSettingsRecordsCompanion copyWith({
+    Value<int>? id,
+    Value<bool>? startupPrompted,
+    Value<bool>? enabled,
+    Value<bool>? hideDestination,
+  }) {
+    return NotificationSettingsRecordsCompanion(
+      id: id ?? this.id,
+      startupPrompted: startupPrompted ?? this.startupPrompted,
+      enabled: enabled ?? this.enabled,
+      hideDestination: hideDestination ?? this.hideDestination,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (startupPrompted.present) {
+      map['startup_prompted'] = Variable<bool>(startupPrompted.value);
+    }
+    if (enabled.present) {
+      map['enabled'] = Variable<bool>(enabled.value);
+    }
+    if (hideDestination.present) {
+      map['hide_destination'] = Variable<bool>(hideDestination.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NotificationSettingsRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('startupPrompted: $startupPrompted, ')
+          ..write('enabled: $enabled, ')
+          ..write('hideDestination: $hideDestination')
           ..write(')'))
         .toString();
   }
@@ -1030,11 +1834,19 @@ abstract class _$DearTripDatabase extends GeneratedDatabase {
   _$DearTripDatabase(QueryExecutor e) : super(e);
   $DearTripDatabaseManager get managers => $DearTripDatabaseManager(this);
   late final $TripRecordsTable tripRecords = $TripRecordsTable(this);
+  late final $OpeningNotificationRecordsTable openingNotificationRecords =
+      $OpeningNotificationRecordsTable(this);
+  late final $NotificationSettingsRecordsTable notificationSettingsRecords =
+      $NotificationSettingsRecordsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [tripRecords];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    tripRecords,
+    openingNotificationRecords,
+    notificationSettingsRecords,
+  ];
 }
 
 typedef $$TripRecordsTableCreateCompanionBuilder =
@@ -1056,6 +1868,8 @@ typedef $$TripRecordsTableCreateCompanionBuilder =
       required String status,
       required DateTime createdAtUtc,
       required DateTime updatedAtUtc,
+      Value<bool> notificationEnabled,
+      Value<DateTime?> openedAtUtc,
       Value<int> rowid,
     });
 typedef $$TripRecordsTableUpdateCompanionBuilder =
@@ -1077,6 +1891,8 @@ typedef $$TripRecordsTableUpdateCompanionBuilder =
       Value<String> status,
       Value<DateTime> createdAtUtc,
       Value<DateTime> updatedAtUtc,
+      Value<bool> notificationEnabled,
+      Value<DateTime?> openedAtUtc,
       Value<int> rowid,
     });
 
@@ -1171,6 +1987,16 @@ class $$TripRecordsTableFilterComposer
 
   ColumnFilters<DateTime> get updatedAtUtc => $composableBuilder(
     column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get notificationEnabled => $composableBuilder(
+    column: $table.notificationEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get openedAtUtc => $composableBuilder(
+    column: $table.openedAtUtc,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -1268,6 +2094,16 @@ class $$TripRecordsTableOrderingComposer
     column: $table.updatedAtUtc,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get notificationEnabled => $composableBuilder(
+    column: $table.notificationEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get openedAtUtc => $composableBuilder(
+    column: $table.openedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$TripRecordsTableAnnotationComposer
@@ -1353,6 +2189,16 @@ class $$TripRecordsTableAnnotationComposer
     column: $table.updatedAtUtc,
     builder: (column) => column,
   );
+
+  GeneratedColumn<bool> get notificationEnabled => $composableBuilder(
+    column: $table.notificationEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get openedAtUtc => $composableBuilder(
+    column: $table.openedAtUtc,
+    builder: (column) => column,
+  );
 }
 
 class $$TripRecordsTableTableManager
@@ -1404,6 +2250,8 @@ class $$TripRecordsTableTableManager
                 Value<String> status = const Value.absent(),
                 Value<DateTime> createdAtUtc = const Value.absent(),
                 Value<DateTime> updatedAtUtc = const Value.absent(),
+                Value<bool> notificationEnabled = const Value.absent(),
+                Value<DateTime?> openedAtUtc = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TripRecordsCompanion(
                 id: id,
@@ -1423,6 +2271,8 @@ class $$TripRecordsTableTableManager
                 status: status,
                 createdAtUtc: createdAtUtc,
                 updatedAtUtc: updatedAtUtc,
+                notificationEnabled: notificationEnabled,
+                openedAtUtc: openedAtUtc,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -1444,6 +2294,8 @@ class $$TripRecordsTableTableManager
                 required String status,
                 required DateTime createdAtUtc,
                 required DateTime updatedAtUtc,
+                Value<bool> notificationEnabled = const Value.absent(),
+                Value<DateTime?> openedAtUtc = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TripRecordsCompanion.insert(
                 id: id,
@@ -1463,6 +2315,8 @@ class $$TripRecordsTableTableManager
                 status: status,
                 createdAtUtc: createdAtUtc,
                 updatedAtUtc: updatedAtUtc,
+                notificationEnabled: notificationEnabled,
+                openedAtUtc: openedAtUtc,
                 rowid: rowid,
               ),
           withReferenceMapper:
@@ -1497,10 +2351,449 @@ typedef $$TripRecordsTableProcessedTableManager =
       TripRecord,
       PrefetchHooks Function()
     >;
+typedef $$OpeningNotificationRecordsTableCreateCompanionBuilder =
+    OpeningNotificationRecordsCompanion Function({
+      Value<int> id,
+      required String tripId,
+      required DateTime targetUtc,
+      Value<String> state,
+      Value<String> contentKey,
+    });
+typedef $$OpeningNotificationRecordsTableUpdateCompanionBuilder =
+    OpeningNotificationRecordsCompanion Function({
+      Value<int> id,
+      Value<String> tripId,
+      Value<DateTime> targetUtc,
+      Value<String> state,
+      Value<String> contentKey,
+    });
+
+class $$OpeningNotificationRecordsTableFilterComposer
+    extends Composer<_$DearTripDatabase, $OpeningNotificationRecordsTable> {
+  $$OpeningNotificationRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tripId => $composableBuilder(
+    column: $table.tripId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get targetUtc => $composableBuilder(
+    column: $table.targetUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get contentKey => $composableBuilder(
+    column: $table.contentKey,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$OpeningNotificationRecordsTableOrderingComposer
+    extends Composer<_$DearTripDatabase, $OpeningNotificationRecordsTable> {
+  $$OpeningNotificationRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tripId => $composableBuilder(
+    column: $table.tripId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get targetUtc => $composableBuilder(
+    column: $table.targetUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get contentKey => $composableBuilder(
+    column: $table.contentKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$OpeningNotificationRecordsTableAnnotationComposer
+    extends Composer<_$DearTripDatabase, $OpeningNotificationRecordsTable> {
+  $$OpeningNotificationRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get tripId =>
+      $composableBuilder(column: $table.tripId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get targetUtc =>
+      $composableBuilder(column: $table.targetUtc, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get contentKey => $composableBuilder(
+    column: $table.contentKey,
+    builder: (column) => column,
+  );
+}
+
+class $$OpeningNotificationRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$DearTripDatabase,
+          $OpeningNotificationRecordsTable,
+          OpeningNotificationRecord,
+          $$OpeningNotificationRecordsTableFilterComposer,
+          $$OpeningNotificationRecordsTableOrderingComposer,
+          $$OpeningNotificationRecordsTableAnnotationComposer,
+          $$OpeningNotificationRecordsTableCreateCompanionBuilder,
+          $$OpeningNotificationRecordsTableUpdateCompanionBuilder,
+          (
+            OpeningNotificationRecord,
+            BaseReferences<
+              _$DearTripDatabase,
+              $OpeningNotificationRecordsTable,
+              OpeningNotificationRecord
+            >,
+          ),
+          OpeningNotificationRecord,
+          PrefetchHooks Function()
+        > {
+  $$OpeningNotificationRecordsTableTableManager(
+    _$DearTripDatabase db,
+    $OpeningNotificationRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () => $$OpeningNotificationRecordsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer:
+              () => $$OpeningNotificationRecordsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer:
+              () => $$OpeningNotificationRecordsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> tripId = const Value.absent(),
+                Value<DateTime> targetUtc = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String> contentKey = const Value.absent(),
+              }) => OpeningNotificationRecordsCompanion(
+                id: id,
+                tripId: tripId,
+                targetUtc: targetUtc,
+                state: state,
+                contentKey: contentKey,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String tripId,
+                required DateTime targetUtc,
+                Value<String> state = const Value.absent(),
+                Value<String> contentKey = const Value.absent(),
+              }) => OpeningNotificationRecordsCompanion.insert(
+                id: id,
+                tripId: tripId,
+                targetUtc: targetUtc,
+                state: state,
+                contentKey: contentKey,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          BaseReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$OpeningNotificationRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$DearTripDatabase,
+      $OpeningNotificationRecordsTable,
+      OpeningNotificationRecord,
+      $$OpeningNotificationRecordsTableFilterComposer,
+      $$OpeningNotificationRecordsTableOrderingComposer,
+      $$OpeningNotificationRecordsTableAnnotationComposer,
+      $$OpeningNotificationRecordsTableCreateCompanionBuilder,
+      $$OpeningNotificationRecordsTableUpdateCompanionBuilder,
+      (
+        OpeningNotificationRecord,
+        BaseReferences<
+          _$DearTripDatabase,
+          $OpeningNotificationRecordsTable,
+          OpeningNotificationRecord
+        >,
+      ),
+      OpeningNotificationRecord,
+      PrefetchHooks Function()
+    >;
+typedef $$NotificationSettingsRecordsTableCreateCompanionBuilder =
+    NotificationSettingsRecordsCompanion Function({
+      Value<int> id,
+      Value<bool> startupPrompted,
+      Value<bool> enabled,
+      Value<bool> hideDestination,
+    });
+typedef $$NotificationSettingsRecordsTableUpdateCompanionBuilder =
+    NotificationSettingsRecordsCompanion Function({
+      Value<int> id,
+      Value<bool> startupPrompted,
+      Value<bool> enabled,
+      Value<bool> hideDestination,
+    });
+
+class $$NotificationSettingsRecordsTableFilterComposer
+    extends Composer<_$DearTripDatabase, $NotificationSettingsRecordsTable> {
+  $$NotificationSettingsRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get startupPrompted => $composableBuilder(
+    column: $table.startupPrompted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get hideDestination => $composableBuilder(
+    column: $table.hideDestination,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$NotificationSettingsRecordsTableOrderingComposer
+    extends Composer<_$DearTripDatabase, $NotificationSettingsRecordsTable> {
+  $$NotificationSettingsRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get startupPrompted => $composableBuilder(
+    column: $table.startupPrompted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get hideDestination => $composableBuilder(
+    column: $table.hideDestination,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$NotificationSettingsRecordsTableAnnotationComposer
+    extends Composer<_$DearTripDatabase, $NotificationSettingsRecordsTable> {
+  $$NotificationSettingsRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<bool> get startupPrompted => $composableBuilder(
+    column: $table.startupPrompted,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get enabled =>
+      $composableBuilder(column: $table.enabled, builder: (column) => column);
+
+  GeneratedColumn<bool> get hideDestination => $composableBuilder(
+    column: $table.hideDestination,
+    builder: (column) => column,
+  );
+}
+
+class $$NotificationSettingsRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$DearTripDatabase,
+          $NotificationSettingsRecordsTable,
+          NotificationSettingsRecord,
+          $$NotificationSettingsRecordsTableFilterComposer,
+          $$NotificationSettingsRecordsTableOrderingComposer,
+          $$NotificationSettingsRecordsTableAnnotationComposer,
+          $$NotificationSettingsRecordsTableCreateCompanionBuilder,
+          $$NotificationSettingsRecordsTableUpdateCompanionBuilder,
+          (
+            NotificationSettingsRecord,
+            BaseReferences<
+              _$DearTripDatabase,
+              $NotificationSettingsRecordsTable,
+              NotificationSettingsRecord
+            >,
+          ),
+          NotificationSettingsRecord,
+          PrefetchHooks Function()
+        > {
+  $$NotificationSettingsRecordsTableTableManager(
+    _$DearTripDatabase db,
+    $NotificationSettingsRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () => $$NotificationSettingsRecordsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer:
+              () => $$NotificationSettingsRecordsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer:
+              () => $$NotificationSettingsRecordsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<bool> startupPrompted = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<bool> hideDestination = const Value.absent(),
+              }) => NotificationSettingsRecordsCompanion(
+                id: id,
+                startupPrompted: startupPrompted,
+                enabled: enabled,
+                hideDestination: hideDestination,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<bool> startupPrompted = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<bool> hideDestination = const Value.absent(),
+              }) => NotificationSettingsRecordsCompanion.insert(
+                id: id,
+                startupPrompted: startupPrompted,
+                enabled: enabled,
+                hideDestination: hideDestination,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          BaseReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$NotificationSettingsRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$DearTripDatabase,
+      $NotificationSettingsRecordsTable,
+      NotificationSettingsRecord,
+      $$NotificationSettingsRecordsTableFilterComposer,
+      $$NotificationSettingsRecordsTableOrderingComposer,
+      $$NotificationSettingsRecordsTableAnnotationComposer,
+      $$NotificationSettingsRecordsTableCreateCompanionBuilder,
+      $$NotificationSettingsRecordsTableUpdateCompanionBuilder,
+      (
+        NotificationSettingsRecord,
+        BaseReferences<
+          _$DearTripDatabase,
+          $NotificationSettingsRecordsTable,
+          NotificationSettingsRecord
+        >,
+      ),
+      NotificationSettingsRecord,
+      PrefetchHooks Function()
+    >;
 
 class $DearTripDatabaseManager {
   final _$DearTripDatabase _db;
   $DearTripDatabaseManager(this._db);
   $$TripRecordsTableTableManager get tripRecords =>
       $$TripRecordsTableTableManager(_db, _db.tripRecords);
+  $$OpeningNotificationRecordsTableTableManager
+  get openingNotificationRecords =>
+      $$OpeningNotificationRecordsTableTableManager(
+        _db,
+        _db.openingNotificationRecords,
+      );
+  $$NotificationSettingsRecordsTableTableManager
+  get notificationSettingsRecords =>
+      $$NotificationSettingsRecordsTableTableManager(
+        _db,
+        _db.notificationSettingsRecords,
+      );
 }

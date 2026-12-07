@@ -24,7 +24,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get emptyCollection => 'Tu correspondencia aparecerá aquí.';
 
   @override
-  String get setupOnly => 'El proyecto está preparado. Podrás crear viajes en la próxima etapa.';
+  String get setupOnly =>
+      'El proyecto está preparado. Podrás crear viajes en la próxima etapa.';
 
   @override
   String get settings => 'Ajustes';
@@ -33,7 +34,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get back => 'Atrás';
 
   @override
-  String get localFirstNotice => 'Tus viajes se guardarán en este dispositivo. La IA y las compras están desactivadas durante la preparación.';
+  String get localFirstNotice =>
+      'Tus viajes se guardarán en este dispositivo. La IA y las compras están desactivadas durante la preparación.';
 
   @override
   String get writeFirstLetter => 'Escribir mi primera carta';
@@ -100,7 +102,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get sealWarning => 'Una vez sellada, no podrás leer ni editar la carta hasta la apertura.';
+  String get sealWarning =>
+      'Una vez sellada, no podrás leer ni editar la carta hasta la apertura.';
 
   @override
   String letterError(int limit) {
@@ -114,7 +117,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sealConfirmTitle => '¿Guardar la carta en el sobre?';
 
   @override
-  String get sealConfirmBody => 'No podrás leerla ni editarla hasta la apertura.';
+  String get sealConfirmBody =>
+      'No podrás leerla ni editarla hasta la apertura.';
 
   @override
   String get tripUnavailable => 'Esta carta no está disponible.';
@@ -141,7 +145,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get untilReplyOpens => 'Hasta que se abra tu respuesta';
 
   @override
-  String get letterTuckedAway => 'Tu carta está guardada hasta que llegue el momento.';
+  String get letterTuckedAway =>
+      'Tu carta está guardada hasta que llegue el momento.';
 
   @override
   String get sealedLetter => 'Carta sellada';
@@ -158,7 +163,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get automaticOpeningNote => 'Tu carta permanecerá sellada hasta después del viaje.';
+  String get automaticOpeningNote =>
+      'Tu carta permanecerá sellada hasta después del viaje.';
 
   @override
   String tripStep(int step) {
@@ -178,7 +184,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get destinationRequired => 'Introduce un destino.';
 
   @override
-  String get departureDateExpired => 'Elige hoy o una fecha de salida posterior.';
+  String get departureDateExpired =>
+      'Elige hoy o una fecha de salida posterior.';
 
   @override
   String get returnDateUnavailable => 'Elige una fecha de regreso posterior.';
@@ -209,13 +216,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get citySearchHint => 'Buscar ciudades';
 
   @override
-  String get cityOptionalHint => 'Elige una ciudad de la lista o deja el campo vacío.';
+  String get cityOptionalHint =>
+      'Elige una ciudad de la lista o deja el campo vacío.';
 
   @override
   String get clearCity => 'Borrar ciudad';
 
   @override
-  String get destinationSelectionRequired => 'Elige un país de la lista. Elige una ciudad de la lista o deja el campo vacío.';
+  String get destinationSelectionRequired =>
+      'Elige un país de la lista. Elige una ciudad de la lista o deja el campo vacío.';
 
   @override
   String get destinationLoadError => 'No se pudieron cargar los destinos.';
@@ -240,11 +249,74 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get deleteLetterError => 'No se pudo eliminar la carta. Inténtalo de nuevo.';
+  String get deleteLetterError =>
+      'No se pudo eliminar la carta. Inténtalo de nuevo.';
 
   @override
   String get resumeDraft => 'Seguir escribiendo';
 
   @override
   String get viewEnvelope => 'Ver sobre';
+
+  @override
+  String get openingNotificationTitle => 'Es hora de abrir tu carta';
+
+  @override
+  String openingNotificationBody(String destination) {
+    return 'Abre tu carta a $destination.';
+  }
+
+  @override
+  String get openingNotificationPrivateBody => 'Abre tu carta sellada.';
+
+  @override
+  String get openingNotificationChannel => 'Apertura de cartas';
+
+  @override
+  String get openingNotificationDescription =>
+      'Avisos cuando puedas abrir tus cartas';
+
+  @override
+  String get openingReminder => 'Avisos de apertura';
+
+  @override
+  String get openingReminderHint =>
+      'Te avisaremos cuando puedas abrir tu carta.';
+
+  @override
+  String get notificationOfferTitle => '¿Te avisamos?';
+
+  @override
+  String get notificationOfferBody =>
+      'Permite las notificaciones para recibir el aviso de apertura. Si el permiso está bloqueado, puedes activarlo en los ajustes del sistema.';
+
+  @override
+  String get allowNotifications => 'Permitir notificaciones';
+
+  @override
+  String get notificationLater => 'Más tarde';
+
+  @override
+  String get notificationAccessOff =>
+      'Las notificaciones están desactivadas en los ajustes del sistema.';
+
+  @override
+  String get notificationSettings => 'Ajustes de notificaciones';
+
+  @override
+  String get notificationRetry => 'Reintentar';
+
+  @override
+  String get notificationError =>
+      'No se pudieron actualizar los avisos. Inténtalo de nuevo.';
+
+  @override
+  String get hideDestination => 'Ocultar destino en las notificaciones';
+
+  @override
+  String get openedLetter => 'Tu carta está abierta';
+
+  @override
+  String get openedLetterNext =>
+      'Vuelve a leer tu saludo. Añadir recuerdos y recibir respuestas estará disponible en una próxima actualización.';
 }

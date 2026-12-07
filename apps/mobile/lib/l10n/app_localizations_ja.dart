@@ -215,7 +215,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get clearCity => '都市をクリア';
 
   @override
-  String get destinationSelectionRequired => '一覧から国・地域を選択してください。都市は一覧から選ぶか、空欄にしてください。';
+  String get destinationSelectionRequired =>
+      '一覧から国・地域を選択してください。都市は一覧から選ぶか、空欄にしてください。';
 
   @override
   String get destinationLoadError => '旅行先を読み込めませんでした。';
@@ -247,4 +248,61 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get viewEnvelope => '封筒を見る';
+
+  @override
+  String get openingNotificationTitle => '手紙を開く時間です';
+
+  @override
+  String openingNotificationBody(String destination) {
+    return '$destinationへの手紙を開きましょう。';
+  }
+
+  @override
+  String get openingNotificationPrivateBody => '封をした手紙を開きましょう。';
+
+  @override
+  String get openingNotificationChannel => '手紙の開封';
+
+  @override
+  String get openingNotificationDescription => '手紙を開ける時間をお知らせします';
+
+  @override
+  String get openingReminder => '開封のお知らせ';
+
+  @override
+  String get openingReminderHint => '手紙を開ける時間にお知らせします。';
+
+  @override
+  String get notificationOfferTitle => '開封時にお知らせしますか？';
+
+  @override
+  String get notificationOfferBody =>
+      '通知を許可すると開封時間をお知らせします。許可がブロックされている場合は端末の設定で変更できます。';
+
+  @override
+  String get allowNotifications => '通知を許可';
+
+  @override
+  String get notificationLater => 'あとで';
+
+  @override
+  String get notificationAccessOff => '端末の設定で通知がオフになっています。';
+
+  @override
+  String get notificationSettings => '通知設定';
+
+  @override
+  String get notificationRetry => '再試行';
+
+  @override
+  String get notificationError => '通知を更新できませんでした。もう一度お試しください。';
+
+  @override
+  String get hideDestination => '通知で旅先を非表示';
+
+  @override
+  String get openedLetter => '手紙が開きました';
+
+  @override
+  String get openedLetterNext => '旅の前の挨拶を読み返しましょう。思い出の追加と返信は今後のアップデートで利用できます。';
 }

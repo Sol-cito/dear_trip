@@ -24,7 +24,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get emptyCollection => 'Deine Briefe erscheinen hier.';
 
   @override
-  String get setupOnly => 'Das Projekt ist vorbereitet. Reisen kannst du im nächsten Schritt erstellen.';
+  String get setupOnly =>
+      'Das Projekt ist vorbereitet. Reisen kannst du im nächsten Schritt erstellen.';
 
   @override
   String get settings => 'Einstellungen';
@@ -33,7 +34,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get back => 'Zurück';
 
   @override
-  String get localFirstNotice => 'Deine Reisen werden auf diesem Gerät gespeichert. KI und Käufe sind während der Einrichtung deaktiviert.';
+  String get localFirstNotice =>
+      'Deine Reisen werden auf diesem Gerät gespeichert. KI und Käufe sind während der Einrichtung deaktiviert.';
 
   @override
   String get writeFirstLetter => 'Meinen ersten Brief schreiben';
@@ -63,13 +65,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tripTimezone => 'Zeitzone der Reise';
 
   @override
-  String get sealUntilTime => 'Dein Brief bleibt bis zu diesem Moment verschlossen.';
+  String get sealUntilTime =>
+      'Dein Brief bleibt bis zu diesem Moment verschlossen.';
 
   @override
   String get continueToLetter => 'Weiter zum Brief';
 
   @override
-  String get tripDetailsError => 'Gib ein Reiseziel und gültige Reisedaten ein.';
+  String get tripDetailsError =>
+      'Gib ein Reiseziel und gültige Reisedaten ein.';
 
   @override
   String get invalidUnlockTime => 'Wähle eine gültige Ortszeit.';
@@ -100,7 +104,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get sealWarning => 'Nach dem Versiegeln kannst du den Brief bis zur Öffnung weder lesen noch bearbeiten.';
+  String get sealWarning =>
+      'Nach dem Versiegeln kannst du den Brief bis zur Öffnung weder lesen noch bearbeiten.';
 
   @override
   String letterError(int limit) {
@@ -114,7 +119,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sealConfirmTitle => 'Den Brief in den Umschlag legen?';
 
   @override
-  String get sealConfirmBody => 'Du kannst ihn bis zur Öffnung weder lesen noch bearbeiten.';
+  String get sealConfirmBody =>
+      'Du kannst ihn bis zur Öffnung weder lesen noch bearbeiten.';
 
   @override
   String get tripUnavailable => 'Dieser Brief ist nicht verfügbar.';
@@ -158,7 +164,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get automaticOpeningNote => 'Dein Brief bleibt bis nach der Reise verschlossen.';
+  String get automaticOpeningNote =>
+      'Dein Brief bleibt bis nach der Reise verschlossen.';
 
   @override
   String tripStep(int step) {
@@ -178,7 +185,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get destinationRequired => 'Gib ein Reiseziel ein.';
 
   @override
-  String get departureDateExpired => 'Wähle heute oder ein späteres Abreisedatum.';
+  String get departureDateExpired =>
+      'Wähle heute oder ein späteres Abreisedatum.';
 
   @override
   String get returnDateUnavailable => 'Wähle ein späteres Rückkehrdatum.';
@@ -209,13 +217,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get citySearchHint => 'Städte suchen';
 
   @override
-  String get cityOptionalHint => 'Wähle eine Stadt aus der Liste oder lasse das Feld leer.';
+  String get cityOptionalHint =>
+      'Wähle eine Stadt aus der Liste oder lasse das Feld leer.';
 
   @override
   String get clearCity => 'Stadt löschen';
 
   @override
-  String get destinationSelectionRequired => 'Wähle ein Land aus der Liste. Wähle eine Stadt aus der Liste oder lasse das Stadtfeld leer.';
+  String get destinationSelectionRequired =>
+      'Wähle ein Land aus der Liste. Wähle eine Stadt aus der Liste oder lasse das Stadtfeld leer.';
 
   @override
   String get destinationLoadError => 'Reiseziele konnten nicht geladen werden.';
@@ -240,11 +250,75 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get deleteLetterError => 'Der Brief konnte nicht gelöscht werden. Versuche es erneut.';
+  String get deleteLetterError =>
+      'Der Brief konnte nicht gelöscht werden. Versuche es erneut.';
 
   @override
   String get resumeDraft => 'Weiterschreiben';
 
   @override
   String get viewEnvelope => 'Umschlag ansehen';
+
+  @override
+  String get openingNotificationTitle => 'Zeit, deinen Brief zu öffnen';
+
+  @override
+  String openingNotificationBody(String destination) {
+    return 'Öffne deinen Brief an $destination.';
+  }
+
+  @override
+  String get openingNotificationPrivateBody =>
+      'Öffne deinen versiegelten Brief.';
+
+  @override
+  String get openingNotificationChannel => 'Briefe öffnen';
+
+  @override
+  String get openingNotificationDescription =>
+      'Erinnerungen, wenn deine Briefe bereit sind';
+
+  @override
+  String get openingReminder => 'Erinnerungen zum Öffnen';
+
+  @override
+  String get openingReminderHint =>
+      'Wir erinnern dich, wenn dein Brief bereit ist.';
+
+  @override
+  String get notificationOfferTitle => 'Sollen wir dich erinnern?';
+
+  @override
+  String get notificationOfferBody =>
+      'Erlaube Mitteilungen für das Öffnen deines Briefs. Bei blockierter Berechtigung kannst du sie in den Systemeinstellungen aktivieren.';
+
+  @override
+  String get allowNotifications => 'Mitteilungen erlauben';
+
+  @override
+  String get notificationLater => 'Später';
+
+  @override
+  String get notificationAccessOff =>
+      'Mitteilungen sind in den Systemeinstellungen deaktiviert.';
+
+  @override
+  String get notificationSettings => 'Mitteilungseinstellungen';
+
+  @override
+  String get notificationRetry => 'Erneut versuchen';
+
+  @override
+  String get notificationError =>
+      'Erinnerungen konnten nicht aktualisiert werden. Versuche es erneut.';
+
+  @override
+  String get hideDestination => 'Reiseziel in Mitteilungen ausblenden';
+
+  @override
+  String get openedLetter => 'Dein Brief ist offen';
+
+  @override
+  String get openedLetterNext =>
+      'Lies deinen Gruß noch einmal. Erinnerungen und Antworten folgen in einem späteren Update.';
 }

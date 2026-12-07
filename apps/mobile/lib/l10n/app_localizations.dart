@@ -68,7 +68,8 @@ import 'app_localizations_zh.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -76,7 +77,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -88,12 +90,13 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -106,7 +109,7 @@ abstract class AppLocalizations {
     Locale('pt'),
     Locale('pt', 'BR'),
     Locale('zh'),
-    Locale('zh', 'CN')
+    Locale('zh', 'CN'),
   ];
 
   /// No description provided for @appName.
@@ -540,9 +543,118 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View envelope'**
   String get viewEnvelope;
+
+  /// No description provided for @openingNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to open your letter'**
+  String get openingNotificationTitle;
+
+  /// No description provided for @openingNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your letter to {destination}.'**
+  String openingNotificationBody(String destination);
+
+  /// No description provided for @openingNotificationPrivateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your sealed letter.'**
+  String get openingNotificationPrivateBody;
+
+  /// No description provided for @openingNotificationChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter openings'**
+  String get openingNotificationChannel;
+
+  /// No description provided for @openingNotificationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders when your letters are ready to open'**
+  String get openingNotificationDescription;
+
+  /// No description provided for @openingReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening reminders'**
+  String get openingReminder;
+
+  /// No description provided for @openingReminderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll remind you when your letter is ready.'**
+  String get openingReminderHint;
+
+  /// No description provided for @notificationOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shall we remind you?'**
+  String get notificationOfferTitle;
+
+  /// No description provided for @notificationOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications to hear when your letter opens. If permission is blocked, you can enable it in system settings.'**
+  String get notificationOfferBody;
+
+  /// No description provided for @allowNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get allowNotifications;
+
+  /// No description provided for @notificationLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get notificationLater;
+
+  /// No description provided for @notificationAccessOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off in system settings.'**
+  String get notificationAccessOff;
+
+  /// No description provided for @notificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notificationSettings;
+
+  /// No description provided for @notificationRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get notificationRetry;
+
+  /// No description provided for @notificationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t update reminders. Please try again.'**
+  String get notificationError;
+
+  /// No description provided for @hideDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide destination in notifications'**
+  String get hideDestination;
+
+  /// No description provided for @openedLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your letter is open'**
+  String get openedLetter;
+
+  /// No description provided for @openedLetterNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this greeting close. Adding memories and receiving a reply will be available in a later update.'**
+  String get openedLetterNext;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -551,46 +663,66 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['de', 'en', 'es', 'fr', 'ja', 'ko', 'pt', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'ja',
+    'ko',
+    'pt',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
   // Lookup logic when language+country codes are specified.
   switch (locale.languageCode) {
-    case 'pt': {
-  switch (locale.countryCode) {
-    case 'BR': return AppLocalizationsPtBr();
-   }
-  break;
-   }
-    case 'zh': {
-  switch (locale.countryCode) {
-    case 'CN': return AppLocalizationsZhCn();
-   }
-  break;
-   }
+    case 'pt':
+      {
+        switch (locale.countryCode) {
+          case 'BR':
+            return AppLocalizationsPtBr();
+        }
+        break;
+      }
+    case 'zh':
+      {
+        switch (locale.countryCode) {
+          case 'CN':
+            return AppLocalizationsZhCn();
+        }
+        break;
+      }
   }
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'de': return AppLocalizationsDe();
-    case 'en': return AppLocalizationsEn();
-    case 'es': return AppLocalizationsEs();
-    case 'fr': return AppLocalizationsFr();
-    case 'ja': return AppLocalizationsJa();
-    case 'ko': return AppLocalizationsKo();
-    case 'pt': return AppLocalizationsPt();
-    case 'zh': return AppLocalizationsZh();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

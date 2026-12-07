@@ -194,7 +194,7 @@ class _JourneyCardState extends ConsumerState<_JourneyCard> {
     final trip = widget.trip;
     final l = AppLocalizations.of(context)!;
     final type = Theme.of(context).textTheme;
-    final sealed = trip.status == 'sealed';
+    final sealed = trip.status != 'draft';
     final status =
         sealed
             ? (trip.unlockAtUtc.isAfter(widget.nowUtc)
@@ -286,7 +286,7 @@ class _JourneyCardState extends ConsumerState<_JourneyCard> {
                 _deleting
                     ? null
                     : () => context.go(
-                      '/trip/${trip.id}/${sealed ? 'sealed' : 'write'}',
+                      '/trip/${trip.id}/${sealed ? 'open' : 'write'}',
                     ),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 6, 20, 18),
@@ -318,7 +318,11 @@ class _JourneyCardState extends ConsumerState<_JourneyCard> {
                   const Divider(height: 1, color: DearTripColors.line),
                   const SizedBox(height: 12),
                   Text(
-                    sealed ? l.viewEnvelope : l.resumeDraft,
+                    sealed
+                        ? (trip.unlockAtUtc.isAfter(widget.nowUtc)
+                            ? l.viewEnvelope
+                            : l.openedLetter)
+                        : l.resumeDraft,
                     style: type.labelMedium?.copyWith(
                       color:
                           _deleting
