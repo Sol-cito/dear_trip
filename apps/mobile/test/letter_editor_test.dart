@@ -9,8 +9,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _TestClock implements AppClock {
+  DateTime current = DateTime.utc(2026, 12, 4);
   @override
-  DateTime nowUtc() => DateTime.utc(2026, 12, 4);
+  DateTime nowUtc() => current;
 }
 
 void main() {
@@ -23,7 +24,8 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     final db = DearTripDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
-    final now = _TestClock().nowUtc();
+    final clock = _TestClock();
+    final now = clock.nowUtc();
     final longDraft = '가' * 112;
     await db
         .into(db.tripRecords)
@@ -47,7 +49,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          clockProvider.overrideWithValue(_TestClock()),
+          clockProvider.overrideWithValue(clock),
           tripDatabaseProvider.overrideWithValue(db),
         ],
         child: const DearTripApp(),
@@ -105,10 +107,12 @@ void main() {
       matching: find.byType(FilledButton),
     );
     expect(tester.getCenter(back).dy, tester.getCenter(confirm).dy);
+    clock.current = DateTime.utc(2026, 12, 4, 6, 17);
     await tester.tap(confirm);
     await tester.pumpAndSettle();
     final trip = await db.select(db.tripRecords).getSingle();
     expect(trip.status, 'sealed');
     expect(trip.letterBody, shortBody);
+    expect(trip.unlockAtUtc.toUtc(), DateTime.utc(2026, 12, 6, 6, 17));
   });
 }

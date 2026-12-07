@@ -26,6 +26,35 @@ void main() {
     );
   });
 
+  test('opening follows writing time in trip timezone across DST', () {
+    final dates = TripDates();
+    expect(
+      dates.openingAtWritingTime(
+        DateTime.utc(2027, 3, 15),
+        DateTime.utc(2027, 3, 12, 20, 23, 40),
+        'America/New_York',
+      ),
+      DateTime.utc(2027, 3, 15, 19, 23, 40),
+    );
+    final sameDay = DateTime.utc(2027, 1, 1, 23, 42);
+    expect(
+      dates.openingAtWritingTime(
+        DateTime.utc(2027, 1, 2),
+        sameDay,
+        'Asia/Seoul',
+      ),
+      sameDay,
+    );
+    expect(
+      () => dates.openingAtWritingTime(
+        DateTime.utc(2027, 3, 14),
+        DateTime.utc(2027, 3, 12, 7, 30),
+        'America/New_York',
+      ),
+      throwsFormatException,
+    );
+  });
+
   test('draft persists and sealed letter cannot be overwritten', () async {
     final db = DearTripDatabase.forTesting(NativeDatabase.memory());
     addTearDown(db.close);
@@ -48,11 +77,28 @@ void main() {
     );
     expect(await repo.updateDraftLetter('t1', '첫 편지', now), isTrue);
     expect((await repo.findById('t1'))!.letterBody, '첫 편지');
-    expect(await repo.sealDraft('t1', '첫 편지', now), isTrue);
+    expect(
+      await repo.sealDraft(
+        't1',
+        '첫 편지',
+        now,
+        unlockAtUtc: DateTime.utc(2027, 1, 5),
+      ),
+      isTrue,
+    );
     expect(await repo.updateDraftLetter('t1', 'changed', now), isFalse);
-    expect(await repo.sealDraft('t1', 'changed', now), isFalse);
+    expect(
+      await repo.sealDraft(
+        't1',
+        'changed',
+        now,
+        unlockAtUtc: DateTime.utc(2027, 1, 6),
+      ),
+      isFalse,
+    );
     final sealed = await repo.findById('t1');
     expect(sealed!.status, 'sealed');
     expect(sealed.letterBody, '첫 편지');
+    expect(sealed.unlockAtUtc.toUtc(), DateTime.utc(2027, 1, 5));
   });
 }

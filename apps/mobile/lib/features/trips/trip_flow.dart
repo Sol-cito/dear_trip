@@ -113,12 +113,12 @@ class _TripDetailsScreenState extends ConsumerState<TripDetailsScreen> {
     try {
       unlock = ref
           .read(tripDatesProvider)
-          .atLocalTime(returnDate, 20, 0, timezone);
+          .openingAtWritingTime(returnDate, now, timezone);
     } on FormatException {
       setState(() => error = l.returnDateUnavailable);
       return;
     }
-    if (returnDate.isBefore(departure) || !unlock.isAfter(now)) {
+    if (returnDate.isBefore(departure) || unlock.isBefore(now)) {
       setState(() => error = l.returnDateUnavailable);
       return;
     }
@@ -527,10 +527,6 @@ class _LetterScreenState extends ConsumerState<LetterScreen>
       setState(() => error = l.letterError(_letterLimit));
       return;
     }
-    if (!trip!.unlockAtUtc.isAfter(ref.read(clockProvider).nowUtc())) {
-      setState(() => error = l.futureTripError);
-      return;
-    }
     FocusScope.of(context).unfocus();
     debounce?.cancel();
     await _save();
@@ -578,19 +574,22 @@ class _LetterScreenState extends ConsumerState<LetterScreen>
           ),
     );
     if (confirm != true || !mounted) return;
-    if (!trip!.unlockAtUtc.isAfter(ref.read(clockProvider).nowUtc())) {
-      setState(() => error = l.futureTripError);
-      return;
-    }
     setState(() => sealing = true);
     try {
+      final now = ref.read(clockProvider).nowUtc();
+      final unlock = ref
+          .read(tripDatesProvider)
+          .openingAtWritingTime(trip!.endDate.toUtc(), now, trip!.timezoneId);
+      if (unlock.isBefore(now)) {
+        setState(() {
+          sealing = false;
+          error = l.futureTripError;
+        });
+        return;
+      }
       final sealed = await ref
           .read(tripRepositoryProvider)
-          .sealDraft(
-            widget.tripId,
-            body.text,
-            ref.read(clockProvider).nowUtc(),
-          );
+          .sealDraft(widget.tripId, body.text, now, unlockAtUtc: unlock);
       if (mounted) {
         if (sealed) {
           context.go('/trip/${widget.tripId}/sealed');
@@ -600,6 +599,13 @@ class _LetterScreenState extends ConsumerState<LetterScreen>
             error = l.tripUnavailable;
           });
         }
+      }
+    } on FormatException {
+      if (mounted) {
+        setState(() {
+          sealing = false;
+          error = l.returnDateUnavailable;
+        });
       }
     } catch (_) {
       if (mounted) {

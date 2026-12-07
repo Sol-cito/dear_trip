@@ -45,7 +45,12 @@ class TripRepository {
     return changed == 1;
   }
 
-  Future<bool> sealDraft(String id, String body, DateTime nowUtc) async {
+  Future<bool> sealDraft(
+    String id,
+    String body,
+    DateTime nowUtc, {
+    required DateTime unlockAtUtc,
+  }) async {
     final changed = await (database.update(database.tripRecords)..where(
       (table) => table.id.equals(id) & table.status.equals('draft'),
     )).write(
@@ -53,6 +58,7 @@ class TripRepository {
         status: const Value('sealed'),
         letterBody: Value(body),
         updatedAtUtc: Value(nowUtc),
+        unlockAtUtc: Value(unlockAtUtc),
       ),
     );
     return changed == 1;

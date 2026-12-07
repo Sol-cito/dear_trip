@@ -62,6 +62,26 @@ class TripDates {
   DateTime localDate(DateTime utc, String zone) =>
       tz.TZDateTime.from(utc, tz.getLocation(zone));
 
+  DateTime openingAtWritingTime(
+    DateTime returnDate,
+    DateTime writtenAtUtc,
+    String zone,
+  ) {
+    final written = localDate(writtenAtUtc, zone);
+    if (returnDate.year == written.year &&
+        returnDate.month == written.month &&
+        returnDate.day == written.day) {
+      return writtenAtUtc;
+    }
+    return atLocalTime(returnDate, written.hour, written.minute, zone).add(
+      Duration(
+        seconds: written.second,
+        milliseconds: written.millisecond,
+        microseconds: written.microsecond,
+      ),
+    );
+  }
+
   int calendarDaysUntil(DateTime nowUtc, DateTime unlockUtc, String zone) {
     final now = localDate(nowUtc, zone);
     final unlock = localDate(unlockUtc, zone);
