@@ -1,1 +1,117 @@
-{"@@locale":"zh_CN","appName":"Dear Trip","tagline":"写信给旅程，旅程也会回信。","exploreApp":"浏览应用","myJourneys":"我的旅程","emptyCollection":"你的旅行书信会显示在这里。","setupOnly":"项目已准备就绪。创建旅程将在下一阶段提供。","settings":"设置","back":"返回","localFirstNotice":"旅程记录将保存在此设备上。准备阶段暂不启用 AI 和购买功能。"}
+{
+  "@@locale": "zh_CN",
+  "appName": "Dear Trip",
+  "tagline": "写信给旅程，\n旅程也会回信。",
+  "exploreApp": "浏览应用",
+  "myJourneys": "我的旅程",
+  "emptyCollection": "你的旅行书信会显示在这里。",
+  "setupOnly": "项目已准备就绪。创建旅程将在下一阶段提供。",
+  "settings": "设置",
+  "back": "返回",
+  "localFirstNotice": "旅程记录将保存在此设备上。准备阶段暂不启用 AI 和购买功能。",
+  "writeFirstLetter": "写下第一封信",
+  "newJourney": "新的旅程",
+  "addressYourLetter": "填写收信地址",
+  "whereGoing": "我们要去哪里？",
+  "destination": "目的地",
+  "departure": "出发日期",
+  "returnDate": "返回日期",
+  "replyOpens": "回信开启时间",
+  "tripTimezone": "旅行时区",
+  "sealUntilTime": "在此之前，信件将保持封存。",
+  "continueToLetter": "继续写信",
+  "tripDetailsError": "请输入目的地和有效的旅行日期。",
+  "invalidUnlockTime": "请选择有效的当地时间。",
+  "futureTripError": "请选择未来的旅行和开启时间。",
+  "writeLetter": "写信",
+  "stepTwo": "第 2 步，共 2 步",
+  "beforeWeMeet": "在我们相遇之前。",
+  "letterHint": "一两句话就够了。",
+  "dearDestination": "亲爱的{destination}：",
+  "@dearDestination": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "letterPlaceholder": "给这段旅程写几句话吧…",
+  "characterCount": "{count} / {limit} 字",
+  "@characterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "sealWarning": "封存后，在开启时间之前不能阅读或修改。",
+  "letterError": "请写一封 1 到 {limit} 字的信。",
+  "sealMyLetter": "封存信件",
+  "sealConfirmTitle": "把信放进信封吗？",
+  "sealConfirmBody": "开启时间之前不能阅读或修改。",
+  "tripUnavailable": "无法查看这封信。",
+  "daysUntil": "D-{days}",
+  "@daysUntil": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "openingDay": "开启之日",
+  "hoursUntil": "{hours}小时{minutes}分钟",
+  "@hoursUntil": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sealedTo": "致{destination} · 已封存",
+  "@sealedTo": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "untilReplyOpens": "距离回信开启",
+  "letterTuckedAway": "你的信将在信封中等待开启。",
+  "sealedLetter": "已封存的信",
+  "draftLetter": "草稿",
+  "storageError": "无法加载你的旅程。",
+  "openingPreview": "开启：{moment}",
+  "@openingPreview": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "automaticOpeningNote": "你的信将在旅程结束后开启。",
+  "tripStep": "第 {step} 步，共 3 步",
+  "nextStep": "下一步",
+  "whenDeparting": "你什么时候出发？",
+  "whenReturning": "你什么时候回来？",
+  "destinationRequired": "请输入目的地。",
+  "departureDateExpired": "请选择今天或之后的出发日期。",
+  "returnDateUnavailable": "请选择更晚的返回日期。",
+  "letterBodyLabel": "信件正文",
+  "letterPromptTitle": "不知道怎么开头？",
+  "letterPromptPromise": "一个承诺：“这一次，我一定会腾出时间去……”",
+  "letterPromptWish": "一个愿望：“希望你能让我看到……”",
+  "letterPromptTakeaway": "想带回家的东西：“我想带着……回来。”",
+  "@letterError": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  }
+}

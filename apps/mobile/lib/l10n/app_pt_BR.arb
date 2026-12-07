@@ -1,1 +1,117 @@
-{"@@locale":"pt_BR","appName":"Dear Trip","tagline":"Escreva para sua viagem. Sua viagem responde.","exploreApp":"Explorar o aplicativo","myJourneys":"Minhas viagens","emptyCollection":"Suas cartas aparecerão aqui.","setupOnly":"O projeto está preparado. A criação de viagens virá na próxima etapa.","settings":"Configurações","back":"Voltar","localFirstNotice":"Suas viagens serão armazenadas neste dispositivo. IA e compras estão desativadas durante a preparação."}
+{
+  "@@locale": "pt_BR",
+  "appName": "Dear Trip",
+  "tagline": "Escreva para sua viagem.\nSua viagem responde.",
+  "exploreApp": "Explorar o aplicativo",
+  "myJourneys": "Minhas viagens",
+  "emptyCollection": "Suas cartas aparecerão aqui.",
+  "setupOnly": "O projeto está preparado. A criação de viagens virá na próxima etapa.",
+  "settings": "Configurações",
+  "back": "Voltar",
+  "localFirstNotice": "Suas viagens serão armazenadas neste dispositivo. IA e compras estão desativadas durante a preparação.",
+  "writeFirstLetter": "Escrever a primeira carta",
+  "newJourney": "Nova viagem",
+  "addressYourLetter": "ENDERECE SUA CARTA",
+  "whereGoing": "Para onde vamos?",
+  "destination": "Destino",
+  "departure": "Partida",
+  "returnDate": "Retorno",
+  "replyOpens": "A resposta abre em",
+  "tripTimezone": "Fuso horário da viagem",
+  "sealUntilTime": "Sua carta ficará lacrada até esse momento.",
+  "continueToLetter": "Continuar para a carta",
+  "tripDetailsError": "Informe um destino e datas válidas.",
+  "invalidUnlockTime": "Escolha um horário local válido.",
+  "futureTripError": "Escolha uma viagem e abertura futuras.",
+  "writeLetter": "Escrever uma carta",
+  "stepTwo": "ETAPA 2 / 2",
+  "beforeWeMeet": "Antes de nos conhecermos.",
+  "letterHint": "Uma ou duas frases bastam.",
+  "dearDestination": "Querido {destination},",
+  "@dearDestination": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "letterPlaceholder": "Escreva algumas palavras para sua viagem…",
+  "characterCount": "{count} / {limit} caracteres",
+  "@characterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "sealWarning": "Depois de lacrada, a carta não poderá ser lida nem editada até a abertura.",
+  "letterError": "Escreva uma carta de 1 a {limit} caracteres.",
+  "sealMyLetter": "Lacrar minha carta",
+  "sealConfirmTitle": "Colocar a carta no envelope?",
+  "sealConfirmBody": "Você não poderá ler nem editar até a abertura.",
+  "tripUnavailable": "Esta carta não está disponível.",
+  "daysUntil": "D-{days}",
+  "@daysUntil": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "openingDay": "Dia da abertura",
+  "hoursUntil": "{hours} h {minutes} min",
+  "@hoursUntil": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sealedTo": "PARA {destination} · LACRADA",
+  "@sealedTo": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "untilReplyOpens": "Até sua resposta abrir",
+  "letterTuckedAway": "Sua carta está guardada até a hora chegar.",
+  "sealedLetter": "Carta lacrada",
+  "draftLetter": "Rascunho",
+  "storageError": "Não foi possível carregar suas viagens.",
+  "openingPreview": "Abertura: {moment}",
+  "@openingPreview": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "automaticOpeningNote": "Sua carta ficará lacrada até depois da viagem.",
+  "tripStep": "Etapa {step} de 3",
+  "nextStep": "Avançar",
+  "whenDeparting": "Quando você vai partir?",
+  "whenReturning": "Quando você vai voltar?",
+  "destinationRequired": "Informe um destino.",
+  "departureDateExpired": "Escolha hoje ou uma data de partida posterior.",
+  "returnDateUnavailable": "Escolha uma data de retorno posterior.",
+  "letterBodyLabel": "Texto da carta",
+  "letterPromptTitle": "Precisa de uma frase para começar?",
+  "letterPromptPromise": "Uma promessa: “Desta vez, vou reservar um tempo para…”",
+  "letterPromptWish": "Um desejo: “Espero que você me mostre…”",
+  "letterPromptTakeaway": "Algo para trazer: “Quero voltar com…”",
+  "@letterError": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  }
+}

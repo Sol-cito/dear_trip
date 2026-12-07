@@ -12,7 +12,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Dear Trip';
 
   @override
-  String get tagline => 'You write to your trip. Your trip writes back.';
+  String get tagline => 'You write to your trip.\nYour trip writes back.';
 
   @override
   String get exploreApp => 'Explore the app';
@@ -24,7 +24,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyCollection => 'Your correspondence will appear here.';
 
   @override
-  String get setupOnly => 'Project setup is complete. Journey creation arrives in the next milestone.';
+  String get setupOnly =>
+      'Project setup is complete. Journey creation arrives in the next milestone.';
 
   @override
   String get settings => 'Settings';
@@ -33,5 +34,177 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
-  String get localFirstNotice => 'Your journeys will be stored on this device. AI and purchases are disabled during setup.';
+  String get localFirstNotice =>
+      'Your journeys will be stored on this device. AI and purchases are disabled during setup.';
+
+  @override
+  String get writeFirstLetter => 'Write my first letter';
+
+  @override
+  String get newJourney => 'New journey';
+
+  @override
+  String get addressYourLetter => 'ADDRESS YOUR LETTER';
+
+  @override
+  String get whereGoing => 'Where are we going?';
+
+  @override
+  String get destination => 'Destination';
+
+  @override
+  String get departure => 'Departure';
+
+  @override
+  String get returnDate => 'Return';
+
+  @override
+  String get replyOpens => 'Reply opens';
+
+  @override
+  String get tripTimezone => 'Trip timezone';
+
+  @override
+  String get sealUntilTime => 'Your letter stays sealed until this moment.';
+
+  @override
+  String get continueToLetter => 'Continue to letter';
+
+  @override
+  String get tripDetailsError => 'Enter a destination and valid travel dates.';
+
+  @override
+  String get invalidUnlockTime => 'Choose a valid local opening time.';
+
+  @override
+  String get futureTripError => 'Choose a future trip and opening time.';
+
+  @override
+  String get writeLetter => 'Write a letter';
+
+  @override
+  String get stepTwo => 'STEP 2 / 2';
+
+  @override
+  String get beforeWeMeet => 'Before we meet.';
+
+  @override
+  String get letterHint => 'A sentence or two is enough.';
+
+  @override
+  String dearDestination(String destination) {
+    return 'Dear $destination,';
+  }
+
+  @override
+  String get letterPlaceholder => 'Write a few words to your trip…';
+
+  @override
+  String characterCount(int count, int limit) {
+    return '$count / $limit characters';
+  }
+
+  @override
+  String get sealWarning =>
+      'Once sealed, you cannot read or edit this letter until the opening time.';
+
+  @override
+  String letterError(int limit) {
+    return 'Write a letter between 1 and $limit characters.';
+  }
+
+  @override
+  String get sealMyLetter => 'Seal my letter';
+
+  @override
+  String get sealConfirmTitle => 'Put this letter in its envelope?';
+
+  @override
+  String get sealConfirmBody =>
+      'You cannot read or edit it until the chosen opening time.';
+
+  @override
+  String get tripUnavailable => 'This letter is unavailable.';
+
+  @override
+  String daysUntil(int days) {
+    return 'D-$days';
+  }
+
+  @override
+  String get openingDay => 'Opening day';
+
+  @override
+  String hoursUntil(int hours, int minutes) {
+    return '${hours}h ${minutes}m';
+  }
+
+  @override
+  String sealedTo(String destination) {
+    return 'TO $destination · SEALED';
+  }
+
+  @override
+  String get untilReplyOpens => 'Until your reply opens';
+
+  @override
+  String get letterTuckedAway => 'Your letter is tucked away until it is time.';
+
+  @override
+  String get sealedLetter => 'Sealed letter';
+
+  @override
+  String get draftLetter => 'Draft letter';
+
+  @override
+  String get storageError => 'Could not load your journeys.';
+
+  @override
+  String openingPreview(String moment) {
+    return 'Opens: $moment';
+  }
+
+  @override
+  String get automaticOpeningNote =>
+      'Your letter will stay sealed until after your trip.';
+
+  @override
+  String tripStep(int step) {
+    return 'Step $step of 3';
+  }
+
+  @override
+  String get nextStep => 'Next';
+
+  @override
+  String get whenDeparting => 'When do you leave?';
+
+  @override
+  String get whenReturning => 'When do you get back?';
+
+  @override
+  String get destinationRequired => 'Enter a destination.';
+
+  @override
+  String get departureDateExpired => 'Choose today or a later departure date.';
+
+  @override
+  String get returnDateUnavailable => 'Choose a later return date.';
+
+  @override
+  String get letterBodyLabel => 'Letter text';
+
+  @override
+  String get letterPromptTitle => 'Need an opening line?';
+
+  @override
+  String get letterPromptPromise =>
+      'A promise: “This time, I’ll make time to…”';
+
+  @override
+  String get letterPromptWish => 'A wish: “I hope you’ll show me…”';
+
+  @override
+  String get letterPromptTakeaway =>
+      'Something to bring home: “I want to come back with…”';
 }

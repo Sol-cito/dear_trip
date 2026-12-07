@@ -12,7 +12,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appName => 'Dear Trip';
 
   @override
-  String get tagline => 'Schreib deiner Reise. Deine Reise schreibt zurück.';
+  String get tagline => 'Schreib deiner Reise.\nDeine Reise schreibt zurück.';
 
   @override
   String get exploreApp => 'App erkunden';
@@ -24,7 +24,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get emptyCollection => 'Deine Briefe erscheinen hier.';
 
   @override
-  String get setupOnly => 'Das Projekt ist vorbereitet. Reisen kannst du im nächsten Schritt erstellen.';
+  String get setupOnly =>
+      'Das Projekt ist vorbereitet. Reisen kannst du im nächsten Schritt erstellen.';
 
   @override
   String get settings => 'Einstellungen';
@@ -33,5 +34,180 @@ class AppLocalizationsDe extends AppLocalizations {
   String get back => 'Zurück';
 
   @override
-  String get localFirstNotice => 'Deine Reisen werden auf diesem Gerät gespeichert. KI und Käufe sind während der Einrichtung deaktiviert.';
+  String get localFirstNotice =>
+      'Deine Reisen werden auf diesem Gerät gespeichert. KI und Käufe sind während der Einrichtung deaktiviert.';
+
+  @override
+  String get writeFirstLetter => 'Meinen ersten Brief schreiben';
+
+  @override
+  String get newJourney => 'Neue Reise';
+
+  @override
+  String get addressYourLetter => 'ADRESSIERE DEINEN BRIEF';
+
+  @override
+  String get whereGoing => 'Wohin geht die Reise?';
+
+  @override
+  String get destination => 'Reiseziel';
+
+  @override
+  String get departure => 'Abreise';
+
+  @override
+  String get returnDate => 'Rückkehr';
+
+  @override
+  String get replyOpens => 'Antwort öffnet sich';
+
+  @override
+  String get tripTimezone => 'Zeitzone der Reise';
+
+  @override
+  String get sealUntilTime =>
+      'Dein Brief bleibt bis zu diesem Moment verschlossen.';
+
+  @override
+  String get continueToLetter => 'Weiter zum Brief';
+
+  @override
+  String get tripDetailsError =>
+      'Gib ein Reiseziel und gültige Reisedaten ein.';
+
+  @override
+  String get invalidUnlockTime => 'Wähle eine gültige Ortszeit.';
+
+  @override
+  String get futureTripError => 'Wähle eine zukünftige Reise und Öffnungszeit.';
+
+  @override
+  String get writeLetter => 'Brief schreiben';
+
+  @override
+  String get stepTwo => 'SCHRITT 2 / 2';
+
+  @override
+  String get beforeWeMeet => 'Bevor wir uns begegnen.';
+
+  @override
+  String get letterHint => 'Ein oder zwei Sätze reichen.';
+
+  @override
+  String dearDestination(String destination) {
+    return 'Liebes $destination,';
+  }
+
+  @override
+  String get letterPlaceholder => 'Schreib ein paar Worte an deine Reise…';
+
+  @override
+  String characterCount(int count, int limit) {
+    return '$count / $limit Zeichen';
+  }
+
+  @override
+  String get sealWarning =>
+      'Nach dem Versiegeln kannst du den Brief bis zur Öffnung weder lesen noch bearbeiten.';
+
+  @override
+  String letterError(int limit) {
+    return 'Schreibe einen Brief mit 1 bis $limit Zeichen.';
+  }
+
+  @override
+  String get sealMyLetter => 'Brief versiegeln';
+
+  @override
+  String get sealConfirmTitle => 'Den Brief in den Umschlag legen?';
+
+  @override
+  String get sealConfirmBody =>
+      'Du kannst ihn bis zur Öffnung weder lesen noch bearbeiten.';
+
+  @override
+  String get tripUnavailable => 'Dieser Brief ist nicht verfügbar.';
+
+  @override
+  String daysUntil(int days) {
+    return 'D-$days';
+  }
+
+  @override
+  String get openingDay => 'Tag der Öffnung';
+
+  @override
+  String hoursUntil(int hours, int minutes) {
+    return '$hours Std. $minutes Min.';
+  }
+
+  @override
+  String sealedTo(String destination) {
+    return 'AN $destination · VERSIEGELT';
+  }
+
+  @override
+  String get untilReplyOpens => 'Bis sich deine Antwort öffnet';
+
+  @override
+  String get letterTuckedAway => 'Dein Brief wartet bis dahin im Umschlag.';
+
+  @override
+  String get sealedLetter => 'Versiegelter Brief';
+
+  @override
+  String get draftLetter => 'Entwurf';
+
+  @override
+  String get storageError => 'Deine Reisen konnten nicht geladen werden.';
+
+  @override
+  String openingPreview(String moment) {
+    return 'Öffnung: $moment';
+  }
+
+  @override
+  String get automaticOpeningNote =>
+      'Dein Brief bleibt bis nach der Reise verschlossen.';
+
+  @override
+  String tripStep(int step) {
+    return 'Schritt $step von 3';
+  }
+
+  @override
+  String get nextStep => 'Weiter';
+
+  @override
+  String get whenDeparting => 'Wann fährst du los?';
+
+  @override
+  String get whenReturning => 'Wann kommst du zurück?';
+
+  @override
+  String get destinationRequired => 'Gib ein Reiseziel ein.';
+
+  @override
+  String get departureDateExpired =>
+      'Wähle heute oder ein späteres Abreisedatum.';
+
+  @override
+  String get returnDateUnavailable => 'Wähle ein späteres Rückkehrdatum.';
+
+  @override
+  String get letterBodyLabel => 'Brieftext';
+
+  @override
+  String get letterPromptTitle => 'Wie anfangen?';
+
+  @override
+  String get letterPromptPromise =>
+      'Ein Versprechen: „Diesmal nehme ich mir Zeit für …“';
+
+  @override
+  String get letterPromptWish => 'Ein Wunsch: „Ich hoffe, du zeigst mir …“';
+
+  @override
+  String get letterPromptTakeaway =>
+      'Etwas für zu Hause: „Ich möchte mit … zurückkommen.“';
 }

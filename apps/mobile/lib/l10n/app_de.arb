@@ -1,1 +1,117 @@
-{"@@locale":"de","appName":"Dear Trip","tagline":"Schreib deiner Reise. Deine Reise schreibt zurück.","exploreApp":"App erkunden","myJourneys":"Meine Reisen","emptyCollection":"Deine Briefe erscheinen hier.","setupOnly":"Das Projekt ist vorbereitet. Reisen kannst du im nächsten Schritt erstellen.","settings":"Einstellungen","back":"Zurück","localFirstNotice":"Deine Reisen werden auf diesem Gerät gespeichert. KI und Käufe sind während der Einrichtung deaktiviert."}
+{
+  "@@locale": "de",
+  "appName": "Dear Trip",
+  "tagline": "Schreib deiner Reise.\nDeine Reise schreibt zurück.",
+  "exploreApp": "App erkunden",
+  "myJourneys": "Meine Reisen",
+  "emptyCollection": "Deine Briefe erscheinen hier.",
+  "setupOnly": "Das Projekt ist vorbereitet. Reisen kannst du im nächsten Schritt erstellen.",
+  "settings": "Einstellungen",
+  "back": "Zurück",
+  "localFirstNotice": "Deine Reisen werden auf diesem Gerät gespeichert. KI und Käufe sind während der Einrichtung deaktiviert.",
+  "writeFirstLetter": "Meinen ersten Brief schreiben",
+  "newJourney": "Neue Reise",
+  "addressYourLetter": "ADRESSIERE DEINEN BRIEF",
+  "whereGoing": "Wohin geht die Reise?",
+  "destination": "Reiseziel",
+  "departure": "Abreise",
+  "returnDate": "Rückkehr",
+  "replyOpens": "Antwort öffnet sich",
+  "tripTimezone": "Zeitzone der Reise",
+  "sealUntilTime": "Dein Brief bleibt bis zu diesem Moment verschlossen.",
+  "continueToLetter": "Weiter zum Brief",
+  "tripDetailsError": "Gib ein Reiseziel und gültige Reisedaten ein.",
+  "invalidUnlockTime": "Wähle eine gültige Ortszeit.",
+  "futureTripError": "Wähle eine zukünftige Reise und Öffnungszeit.",
+  "writeLetter": "Brief schreiben",
+  "stepTwo": "SCHRITT 2 / 2",
+  "beforeWeMeet": "Bevor wir uns begegnen.",
+  "letterHint": "Ein oder zwei Sätze reichen.",
+  "dearDestination": "Liebes {destination},",
+  "letterPlaceholder": "Schreib ein paar Worte an deine Reise…",
+  "characterCount": "{count} / {limit} Zeichen",
+  "sealWarning": "Nach dem Versiegeln kannst du den Brief bis zur Öffnung weder lesen noch bearbeiten.",
+  "letterError": "Schreibe einen Brief mit 1 bis {limit} Zeichen.",
+  "sealMyLetter": "Brief versiegeln",
+  "sealConfirmTitle": "Den Brief in den Umschlag legen?",
+  "sealConfirmBody": "Du kannst ihn bis zur Öffnung weder lesen noch bearbeiten.",
+  "tripUnavailable": "Dieser Brief ist nicht verfügbar.",
+  "daysUntil": "D-{days}",
+  "openingDay": "Tag der Öffnung",
+  "hoursUntil": "{hours} Std. {minutes} Min.",
+  "sealedTo": "AN {destination} · VERSIEGELT",
+  "untilReplyOpens": "Bis sich deine Antwort öffnet",
+  "letterTuckedAway": "Dein Brief wartet bis dahin im Umschlag.",
+  "sealedLetter": "Versiegelter Brief",
+  "draftLetter": "Entwurf",
+  "storageError": "Deine Reisen konnten nicht geladen werden.",
+  "@dearDestination": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "@characterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "@daysUntil": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@hoursUntil": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@sealedTo": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "openingPreview": "Öffnung: {moment}",
+  "@openingPreview": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "automaticOpeningNote": "Dein Brief bleibt bis nach der Reise verschlossen.",
+  "tripStep": "Schritt {step} von 3",
+  "nextStep": "Weiter",
+  "whenDeparting": "Wann fährst du los?",
+  "whenReturning": "Wann kommst du zurück?",
+  "destinationRequired": "Gib ein Reiseziel ein.",
+  "departureDateExpired": "Wähle heute oder ein späteres Abreisedatum.",
+  "returnDateUnavailable": "Wähle ein späteres Rückkehrdatum.",
+  "letterBodyLabel": "Brieftext",
+  "letterPromptTitle": "Wie anfangen?",
+  "letterPromptPromise": "Ein Versprechen: „Diesmal nehme ich mir Zeit für …“",
+  "letterPromptWish": "Ein Wunsch: „Ich hoffe, du zeigst mir …“",
+  "letterPromptTakeaway": "Etwas für zu Hause: „Ich möchte mit … zurückkommen.“",
+  "@letterError": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  }
+}

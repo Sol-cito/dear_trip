@@ -12,7 +12,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appName => 'Dear Trip';
 
   @override
-  String get tagline => 'Escreva para sua viagem. Sua viagem responde.';
+  String get tagline => 'Escreva para sua viagem.\nSua viagem responde.';
 
   @override
   String get exploreApp => 'Explorar o aplicativo';
@@ -24,7 +24,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emptyCollection => 'Suas cartas aparecerão aqui.';
 
   @override
-  String get setupOnly => 'O projeto está preparado. A criação de viagens virá na próxima etapa.';
+  String get setupOnly =>
+      'O projeto está preparado. A criação de viagens virá na próxima etapa.';
 
   @override
   String get settings => 'Configurações';
@@ -33,18 +34,190 @@ class AppLocalizationsPt extends AppLocalizations {
   String get back => 'Voltar';
 
   @override
-  String get localFirstNotice => 'Suas viagens serão armazenadas neste dispositivo. IA e compras estão desativadas durante a preparação.';
+  String get localFirstNotice =>
+      'Suas viagens serão armazenadas neste dispositivo. IA e compras estão desativadas durante a preparação.';
+
+  @override
+  String get writeFirstLetter => 'Escrever a primeira carta';
+
+  @override
+  String get newJourney => 'Nova viagem';
+
+  @override
+  String get addressYourLetter => 'ENDERECE SUA CARTA';
+
+  @override
+  String get whereGoing => 'Para onde vamos?';
+
+  @override
+  String get destination => 'Destino';
+
+  @override
+  String get departure => 'Partida';
+
+  @override
+  String get returnDate => 'Retorno';
+
+  @override
+  String get replyOpens => 'A resposta abre em';
+
+  @override
+  String get tripTimezone => 'Fuso horário da viagem';
+
+  @override
+  String get sealUntilTime => 'Sua carta ficará lacrada até esse momento.';
+
+  @override
+  String get continueToLetter => 'Continuar para a carta';
+
+  @override
+  String get tripDetailsError => 'Informe um destino e datas válidas.';
+
+  @override
+  String get invalidUnlockTime => 'Escolha um horário local válido.';
+
+  @override
+  String get futureTripError => 'Escolha uma viagem e abertura futuras.';
+
+  @override
+  String get writeLetter => 'Escrever uma carta';
+
+  @override
+  String get stepTwo => 'ETAPA 2 / 2';
+
+  @override
+  String get beforeWeMeet => 'Antes de nos conhecermos.';
+
+  @override
+  String get letterHint => 'Uma ou duas frases bastam.';
+
+  @override
+  String dearDestination(String destination) {
+    return 'Querido $destination,';
+  }
+
+  @override
+  String get letterPlaceholder => 'Escreva algumas palavras para sua viagem…';
+
+  @override
+  String characterCount(int count, int limit) {
+    return '$count / $limit caracteres';
+  }
+
+  @override
+  String get sealWarning =>
+      'Depois de lacrada, a carta não poderá ser lida nem editada até a abertura.';
+
+  @override
+  String letterError(int limit) {
+    return 'Escreva uma carta de 1 a $limit caracteres.';
+  }
+
+  @override
+  String get sealMyLetter => 'Lacrar minha carta';
+
+  @override
+  String get sealConfirmTitle => 'Colocar a carta no envelope?';
+
+  @override
+  String get sealConfirmBody =>
+      'Você não poderá ler nem editar até a abertura.';
+
+  @override
+  String get tripUnavailable => 'Esta carta não está disponível.';
+
+  @override
+  String daysUntil(int days) {
+    return 'D-$days';
+  }
+
+  @override
+  String get openingDay => 'Dia da abertura';
+
+  @override
+  String hoursUntil(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String sealedTo(String destination) {
+    return 'PARA $destination · LACRADA';
+  }
+
+  @override
+  String get untilReplyOpens => 'Até sua resposta abrir';
+
+  @override
+  String get letterTuckedAway => 'Sua carta está guardada até a hora chegar.';
+
+  @override
+  String get sealedLetter => 'Carta lacrada';
+
+  @override
+  String get draftLetter => 'Rascunho';
+
+  @override
+  String get storageError => 'Não foi possível carregar suas viagens.';
+
+  @override
+  String openingPreview(String moment) {
+    return 'Abertura: $moment';
+  }
+
+  @override
+  String get automaticOpeningNote =>
+      'Sua carta ficará lacrada até depois da viagem.';
+
+  @override
+  String tripStep(int step) {
+    return 'Etapa $step de 3';
+  }
+
+  @override
+  String get nextStep => 'Avançar';
+
+  @override
+  String get whenDeparting => 'Quando você vai partir?';
+
+  @override
+  String get whenReturning => 'Quando você vai voltar?';
+
+  @override
+  String get destinationRequired => 'Informe um destino.';
+
+  @override
+  String get departureDateExpired =>
+      'Escolha hoje ou uma data de partida posterior.';
+
+  @override
+  String get returnDateUnavailable => 'Escolha uma data de retorno posterior.';
+
+  @override
+  String get letterBodyLabel => 'Texto da carta';
+
+  @override
+  String get letterPromptTitle => 'Precisa de uma frase para começar?';
+
+  @override
+  String get letterPromptPromise =>
+      'Uma promessa: “Desta vez, vou reservar um tempo para…”';
+
+  @override
+  String get letterPromptWish => 'Um desejo: “Espero que você me mostre…”';
+
+  @override
+  String get letterPromptTakeaway => 'Algo para trazer: “Quero voltar com…”';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
 class AppLocalizationsPtBr extends AppLocalizationsPt {
-  AppLocalizationsPtBr(): super('pt_BR');
+  AppLocalizationsPtBr() : super('pt_BR');
 
   @override
   String get appName => 'Dear Trip';
 
   @override
-  String get tagline => 'Escreva para sua viagem. Sua viagem responde.';
+  String get tagline => 'Escreva para sua viagem.\nSua viagem responde.';
 
   @override
   String get exploreApp => 'Explorar o aplicativo';
@@ -56,7 +229,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get emptyCollection => 'Suas cartas aparecerão aqui.';
 
   @override
-  String get setupOnly => 'O projeto está preparado. A criação de viagens virá na próxima etapa.';
+  String get setupOnly =>
+      'O projeto está preparado. A criação de viagens virá na próxima etapa.';
 
   @override
   String get settings => 'Configurações';
@@ -65,5 +239,177 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get back => 'Voltar';
 
   @override
-  String get localFirstNotice => 'Suas viagens serão armazenadas neste dispositivo. IA e compras estão desativadas durante a preparação.';
+  String get localFirstNotice =>
+      'Suas viagens serão armazenadas neste dispositivo. IA e compras estão desativadas durante a preparação.';
+
+  @override
+  String get writeFirstLetter => 'Escrever a primeira carta';
+
+  @override
+  String get newJourney => 'Nova viagem';
+
+  @override
+  String get addressYourLetter => 'ENDERECE SUA CARTA';
+
+  @override
+  String get whereGoing => 'Para onde vamos?';
+
+  @override
+  String get destination => 'Destino';
+
+  @override
+  String get departure => 'Partida';
+
+  @override
+  String get returnDate => 'Retorno';
+
+  @override
+  String get replyOpens => 'A resposta abre em';
+
+  @override
+  String get tripTimezone => 'Fuso horário da viagem';
+
+  @override
+  String get sealUntilTime => 'Sua carta ficará lacrada até esse momento.';
+
+  @override
+  String get continueToLetter => 'Continuar para a carta';
+
+  @override
+  String get tripDetailsError => 'Informe um destino e datas válidas.';
+
+  @override
+  String get invalidUnlockTime => 'Escolha um horário local válido.';
+
+  @override
+  String get futureTripError => 'Escolha uma viagem e abertura futuras.';
+
+  @override
+  String get writeLetter => 'Escrever uma carta';
+
+  @override
+  String get stepTwo => 'ETAPA 2 / 2';
+
+  @override
+  String get beforeWeMeet => 'Antes de nos conhecermos.';
+
+  @override
+  String get letterHint => 'Uma ou duas frases bastam.';
+
+  @override
+  String dearDestination(String destination) {
+    return 'Querido $destination,';
+  }
+
+  @override
+  String get letterPlaceholder => 'Escreva algumas palavras para sua viagem…';
+
+  @override
+  String characterCount(int count, int limit) {
+    return '$count / $limit caracteres';
+  }
+
+  @override
+  String get sealWarning =>
+      'Depois de lacrada, a carta não poderá ser lida nem editada até a abertura.';
+
+  @override
+  String letterError(int limit) {
+    return 'Escreva uma carta de 1 a $limit caracteres.';
+  }
+
+  @override
+  String get sealMyLetter => 'Lacrar minha carta';
+
+  @override
+  String get sealConfirmTitle => 'Colocar a carta no envelope?';
+
+  @override
+  String get sealConfirmBody =>
+      'Você não poderá ler nem editar até a abertura.';
+
+  @override
+  String get tripUnavailable => 'Esta carta não está disponível.';
+
+  @override
+  String daysUntil(int days) {
+    return 'D-$days';
+  }
+
+  @override
+  String get openingDay => 'Dia da abertura';
+
+  @override
+  String hoursUntil(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String sealedTo(String destination) {
+    return 'PARA $destination · LACRADA';
+  }
+
+  @override
+  String get untilReplyOpens => 'Até sua resposta abrir';
+
+  @override
+  String get letterTuckedAway => 'Sua carta está guardada até a hora chegar.';
+
+  @override
+  String get sealedLetter => 'Carta lacrada';
+
+  @override
+  String get draftLetter => 'Rascunho';
+
+  @override
+  String get storageError => 'Não foi possível carregar suas viagens.';
+
+  @override
+  String openingPreview(String moment) {
+    return 'Abertura: $moment';
+  }
+
+  @override
+  String get automaticOpeningNote =>
+      'Sua carta ficará lacrada até depois da viagem.';
+
+  @override
+  String tripStep(int step) {
+    return 'Etapa $step de 3';
+  }
+
+  @override
+  String get nextStep => 'Avançar';
+
+  @override
+  String get whenDeparting => 'Quando você vai partir?';
+
+  @override
+  String get whenReturning => 'Quando você vai voltar?';
+
+  @override
+  String get destinationRequired => 'Informe um destino.';
+
+  @override
+  String get departureDateExpired =>
+      'Escolha hoje ou uma data de partida posterior.';
+
+  @override
+  String get returnDateUnavailable => 'Escolha uma data de retorno posterior.';
+
+  @override
+  String get letterBodyLabel => 'Texto da carta';
+
+  @override
+  String get letterPromptTitle => 'Precisa de uma frase para começar?';
+
+  @override
+  String get letterPromptPromise =>
+      'Uma promessa: “Desta vez, vou reservar um tempo para…”';
+
+  @override
+  String get letterPromptWish => 'Um desejo: “Espero que você me mostre…”';
+
+  @override
+  String get letterPromptTakeaway => 'Algo para trazer: “Quero voltar com…”';
 }

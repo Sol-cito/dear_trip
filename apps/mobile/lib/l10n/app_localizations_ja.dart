@@ -12,7 +12,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appName => 'Dear Trip';
 
   @override
-  String get tagline => '旅に手紙を書くと、旅から返事が届きます。';
+  String get tagline => '旅に手紙を書くと、\n旅から返事が届きます。';
 
   @override
   String get exploreApp => 'アプリを見る';
@@ -34,4 +34,170 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get localFirstNotice => '旅の記録はこの端末に保存されます。準備段階ではAIと購入機能は無効です。';
+
+  @override
+  String get writeFirstLetter => '最初の手紙を書く';
+
+  @override
+  String get newJourney => '新しい旅';
+
+  @override
+  String get addressYourLetter => '手紙の宛先';
+
+  @override
+  String get whereGoing => 'どこへ行きますか？';
+
+  @override
+  String get destination => '行き先';
+
+  @override
+  String get departure => '出発日';
+
+  @override
+  String get returnDate => '帰着日';
+
+  @override
+  String get replyOpens => '返事を開く日時';
+
+  @override
+  String get tripTimezone => '旅のタイムゾーン';
+
+  @override
+  String get sealUntilTime => 'この時まで手紙は封をしたままです。';
+
+  @override
+  String get continueToLetter => '手紙を書く';
+
+  @override
+  String get tripDetailsError => '行き先と有効な旅行日を入力してください。';
+
+  @override
+  String get invalidUnlockTime => '有効な現地時刻を選んでください。';
+
+  @override
+  String get futureTripError => '未来の旅と開封時刻を選んでください。';
+
+  @override
+  String get writeLetter => '手紙を書く';
+
+  @override
+  String get stepTwo => 'ステップ 2 / 2';
+
+  @override
+  String get beforeWeMeet => '出会う前に。';
+
+  @override
+  String get letterHint => '一文か二文で十分です。';
+
+  @override
+  String dearDestination(String destination) {
+    return '$destinationへ、';
+  }
+
+  @override
+  String get letterPlaceholder => '旅への短いメッセージを書いてみましょう…';
+
+  @override
+  String characterCount(int count, int limit) {
+    return '$count / $limit文字';
+  }
+
+  @override
+  String get sealWarning => '封をすると、開封時刻まで読んだり編集したりできません。';
+
+  @override
+  String letterError(int limit) {
+    return '手紙を1～$limit文字で書いてください。';
+  }
+
+  @override
+  String get sealMyLetter => '手紙を封に入れる';
+
+  @override
+  String get sealConfirmTitle => '手紙を封筒に入れますか？';
+
+  @override
+  String get sealConfirmBody => '開封時刻まで読んだり編集したりできません。';
+
+  @override
+  String get tripUnavailable => 'この手紙は利用できません。';
+
+  @override
+  String daysUntil(int days) {
+    return 'D-$days';
+  }
+
+  @override
+  String get openingDay => '開封の日';
+
+  @override
+  String hoursUntil(int hours, int minutes) {
+    return '$hours時間$minutes分';
+  }
+
+  @override
+  String sealedTo(String destination) {
+    return '$destinationへ · 封印済み';
+  }
+
+  @override
+  String get untilReplyOpens => '返事を開くまで';
+
+  @override
+  String get letterTuckedAway => '手紙はその時まで大切にしまわれています。';
+
+  @override
+  String get sealedLetter => '封印した手紙';
+
+  @override
+  String get draftLetter => '下書き';
+
+  @override
+  String get storageError => '旅を読み込めませんでした。';
+
+  @override
+  String openingPreview(String moment) {
+    return '開封: $moment';
+  }
+
+  @override
+  String get automaticOpeningNote => '手紙は旅の後まで封をしたままです。';
+
+  @override
+  String tripStep(int step) {
+    return '3ステップ中$step番目';
+  }
+
+  @override
+  String get nextStep => '次へ';
+
+  @override
+  String get whenDeparting => 'いつ出発しますか？';
+
+  @override
+  String get whenReturning => 'いつ帰りますか？';
+
+  @override
+  String get destinationRequired => '行き先を入力してください。';
+
+  @override
+  String get departureDateExpired => '今日以降の出発日を選んでください。';
+
+  @override
+  String get returnDateUnavailable => 'もっと後の帰着日を選んでください。';
+
+  @override
+  String get letterBodyLabel => '手紙の本文';
+
+  @override
+  String get letterPromptTitle => '書き出しに迷ったら';
+
+  @override
+  String get letterPromptPromise => '旅への約束「今回はきっと…するよ」';
+
+  @override
+  String get letterPromptWish => '旅への願い「…を見せてくれたらうれしいな」';
+
+  @override
+  String get letterPromptTakeaway => '持ち帰りたいもの「…を持ち帰りたい」';
 }

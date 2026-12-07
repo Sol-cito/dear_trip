@@ -1,1 +1,124 @@
-{"@@locale":"en","appName":"Dear Trip","tagline":"You write to your trip. Your trip writes back.","exploreApp":"Explore the app","myJourneys":"My journeys","emptyCollection":"Your correspondence will appear here.","setupOnly":"Project setup is complete. Journey creation arrives in the next milestone.","settings":"Settings","back":"Back","localFirstNotice":"Your journeys will be stored on this device. AI and purchases are disabled during setup."}
+{
+  "@@locale": "en",
+  "appName": "Dear Trip",
+  "tagline": "You write to your trip.\nYour trip writes back.",
+  "exploreApp": "Explore the app",
+  "myJourneys": "My journeys",
+  "emptyCollection": "Your correspondence will appear here.",
+  "setupOnly": "Project setup is complete. Journey creation arrives in the next milestone.",
+  "settings": "Settings",
+  "back": "Back",
+  "localFirstNotice": "Your journeys will be stored on this device. AI and purchases are disabled during setup.",
+  "writeFirstLetter": "Write my first letter",
+  "newJourney": "New journey",
+  "addressYourLetter": "ADDRESS YOUR LETTER",
+  "whereGoing": "Where are we going?",
+  "destination": "Destination",
+  "departure": "Departure",
+  "returnDate": "Return",
+  "replyOpens": "Reply opens",
+  "tripTimezone": "Trip timezone",
+  "sealUntilTime": "Your letter stays sealed until this moment.",
+  "continueToLetter": "Continue to letter",
+  "tripDetailsError": "Enter a destination and valid travel dates.",
+  "invalidUnlockTime": "Choose a valid local opening time.",
+  "futureTripError": "Choose a future trip and opening time.",
+  "writeLetter": "Write a letter",
+  "stepTwo": "STEP 2 / 2",
+  "beforeWeMeet": "Before we meet.",
+  "letterHint": "A sentence or two is enough.",
+  "dearDestination": "Dear {destination},",
+  "letterPlaceholder": "Write a few words to your trip…",
+  "characterCount": "{count} / {limit} characters",
+  "sealWarning": "Once sealed, you cannot read or edit this letter until the opening time.",
+  "letterError": "Write a letter between 1 and {limit} characters.",
+  "sealMyLetter": "Seal my letter",
+  "sealConfirmTitle": "Put this letter in its envelope?",
+  "sealConfirmBody": "You cannot read or edit it until the chosen opening time.",
+  "tripUnavailable": "This letter is unavailable.",
+  "daysUntil": "D-{days}",
+  "openingDay": "Opening day",
+  "hoursUntil": "{hours}h {minutes}m",
+  "sealedTo": "TO {destination} · SEALED",
+  "untilReplyOpens": "Until your reply opens",
+  "letterTuckedAway": "Your letter is tucked away until it is time.",
+  "sealedLetter": "Sealed letter",
+  "draftLetter": "Draft letter",
+  "storageError": "Could not load your journeys.",
+  "@dearDestination": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "@characterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "@daysUntil": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@hoursUntil": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@sealedTo": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "openingPreview": "Opens: {moment}",
+  "@openingPreview": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "automaticOpeningNote": "Your letter will stay sealed until after your trip.",
+  "tripStep": "Step {step} of 3",
+  "nextStep": "Next",
+  "whenDeparting": "When do you leave?",
+  "whenReturning": "When do you get back?",
+  "destinationRequired": "Enter a destination.",
+  "departureDateExpired": "Choose today or a later departure date.",
+  "returnDateUnavailable": "Choose a later return date.",
+  "@tripStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "letterBodyLabel": "Letter text",
+  "letterPromptTitle": "Need an opening line?",
+  "letterPromptPromise": "A promise: “This time, I’ll make time to…”",
+  "letterPromptWish": "A wish: “I hope you’ll show me…”",
+  "letterPromptTakeaway": "Something to bring home: “I want to come back with…”",
+  "@letterError": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appName => 'Dear Trip';
 
   @override
-  String get tagline => '여행에게 편지를 쓰면, 여행이 답장을 보내요.';
+  String get tagline => '여행에게 편지를 쓰면,\n여행이 답장을 보내요.';
 
   @override
   String get exploreApp => '앱 둘러보기';
@@ -33,5 +33,172 @@ class AppLocalizationsKo extends AppLocalizations {
   String get back => '뒤로';
 
   @override
-  String get localFirstNotice => '여행 기록은 이 기기에 저장됩니다. 준비 단계에서는 AI와 결제가 꺼져 있습니다.';
+  String get localFirstNotice =>
+      '여행 기록은 이 기기에 저장됩니다. 준비 단계에서는 AI와 결제가 꺼져 있습니다.';
+
+  @override
+  String get writeFirstLetter => '여행에게 첫 편지 쓰기';
+
+  @override
+  String get newJourney => '새 여행';
+
+  @override
+  String get addressYourLetter => '편지의 받는 곳';
+
+  @override
+  String get whereGoing => '어디로 떠나나요?';
+
+  @override
+  String get destination => '여행지';
+
+  @override
+  String get departure => '출발일';
+
+  @override
+  String get returnDate => '돌아오는 날';
+
+  @override
+  String get replyOpens => '답장 열리는 때';
+
+  @override
+  String get tripTimezone => '여행 시간대';
+
+  @override
+  String get sealUntilTime => '이 순간까지 편지가 봉인돼요.';
+
+  @override
+  String get continueToLetter => '편지 쓰러 가기';
+
+  @override
+  String get tripDetailsError => '여행지와 올바른 여행 날짜를 입력해 주세요.';
+
+  @override
+  String get invalidUnlockTime => '유효한 현지 개봉 시간을 선택해 주세요.';
+
+  @override
+  String get futureTripError => '미래의 여행과 개봉 시간을 선택해 주세요.';
+
+  @override
+  String get writeLetter => '편지 쓰기';
+
+  @override
+  String get stepTwo => '2 / 2단계';
+
+  @override
+  String get beforeWeMeet => '우리가 만나기 전에.';
+
+  @override
+  String get letterHint => '한두 문장이면 충분해요.';
+
+  @override
+  String dearDestination(String destination) {
+    return '$destination에게,';
+  }
+
+  @override
+  String get letterPlaceholder => '여행에게 짧은 인사를 남겨 보세요…';
+
+  @override
+  String characterCount(int count, int limit) {
+    return '$count / $limit자';
+  }
+
+  @override
+  String get sealWarning => '봉인하면 개봉 시간까지 편지를 읽거나 고칠 수 없어요.';
+
+  @override
+  String letterError(int limit) {
+    return '편지를 1~$limit자로 작성해 주세요.';
+  }
+
+  @override
+  String get sealMyLetter => '편지 봉인하기';
+
+  @override
+  String get sealConfirmTitle => '편지를 봉투에 넣을까요?';
+
+  @override
+  String get sealConfirmBody => '선택한 개봉 시간까지 읽거나 고칠 수 없어요.';
+
+  @override
+  String get tripUnavailable => '편지를 찾을 수 없어요.';
+
+  @override
+  String daysUntil(int days) {
+    return 'D-$days';
+  }
+
+  @override
+  String get openingDay => '개봉하는 날';
+
+  @override
+  String hoursUntil(int hours, int minutes) {
+    return '$hours시간 $minutes분';
+  }
+
+  @override
+  String sealedTo(String destination) {
+    return '$destination에게 · 봉인됨';
+  }
+
+  @override
+  String get untilReplyOpens => '답장이 열리기까지';
+
+  @override
+  String get letterTuckedAway => '편지는 때가 올 때까지 봉투에 보관돼요.';
+
+  @override
+  String get sealedLetter => '봉인된 편지';
+
+  @override
+  String get draftLetter => '작성 중인 편지';
+
+  @override
+  String get storageError => '여행을 불러올 수 없어요.';
+
+  @override
+  String openingPreview(String moment) {
+    return '개봉: $moment';
+  }
+
+  @override
+  String get automaticOpeningNote => '편지는 여행을 마칠 때까지 봉인돼요.';
+
+  @override
+  String tripStep(int step) {
+    return '3단계 중 $step단계';
+  }
+
+  @override
+  String get nextStep => '다음';
+
+  @override
+  String get whenDeparting => '언제 출발하나요?';
+
+  @override
+  String get whenReturning => '언제 돌아오나요?';
+
+  @override
+  String get destinationRequired => '여행지를 입력해 주세요.';
+
+  @override
+  String get departureDateExpired => '오늘 또는 이후의 출발일을 선택해 주세요.';
+
+  @override
+  String get returnDateUnavailable => '더 늦은 돌아오는 날을 선택해 주세요.';
+
+  @override
+  String get letterBodyLabel => '편지 본문';
+
+  @override
+  String get letterPromptTitle => '첫 문장이 막힌다면';
+
+  @override
+  String get letterPromptPromise => '여행에게 약속하기 · “이번 여행에서는 꼭 …할게.”';
+
+  @override
+  String get letterPromptWish => '여행에게 바라기 · “네가 내게 …을 보여주면 좋겠어.”';
+
+  @override
+  String get letterPromptTakeaway => '여행에서 얻고 싶은 것 · “돌아올 때는 …을 안고 오고 싶어.”';
 }

@@ -1,1 +1,117 @@
-{"@@locale":"fr","appName":"Dear Trip","tagline":"Écrivez à votre voyage. Il vous répondra.","exploreApp":"Découvrir l’application","myJourneys":"Mes voyages","emptyCollection":"Votre correspondance apparaîtra ici.","setupOnly":"Le projet est prêt. La création de voyages arrivera à la prochaine étape.","settings":"Paramètres","back":"Retour","localFirstNotice":"Vos voyages seront conservés sur cet appareil. L’IA et les achats sont désactivés pendant la préparation."}
+{
+  "@@locale": "fr",
+  "appName": "Dear Trip",
+  "tagline": "Écrivez à votre voyage.\nIl vous répondra.",
+  "exploreApp": "Découvrir l’application",
+  "myJourneys": "Mes voyages",
+  "emptyCollection": "Votre correspondance apparaîtra ici.",
+  "setupOnly": "Le projet est prêt. La création de voyages arrivera à la prochaine étape.",
+  "settings": "Paramètres",
+  "back": "Retour",
+  "localFirstNotice": "Vos voyages seront conservés sur cet appareil. L’IA et les achats sont désactivés pendant la préparation.",
+  "writeFirstLetter": "Écrire ma première lettre",
+  "newJourney": "Nouveau voyage",
+  "addressYourLetter": "ADRESSEZ VOTRE LETTRE",
+  "whereGoing": "Où partons-nous ?",
+  "destination": "Destination",
+  "departure": "Départ",
+  "returnDate": "Retour",
+  "replyOpens": "Ouverture de la réponse",
+  "tripTimezone": "Fuseau horaire du voyage",
+  "sealUntilTime": "Votre lettre restera scellée jusqu’à cet instant.",
+  "continueToLetter": "Continuer vers la lettre",
+  "tripDetailsError": "Saisissez une destination et des dates valides.",
+  "invalidUnlockTime": "Choisissez une heure locale valide.",
+  "futureTripError": "Choisissez un voyage et une ouverture à venir.",
+  "writeLetter": "Écrire une lettre",
+  "stepTwo": "ÉTAPE 2 / 2",
+  "beforeWeMeet": "Avant notre rencontre.",
+  "letterHint": "Une ou deux phrases suffisent.",
+  "dearDestination": "Cher {destination},",
+  "letterPlaceholder": "Écrivez quelques mots à votre voyage…",
+  "characterCount": "{count} / {limit} caractères",
+  "sealWarning": "Une fois scellée, la lettre sera illisible et non modifiable jusqu’à son ouverture.",
+  "letterError": "Écrivez une lettre de 1 à {limit} caractères.",
+  "sealMyLetter": "Sceller ma lettre",
+  "sealConfirmTitle": "Mettre cette lettre dans son enveloppe ?",
+  "sealConfirmBody": "Vous ne pourrez ni la lire ni la modifier avant son ouverture.",
+  "tripUnavailable": "Cette lettre est indisponible.",
+  "daysUntil": "J-{days}",
+  "openingDay": "Jour d’ouverture",
+  "hoursUntil": "{hours} h {minutes} min",
+  "sealedTo": "À {destination} · SCELLÉE",
+  "untilReplyOpens": "Avant l’ouverture de votre réponse",
+  "letterTuckedAway": "Votre lettre attend son heure dans son enveloppe.",
+  "sealedLetter": "Lettre scellée",
+  "draftLetter": "Brouillon",
+  "storageError": "Impossible de charger vos voyages.",
+  "@dearDestination": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "@characterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "@daysUntil": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@hoursUntil": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@sealedTo": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "openingPreview": "Ouverture : {moment}",
+  "@openingPreview": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "automaticOpeningNote": "Votre lettre restera scellée jusqu’après le voyage.",
+  "tripStep": "Étape {step} sur 3",
+  "nextStep": "Suivant",
+  "whenDeparting": "Quand partez-vous ?",
+  "whenReturning": "Quand rentrez-vous ?",
+  "destinationRequired": "Indiquez une destination.",
+  "departureDateExpired": "Choisissez une date de départ à partir d’aujourd’hui.",
+  "returnDateUnavailable": "Choisissez une date de retour plus tardive.",
+  "letterBodyLabel": "Texte de la lettre",
+  "letterPromptTitle": "Comment commencer ?",
+  "letterPromptPromise": "Une promesse : « Cette fois, je prendrai le temps de… »",
+  "letterPromptWish": "Un souhait : « J’espère que tu me montreras… »",
+  "letterPromptTakeaway": "Un souvenir à rapporter : « J’aimerais revenir avec… »",
+  "@letterError": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appName => 'Dear Trip';
 
   @override
-  String get tagline => '写信给旅程，旅程也会回信。';
+  String get tagline => '写信给旅程，\n旅程也会回信。';
 
   @override
   String get exploreApp => '浏览应用';
@@ -34,17 +34,183 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get localFirstNotice => '旅程记录将保存在此设备上。准备阶段暂不启用 AI 和购买功能。';
+
+  @override
+  String get writeFirstLetter => '写下第一封信';
+
+  @override
+  String get newJourney => '新的旅程';
+
+  @override
+  String get addressYourLetter => '填写收信地址';
+
+  @override
+  String get whereGoing => '我们要去哪里？';
+
+  @override
+  String get destination => '目的地';
+
+  @override
+  String get departure => '出发日期';
+
+  @override
+  String get returnDate => '返回日期';
+
+  @override
+  String get replyOpens => '回信开启时间';
+
+  @override
+  String get tripTimezone => '旅行时区';
+
+  @override
+  String get sealUntilTime => '在此之前，信件将保持封存。';
+
+  @override
+  String get continueToLetter => '继续写信';
+
+  @override
+  String get tripDetailsError => '请输入目的地和有效的旅行日期。';
+
+  @override
+  String get invalidUnlockTime => '请选择有效的当地时间。';
+
+  @override
+  String get futureTripError => '请选择未来的旅行和开启时间。';
+
+  @override
+  String get writeLetter => '写信';
+
+  @override
+  String get stepTwo => '第 2 步，共 2 步';
+
+  @override
+  String get beforeWeMeet => '在我们相遇之前。';
+
+  @override
+  String get letterHint => '一两句话就够了。';
+
+  @override
+  String dearDestination(String destination) {
+    return '亲爱的$destination：';
+  }
+
+  @override
+  String get letterPlaceholder => '给这段旅程写几句话吧…';
+
+  @override
+  String characterCount(int count, int limit) {
+    return '$count / $limit 字';
+  }
+
+  @override
+  String get sealWarning => '封存后，在开启时间之前不能阅读或修改。';
+
+  @override
+  String letterError(int limit) {
+    return '请写一封 1 到 $limit 字的信。';
+  }
+
+  @override
+  String get sealMyLetter => '封存信件';
+
+  @override
+  String get sealConfirmTitle => '把信放进信封吗？';
+
+  @override
+  String get sealConfirmBody => '开启时间之前不能阅读或修改。';
+
+  @override
+  String get tripUnavailable => '无法查看这封信。';
+
+  @override
+  String daysUntil(int days) {
+    return 'D-$days';
+  }
+
+  @override
+  String get openingDay => '开启之日';
+
+  @override
+  String hoursUntil(int hours, int minutes) {
+    return '$hours小时$minutes分钟';
+  }
+
+  @override
+  String sealedTo(String destination) {
+    return '致$destination · 已封存';
+  }
+
+  @override
+  String get untilReplyOpens => '距离回信开启';
+
+  @override
+  String get letterTuckedAway => '你的信将在信封中等待开启。';
+
+  @override
+  String get sealedLetter => '已封存的信';
+
+  @override
+  String get draftLetter => '草稿';
+
+  @override
+  String get storageError => '无法加载你的旅程。';
+
+  @override
+  String openingPreview(String moment) {
+    return '开启：$moment';
+  }
+
+  @override
+  String get automaticOpeningNote => '你的信将在旅程结束后开启。';
+
+  @override
+  String tripStep(int step) {
+    return '第 $step 步，共 3 步';
+  }
+
+  @override
+  String get nextStep => '下一步';
+
+  @override
+  String get whenDeparting => '你什么时候出发？';
+
+  @override
+  String get whenReturning => '你什么时候回来？';
+
+  @override
+  String get destinationRequired => '请输入目的地。';
+
+  @override
+  String get departureDateExpired => '请选择今天或之后的出发日期。';
+
+  @override
+  String get returnDateUnavailable => '请选择更晚的返回日期。';
+
+  @override
+  String get letterBodyLabel => '信件正文';
+
+  @override
+  String get letterPromptTitle => '不知道怎么开头？';
+
+  @override
+  String get letterPromptPromise => '一个承诺：“这一次，我一定会腾出时间去……”';
+
+  @override
+  String get letterPromptWish => '一个愿望：“希望你能让我看到……”';
+
+  @override
+  String get letterPromptTakeaway => '想带回家的东西：“我想带着……回来。”';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
 class AppLocalizationsZhCn extends AppLocalizationsZh {
-  AppLocalizationsZhCn(): super('zh_CN');
+  AppLocalizationsZhCn() : super('zh_CN');
 
   @override
   String get appName => 'Dear Trip';
 
   @override
-  String get tagline => '写信给旅程，旅程也会回信。';
+  String get tagline => '写信给旅程，\n旅程也会回信。';
 
   @override
   String get exploreApp => '浏览应用';
@@ -66,4 +232,170 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get localFirstNotice => '旅程记录将保存在此设备上。准备阶段暂不启用 AI 和购买功能。';
+
+  @override
+  String get writeFirstLetter => '写下第一封信';
+
+  @override
+  String get newJourney => '新的旅程';
+
+  @override
+  String get addressYourLetter => '填写收信地址';
+
+  @override
+  String get whereGoing => '我们要去哪里？';
+
+  @override
+  String get destination => '目的地';
+
+  @override
+  String get departure => '出发日期';
+
+  @override
+  String get returnDate => '返回日期';
+
+  @override
+  String get replyOpens => '回信开启时间';
+
+  @override
+  String get tripTimezone => '旅行时区';
+
+  @override
+  String get sealUntilTime => '在此之前，信件将保持封存。';
+
+  @override
+  String get continueToLetter => '继续写信';
+
+  @override
+  String get tripDetailsError => '请输入目的地和有效的旅行日期。';
+
+  @override
+  String get invalidUnlockTime => '请选择有效的当地时间。';
+
+  @override
+  String get futureTripError => '请选择未来的旅行和开启时间。';
+
+  @override
+  String get writeLetter => '写信';
+
+  @override
+  String get stepTwo => '第 2 步，共 2 步';
+
+  @override
+  String get beforeWeMeet => '在我们相遇之前。';
+
+  @override
+  String get letterHint => '一两句话就够了。';
+
+  @override
+  String dearDestination(String destination) {
+    return '亲爱的$destination：';
+  }
+
+  @override
+  String get letterPlaceholder => '给这段旅程写几句话吧…';
+
+  @override
+  String characterCount(int count, int limit) {
+    return '$count / $limit 字';
+  }
+
+  @override
+  String get sealWarning => '封存后，在开启时间之前不能阅读或修改。';
+
+  @override
+  String letterError(int limit) {
+    return '请写一封 1 到 $limit 字的信。';
+  }
+
+  @override
+  String get sealMyLetter => '封存信件';
+
+  @override
+  String get sealConfirmTitle => '把信放进信封吗？';
+
+  @override
+  String get sealConfirmBody => '开启时间之前不能阅读或修改。';
+
+  @override
+  String get tripUnavailable => '无法查看这封信。';
+
+  @override
+  String daysUntil(int days) {
+    return 'D-$days';
+  }
+
+  @override
+  String get openingDay => '开启之日';
+
+  @override
+  String hoursUntil(int hours, int minutes) {
+    return '$hours小时$minutes分钟';
+  }
+
+  @override
+  String sealedTo(String destination) {
+    return '致$destination · 已封存';
+  }
+
+  @override
+  String get untilReplyOpens => '距离回信开启';
+
+  @override
+  String get letterTuckedAway => '你的信将在信封中等待开启。';
+
+  @override
+  String get sealedLetter => '已封存的信';
+
+  @override
+  String get draftLetter => '草稿';
+
+  @override
+  String get storageError => '无法加载你的旅程。';
+
+  @override
+  String openingPreview(String moment) {
+    return '开启：$moment';
+  }
+
+  @override
+  String get automaticOpeningNote => '你的信将在旅程结束后开启。';
+
+  @override
+  String tripStep(int step) {
+    return '第 $step 步，共 3 步';
+  }
+
+  @override
+  String get nextStep => '下一步';
+
+  @override
+  String get whenDeparting => '你什么时候出发？';
+
+  @override
+  String get whenReturning => '你什么时候回来？';
+
+  @override
+  String get destinationRequired => '请输入目的地。';
+
+  @override
+  String get departureDateExpired => '请选择今天或之后的出发日期。';
+
+  @override
+  String get returnDateUnavailable => '请选择更晚的返回日期。';
+
+  @override
+  String get letterBodyLabel => '信件正文';
+
+  @override
+  String get letterPromptTitle => '不知道怎么开头？';
+
+  @override
+  String get letterPromptPromise => '一个承诺：“这一次，我一定会腾出时间去……”';
+
+  @override
+  String get letterPromptWish => '一个愿望：“希望你能让我看到……”';
+
+  @override
+  String get letterPromptTakeaway => '想带回家的东西：“我想带着……回来。”';
 }

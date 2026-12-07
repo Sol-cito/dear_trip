@@ -1,1 +1,117 @@
-{"@@locale":"ja","appName":"Dear Trip","tagline":"旅に手紙を書くと、旅から返事が届きます。","exploreApp":"アプリを見る","myJourneys":"私の旅","emptyCollection":"旅との手紙はここに表示されます。","setupOnly":"プロジェクトの準備が完了しました。旅の作成は次の段階で追加します。","settings":"設定","back":"戻る","localFirstNotice":"旅の記録はこの端末に保存されます。準備段階ではAIと購入機能は無効です。"}
+{
+  "@@locale": "ja",
+  "appName": "Dear Trip",
+  "tagline": "旅に手紙を書くと、\n旅から返事が届きます。",
+  "exploreApp": "アプリを見る",
+  "myJourneys": "私の旅",
+  "emptyCollection": "旅との手紙はここに表示されます。",
+  "setupOnly": "プロジェクトの準備が完了しました。旅の作成は次の段階で追加します。",
+  "settings": "設定",
+  "back": "戻る",
+  "localFirstNotice": "旅の記録はこの端末に保存されます。準備段階ではAIと購入機能は無効です。",
+  "writeFirstLetter": "最初の手紙を書く",
+  "newJourney": "新しい旅",
+  "addressYourLetter": "手紙の宛先",
+  "whereGoing": "どこへ行きますか？",
+  "destination": "行き先",
+  "departure": "出発日",
+  "returnDate": "帰着日",
+  "replyOpens": "返事を開く日時",
+  "tripTimezone": "旅のタイムゾーン",
+  "sealUntilTime": "この時まで手紙は封をしたままです。",
+  "continueToLetter": "手紙を書く",
+  "tripDetailsError": "行き先と有効な旅行日を入力してください。",
+  "invalidUnlockTime": "有効な現地時刻を選んでください。",
+  "futureTripError": "未来の旅と開封時刻を選んでください。",
+  "writeLetter": "手紙を書く",
+  "stepTwo": "ステップ 2 / 2",
+  "beforeWeMeet": "出会う前に。",
+  "letterHint": "一文か二文で十分です。",
+  "dearDestination": "{destination}へ、",
+  "letterPlaceholder": "旅への短いメッセージを書いてみましょう…",
+  "characterCount": "{count} / {limit}文字",
+  "sealWarning": "封をすると、開封時刻まで読んだり編集したりできません。",
+  "letterError": "手紙を1～{limit}文字で書いてください。",
+  "sealMyLetter": "手紙を封に入れる",
+  "sealConfirmTitle": "手紙を封筒に入れますか？",
+  "sealConfirmBody": "開封時刻まで読んだり編集したりできません。",
+  "tripUnavailable": "この手紙は利用できません。",
+  "daysUntil": "D-{days}",
+  "openingDay": "開封の日",
+  "hoursUntil": "{hours}時間{minutes}分",
+  "sealedTo": "{destination}へ · 封印済み",
+  "untilReplyOpens": "返事を開くまで",
+  "letterTuckedAway": "手紙はその時まで大切にしまわれています。",
+  "sealedLetter": "封印した手紙",
+  "draftLetter": "下書き",
+  "storageError": "旅を読み込めませんでした。",
+  "@dearDestination": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "@characterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "@daysUntil": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@hoursUntil": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@sealedTo": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "openingPreview": "開封: {moment}",
+  "@openingPreview": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "automaticOpeningNote": "手紙は旅の後まで封をしたままです。",
+  "tripStep": "3ステップ中{step}番目",
+  "nextStep": "次へ",
+  "whenDeparting": "いつ出発しますか？",
+  "whenReturning": "いつ帰りますか？",
+  "destinationRequired": "行き先を入力してください。",
+  "departureDateExpired": "今日以降の出発日を選んでください。",
+  "returnDateUnavailable": "もっと後の帰着日を選んでください。",
+  "letterBodyLabel": "手紙の本文",
+  "letterPromptTitle": "書き出しに迷ったら",
+  "letterPromptPromise": "旅への約束「今回はきっと…するよ」",
+  "letterPromptWish": "旅への願い「…を見せてくれたらうれしいな」",
+  "letterPromptTakeaway": "持ち帰りたいもの「…を持ち帰りたい」",
+  "@letterError": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  }
+}
