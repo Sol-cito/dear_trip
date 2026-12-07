@@ -163,5 +163,8 @@
   "openedLetter": "Dein Brief ist offen",
   "openedLetterNext": "Lies deinen Gruß noch einmal. Erinnerungen und Antworten folgen in einem späteren Update.",
   "fiveMinuteOpeningTest": "Entwicklertest · 5 Minuten nach dem Versiegeln öffnen",
-  "fiveMinuteOpeningTestHint": "Gilt für neu versiegelte Briefe · Das Betriebssystem kann Mitteilungen verzögern."
+  "fiveMinuteOpeningTestHint": "Gilt für neu versiegelte Briefe · Das Betriebssystem kann Mitteilungen verzögern.",
+  "countdownHours": "{value} Std.",
+  "countdownMinutes": "{value} Min.",
+  "countdownSeconds": "{value} Sek."
 }

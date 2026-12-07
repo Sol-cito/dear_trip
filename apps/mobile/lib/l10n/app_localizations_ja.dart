@@ -215,8 +215,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get clearCity => '都市をクリア';
 
   @override
-  String get destinationSelectionRequired =>
-      '一覧から国・地域を選択してください。都市は一覧から選ぶか、空欄にしてください。';
+  String get destinationSelectionRequired => '一覧から国・地域を選択してください。都市は一覧から選ぶか、空欄にしてください。';
 
   @override
   String get destinationLoadError => '旅行先を読み込めませんでした。';
@@ -276,8 +275,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationOfferTitle => '開封時にお知らせしますか？';
 
   @override
-  String get notificationOfferBody =>
-      '通知を許可すると開封時間をお知らせします。許可がブロックされている場合は端末の設定で変更できます。';
+  String get notificationOfferBody => '通知を許可すると開封時間をお知らせします。許可がブロックされている場合は端末の設定で変更できます。';
 
   @override
   String get allowNotifications => '通知を許可';
@@ -311,4 +309,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get fiveMinuteOpeningTestHint => '新しく封をする手紙に適用 · OSにより通知が遅れる場合があります。';
+
+  @override
+  String countdownHours(String value) {
+    return '$value時間';
+  }
+
+  @override
+  String countdownMinutes(String value) {
+    return '$value分';
+  }
+
+  @override
+  String countdownSeconds(String value) {
+    return '$value秒';
+  }
 }

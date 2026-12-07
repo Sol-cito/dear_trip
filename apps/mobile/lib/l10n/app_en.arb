@@ -191,5 +191,29 @@
     }
   },
   "fiveMinuteOpeningTest": "Developer test · Open 5 minutes after sealing",
-  "fiveMinuteOpeningTestHint": "Applies to newly sealed letters · The OS may delay notifications."
+  "fiveMinuteOpeningTestHint": "Applies to newly sealed letters · The OS may delay notifications.",
+  "countdownHours": "{value}h",
+  "@countdownHours": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "countdownMinutes": "{value}m",
+  "@countdownMinutes": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "countdownSeconds": "{value}s",
+  "@countdownSeconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

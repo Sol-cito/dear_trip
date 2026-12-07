@@ -86,4 +86,56 @@ void main() {
       expect((calls.last.arguments as Map)['id'], 7);
     },
   );
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    test(
+      'native $platform launch details and live tap forward the letter payload',
+      () async {
+        debugDefaultTargetPlatformOverride = platform;
+        addTearDown(() => debugDefaultTargetPlatformOverride = null);
+        if (platform == TargetPlatform.android) {
+          AndroidFlutterLocalNotificationsPlugin.registerWith();
+        } else {
+          IOSFlutterLocalNotificationsPlugin.registerWith();
+        }
+        const channel = MethodChannel(
+          'dexterous.com/flutter/local_notifications',
+        );
+        final payload = jsonEncode({
+          'version': 1,
+          'event': 'unlock',
+          'tripId': 'native-letter',
+        });
+        final response = {
+          'notificationId': 7,
+          'notificationResponseType': 0,
+          'payload': payload,
+        };
+        final messenger =
+            TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        messenger.setMockMethodCallHandler(channel, (call) async {
+          if (call.method == 'initialize') return true;
+          if (call.method == 'getNotificationAppLaunchDetails') {
+            return {
+              'notificationLaunchedApp': true,
+              'notificationResponse': response,
+            };
+          }
+          return null;
+        });
+        addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+        final taps = <String?>[];
+        final adapter = LocalNotificationScheduler();
+        expect(await adapter.initialize(taps.add), payload);
+        await messenger.handlePlatformMessage(
+          channel.name,
+          const StandardMethodCodec().encodeMethodCall(
+            MethodCall('didReceiveNotificationResponse', response),
+          ),
+          (_) {},
+        );
+        expect(taps, [payload]);
+        expect(notificationTripId(taps.single), 'native-letter');
+      },
+    );
+  }
 }

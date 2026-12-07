@@ -18,6 +18,7 @@ import 'package:drift/drift.dart' show Value;
 import 'letter_postcard.dart';
 import 'destination_picker.dart';
 import 'domain/destination_catalogue.dart';
+import 'domain/opening_countdown.dart';
 import 'trip_stationery.dart';
 
 String _date(BuildContext context, DateTime value) =>
@@ -754,10 +755,26 @@ class SealedScreen extends ConsumerStatefulWidget {
 class _SealedScreenState extends ConsumerState<SealedScreen>
     with WidgetsBindingObserver {
   Timer? timer;
+  bool get _foreground =>
+      WidgetsBinding.instance.lifecycleState == null ||
+      WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+
+  void _startTimer() {
+    timer?.cancel();
+    if (!_foreground) return;
+    timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted && _foreground) setState(() {});
+    });
+  }
+
   late final Future<TripRecord?> tripFuture;
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && mounted) setState(() {});
+    timer?.cancel();
+    if (state == AppLifecycleState.resumed && mounted) {
+      _startTimer();
+      setState(() {});
+    }
   }
 
   @override
@@ -765,7 +782,7 @@ class _SealedScreenState extends ConsumerState<SealedScreen>
     super.initState();
     tripFuture = ref.read(tripRepositoryProvider).findById(widget.tripId);
     WidgetsBinding.instance.addObserver(this);
-    timer = Timer.periodic(const Duration(minutes: 1), (_) => setState(() {}));
+    _startTimer();
   }
 
   @override
@@ -795,9 +812,9 @@ class _SealedScreenState extends ConsumerState<SealedScreen>
           );
         }
         final now = ref.read(clockProvider).nowUtc();
-        if (!trip.unlockAtUtc.isAfter(now)) {
+        if (!trip.unlockAtUtc.isAfter(now) && _foreground) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) {
+            if (mounted && _foreground) {
               context.go('/trip/${Uri.encodeComponent(widget.tripId)}/open');
             }
           });
@@ -808,16 +825,16 @@ class _SealedScreenState extends ConsumerState<SealedScreen>
         final days = ref
             .read(tripDatesProvider)
             .calendarDaysUntil(now, trip.unlockAtUtc, trip.timezoneId);
-        final remaining = trip.unlockAtUtc.difference(now);
-        final countdown =
-            days > 0
-                ? l.daysUntil(days)
-                : remaining.isNegative
-                ? l.openingDay
-                : l.hoursUntil(
-                  remaining.inHours,
-                  remaining.inMinutes.remainder(60),
-                );
+        final countdown = OpeningCountdown(now, trip.unlockAtUtc);
+        final numbers = NumberFormat(
+          '00',
+          Localizations.localeOf(context).toString(),
+        );
+        final countdownParts = [
+          l.countdownHours(numbers.format(countdown.hours)),
+          l.countdownMinutes(numbers.format(countdown.minutes)),
+          l.countdownSeconds(numbers.format(countdown.seconds)),
+        ];
         final localUnlock = ref
             .read(tripDatesProvider)
             .localDate(trip.unlockAtUtc, trip.timezoneId);
@@ -862,10 +879,31 @@ class _SealedScreenState extends ConsumerState<SealedScreen>
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      countdown,
-                      style: theme.textTheme.displayMedium?.copyWith(
-                        color: DearTripColors.cobalt,
+                    if (days > 0) ...[
+                      Text(
+                        l.daysUntil(days),
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                    Semantics(
+                      label: countdownParts.join(' '),
+                      excludeSemantics: true,
+                      child: Wrap(
+                        spacing: 12,
+                        runSpacing: 4,
+                        children: [
+                          for (final part in countdownParts)
+                            Text(
+                              part,
+                              style: theme.textTheme.headlineLarge?.copyWith(
+                                color: DearTripColors.cobalt,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                     const SizedBox(height: 24),

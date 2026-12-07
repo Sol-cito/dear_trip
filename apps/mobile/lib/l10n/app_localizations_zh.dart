@@ -309,11 +309,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fiveMinuteOpeningTestHint => '仅适用于新封存的信件 · 系统可能延迟通知。';
+
+  @override
+  String countdownHours(String value) {
+    return '$value小时';
+  }
+
+  @override
+  String countdownMinutes(String value) {
+    return '$value分';
+  }
+
+  @override
+  String countdownSeconds(String value) {
+    return '$value秒';
+  }
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
 class AppLocalizationsZhCn extends AppLocalizationsZh {
-  AppLocalizationsZhCn() : super('zh_CN');
+  AppLocalizationsZhCn(): super('zh_CN');
 
   @override
   String get appName => 'Dear Trip';
@@ -616,4 +631,19 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get fiveMinuteOpeningTestHint => '仅适用于新封存的信件 · 系统可能延迟通知。';
+
+  @override
+  String countdownHours(String value) {
+    return '$value小时';
+  }
+
+  @override
+  String countdownMinutes(String value) {
+    return '$value分';
+  }
+
+  @override
+  String countdownSeconds(String value) {
+    return '$value秒';
+  }
 }

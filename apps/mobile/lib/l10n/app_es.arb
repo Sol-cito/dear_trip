@@ -163,5 +163,8 @@
   "openedLetter": "Tu carta está abierta",
   "openedLetterNext": "Vuelve a leer tu saludo. Añadir recuerdos y recibir respuestas estará disponible en una próxima actualización.",
   "fiveMinuteOpeningTest": "Prueba de desarrollo · Abrir 5 minutos después de sellar",
-  "fiveMinuteOpeningTestHint": "Para cartas que selles a partir de ahora · El sistema puede retrasar los avisos."
+  "fiveMinuteOpeningTestHint": "Para cartas que selles a partir de ahora · El sistema puede retrasar los avisos.",
+  "countdownHours": "{value} h",
+  "countdownMinutes": "{value} min",
+  "countdownSeconds": "{value} s"
 }

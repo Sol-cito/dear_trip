@@ -163,5 +163,8 @@
   "openedLetter": "Votre lettre est ouverte",
   "openedLetterNext": "Relisez votre mot avant le départ. L’ajout de souvenirs et les réponses arriveront dans une prochaine mise à jour.",
   "fiveMinuteOpeningTest": "Test développeur · Ouvrir 5 minutes après scellement",
-  "fiveMinuteOpeningTestHint": "Pour les nouvelles lettres scellées · Le système peut retarder les notifications."
+  "fiveMinuteOpeningTestHint": "Pour les nouvelles lettres scellées · Le système peut retarder les notifications.",
+  "countdownHours": "{value} h",
+  "countdownMinutes": "{value} min",
+  "countdownSeconds": "{value} s"
 }

@@ -23,12 +23,35 @@ class _NotificationHostState extends ConsumerState<NotificationHost>
     with WidgetsBindingObserver {
   Timer? _timer;
   String? _locale;
+  String? _pendingPath;
+  bool _navigationScheduled = false;
+
   void _onNotificationTap(String? payload) {
-    if (!mounted) return;
     final id = notificationTripId(payload);
-    widget.navigate(
-      id == null ? '/home' : '/trip/${Uri.encodeComponent(id)}/open',
-    );
+    _pendingPath =
+        id == null ? '/home' : '/trip/${Uri.encodeComponent(id)}/open';
+    _openPendingNotification();
+  }
+
+  void _openPendingNotification() {
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if (!mounted ||
+        _pendingPath == null ||
+        _navigationScheduled ||
+        (lifecycle != null && lifecycle != AppLifecycleState.resumed)) {
+      return;
+    }
+    _navigationScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _navigationScheduled = false;
+      if (!mounted) return;
+      final lifecycle = WidgetsBinding.instance.lifecycleState;
+      if (lifecycle != null && lifecycle != AppLifecycleState.resumed) return;
+      final path = _pendingPath;
+      _pendingPath = null;
+      if (path != null) widget.navigate(path);
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   @override
@@ -67,6 +90,7 @@ class _NotificationHostState extends ConsumerState<NotificationHost>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      _openPendingNotification();
       unawaited(ref.read(notificationCoordinatorProvider).reconcile());
     }
   }

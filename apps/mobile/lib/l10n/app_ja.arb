@@ -163,5 +163,8 @@
   "openedLetter": "手紙が開きました",
   "openedLetterNext": "旅の前の挨拶を読み返しましょう。思い出の追加と返信は今後のアップデートで利用できます。",
   "fiveMinuteOpeningTest": "開発用 · 封をして5分後に開封",
-  "fiveMinuteOpeningTestHint": "新しく封をする手紙に適用 · OSにより通知が遅れる場合があります。"
+  "fiveMinuteOpeningTestHint": "新しく封をする手紙に適用 · OSにより通知が遅れる場合があります。",
+  "countdownHours": "{value}時間",
+  "countdownMinutes": "{value}分",
+  "countdownSeconds": "{value}秒"
 }

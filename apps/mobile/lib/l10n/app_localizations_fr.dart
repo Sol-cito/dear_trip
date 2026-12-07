@@ -24,8 +24,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get emptyCollection => 'Votre correspondance apparaîtra ici.';
 
   @override
-  String get setupOnly =>
-      'Le projet est prêt. La création de voyages arrivera à la prochaine étape.';
+  String get setupOnly => 'Le projet est prêt. La création de voyages arrivera à la prochaine étape.';
 
   @override
   String get settings => 'Paramètres';
@@ -34,8 +33,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get back => 'Retour';
 
   @override
-  String get localFirstNotice =>
-      'Vos voyages seront conservés sur cet appareil. L’IA et les achats sont désactivés pendant la préparation.';
+  String get localFirstNotice => 'Vos voyages seront conservés sur cet appareil. L’IA et les achats sont désactivés pendant la préparation.';
 
   @override
   String get writeFirstLetter => 'Écrire ma première lettre';
@@ -65,22 +63,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tripTimezone => 'Fuseau horaire du voyage';
 
   @override
-  String get sealUntilTime =>
-      'Votre lettre restera scellée jusqu’à cet instant.';
+  String get sealUntilTime => 'Votre lettre restera scellée jusqu’à cet instant.';
 
   @override
   String get continueToLetter => 'Continuer vers la lettre';
 
   @override
-  String get tripDetailsError =>
-      'Saisissez une destination et des dates valides.';
+  String get tripDetailsError => 'Saisissez une destination et des dates valides.';
 
   @override
   String get invalidUnlockTime => 'Choisissez une heure locale valide.';
 
   @override
-  String get futureTripError =>
-      'Choisissez un voyage et une ouverture à venir.';
+  String get futureTripError => 'Choisissez un voyage et une ouverture à venir.';
 
   @override
   String get writeLetter => 'Écrire une lettre';
@@ -105,8 +100,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get sealWarning =>
-      'Une fois scellée, la lettre sera illisible et non modifiable jusqu’à son ouverture.';
+  String get sealWarning => 'Une fois scellée, la lettre sera illisible et non modifiable jusqu’à son ouverture.';
 
   @override
   String letterError(int limit) {
@@ -120,8 +114,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sealConfirmTitle => 'Mettre cette lettre dans son enveloppe ?';
 
   @override
-  String get sealConfirmBody =>
-      'Vous ne pourrez ni la lire ni la modifier avant son ouverture.';
+  String get sealConfirmBody => 'Vous ne pourrez ni la lire ni la modifier avant son ouverture.';
 
   @override
   String get tripUnavailable => 'Cette lettre est indisponible.';
@@ -148,8 +141,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get untilReplyOpens => 'Avant l’ouverture de votre réponse';
 
   @override
-  String get letterTuckedAway =>
-      'Votre lettre attend son heure dans son enveloppe.';
+  String get letterTuckedAway => 'Votre lettre attend son heure dans son enveloppe.';
 
   @override
   String get sealedLetter => 'Lettre scellée';
@@ -166,8 +158,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get automaticOpeningNote =>
-      'Votre lettre restera scellée jusqu’après le voyage.';
+  String get automaticOpeningNote => 'Votre lettre restera scellée jusqu’après le voyage.';
 
   @override
   String tripStep(int step) {
@@ -187,12 +178,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get destinationRequired => 'Indiquez une destination.';
 
   @override
-  String get departureDateExpired =>
-      'Choisissez une date de départ à partir d’aujourd’hui.';
+  String get departureDateExpired => 'Choisissez une date de départ à partir d’aujourd’hui.';
 
   @override
-  String get returnDateUnavailable =>
-      'Choisissez une date de retour plus tardive.';
+  String get returnDateUnavailable => 'Choisissez une date de retour plus tardive.';
 
   @override
   String get letterBodyLabel => 'Texte de la lettre';
@@ -220,15 +209,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get citySearchHint => 'Rechercher une ville';
 
   @override
-  String get cityOptionalHint =>
-      'Choisissez une ville dans la liste ou laissez ce champ vide.';
+  String get cityOptionalHint => 'Choisissez une ville dans la liste ou laissez ce champ vide.';
 
   @override
   String get clearCity => 'Effacer la ville';
 
   @override
-  String get destinationSelectionRequired =>
-      'Choisissez un pays dans la liste. Choisissez une ville dans la liste ou laissez ce champ vide.';
+  String get destinationSelectionRequired => 'Choisissez un pays dans la liste. Choisissez une ville dans la liste ou laissez ce champ vide.';
 
   @override
   String get destinationLoadError => 'Impossible de charger les destinations.';
@@ -253,8 +240,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get deleteLetterError =>
-      'Impossible de supprimer la lettre. Réessayez.';
+  String get deleteLetterError => 'Impossible de supprimer la lettre. Réessayez.';
 
   @override
   String get resumeDraft => 'Continuer à écrire';
@@ -277,8 +263,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get openingNotificationChannel => 'Ouverture des lettres';
 
   @override
-  String get openingNotificationDescription =>
-      'Rappels lorsque vos lettres sont prêtes';
+  String get openingNotificationDescription => 'Rappels lorsque vos lettres sont prêtes';
 
   @override
   String get openingReminder => 'Rappels d’ouverture';
@@ -290,8 +275,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notificationOfferTitle => 'Souhaitez-vous un rappel ?';
 
   @override
-  String get notificationOfferBody =>
-      'Autorisez les notifications pour connaître l’heure d’ouverture. Si l’autorisation est bloquée, activez-la dans les réglages système.';
+  String get notificationOfferBody => 'Autorisez les notifications pour connaître l’heure d’ouverture. Si l’autorisation est bloquée, activez-la dans les réglages système.';
 
   @override
   String get allowNotifications => 'Autoriser les notifications';
@@ -300,8 +284,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notificationLater => 'Plus tard';
 
   @override
-  String get notificationAccessOff =>
-      'Les notifications sont désactivées dans les réglages système.';
+  String get notificationAccessOff => 'Les notifications sont désactivées dans les réglages système.';
 
   @override
   String get notificationSettings => 'Réglages des notifications';
@@ -310,8 +293,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notificationRetry => 'Réessayer';
 
   @override
-  String get notificationError =>
-      'Impossible de mettre à jour les rappels. Réessayez.';
+  String get notificationError => 'Impossible de mettre à jour les rappels. Réessayez.';
 
   @override
   String get hideDestination => 'Masquer la destination dans les notifications';
@@ -320,14 +302,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get openedLetter => 'Votre lettre est ouverte';
 
   @override
-  String get openedLetterNext =>
-      'Relisez votre mot avant le départ. L’ajout de souvenirs et les réponses arriveront dans une prochaine mise à jour.';
+  String get openedLetterNext => 'Relisez votre mot avant le départ. L’ajout de souvenirs et les réponses arriveront dans une prochaine mise à jour.';
 
   @override
-  String get fiveMinuteOpeningTest =>
-      'Test développeur · Ouvrir 5 minutes après scellement';
+  String get fiveMinuteOpeningTest => 'Test développeur · Ouvrir 5 minutes après scellement';
 
   @override
-  String get fiveMinuteOpeningTestHint =>
-      'Pour les nouvelles lettres scellées · Le système peut retarder les notifications.';
+  String get fiveMinuteOpeningTestHint => 'Pour les nouvelles lettres scellées · Le système peut retarder les notifications.';
+
+  @override
+  String countdownHours(String value) {
+    return '$value h';
+  }
+
+  @override
+  String countdownMinutes(String value) {
+    return '$value min';
+  }
+
+  @override
+  String countdownSeconds(String value) {
+    return '$value s';
+  }
 }
