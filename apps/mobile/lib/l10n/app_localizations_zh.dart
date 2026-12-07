@@ -222,6 +222,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get retryDestinationSearch => '重试';
+
+  @override
+  String letterActions(String destination) {
+    return '$destination的信件选项';
+  }
+
+  @override
+  String get deleteLetter => '删除信件';
+
+  @override
+  String get deleteLetterTitle => '要删除这封信吗？';
+
+  @override
+  String deleteLetterConfirmation(String destination) {
+    return '写给$destination的信将被永久删除。';
+  }
+
+  @override
+  String get deleteLetterError => '无法删除信件，请重试。';
+
+  @override
+  String get resumeDraft => '继续写信';
+
+  @override
+  String get viewEnvelope => '查看信封';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -442,4 +467,29 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get retryDestinationSearch => '重试';
+
+  @override
+  String letterActions(String destination) {
+    return '$destination的信件选项';
+  }
+
+  @override
+  String get deleteLetter => '删除信件';
+
+  @override
+  String get deleteLetterTitle => '要删除这封信吗？';
+
+  @override
+  String deleteLetterConfirmation(String destination) {
+    return '写给$destination的信将被永久删除。';
+  }
+
+  @override
+  String get deleteLetterError => '无法删除信件，请重试。';
+
+  @override
+  String get resumeDraft => '继续写信';
+
+  @override
+  String get viewEnvelope => '查看信封';
 }

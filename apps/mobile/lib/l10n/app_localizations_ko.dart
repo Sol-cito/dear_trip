@@ -222,4 +222,29 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get retryDestinationSearch => '다시 시도';
+
+  @override
+  String letterActions(String destination) {
+    return '$destination 편지 옵션';
+  }
+
+  @override
+  String get deleteLetter => '편지 삭제';
+
+  @override
+  String get deleteLetterTitle => '편지를 삭제할까요?';
+
+  @override
+  String deleteLetterConfirmation(String destination) {
+    return '$destination 여행의 편지를 삭제하면 복구할 수 없어요.';
+  }
+
+  @override
+  String get deleteLetterError => '편지를 삭제하지 못했어요. 다시 시도해 주세요.';
+
+  @override
+  String get resumeDraft => '이어서 쓰기';
+
+  @override
+  String get viewEnvelope => '봉투 보기';
 }

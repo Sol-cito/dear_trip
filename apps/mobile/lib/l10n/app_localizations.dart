@@ -498,6 +498,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retryDestinationSearch;
+
+  /// No description provided for @letterActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {destination}'**
+  String letterActions(String destination);
+
+  /// No description provided for @deleteLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete letter'**
+  String get deleteLetter;
+
+  /// No description provided for @deleteLetterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this letter?'**
+  String get deleteLetterTitle;
+
+  /// No description provided for @deleteLetterConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'The letter to {destination} will be permanently deleted.'**
+  String deleteLetterConfirmation(String destination);
+
+  /// No description provided for @deleteLetterError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the letter. Try again.'**
+  String get deleteLetterError;
+
+  /// No description provided for @resumeDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue writing'**
+  String get resumeDraft;
+
+  /// No description provided for @viewEnvelope.
+  ///
+  /// In en, this message translates to:
+  /// **'View envelope'**
+  String get viewEnvelope;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

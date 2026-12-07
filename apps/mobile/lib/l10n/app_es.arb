@@ -136,5 +136,12 @@
   "clearCity": "Borrar ciudad",
   "destinationSelectionRequired": "Elige un país de la lista. Elige una ciudad de la lista o deja el campo vacío.",
   "destinationLoadError": "No se pudieron cargar los destinos.",
-  "retryDestinationSearch": "Reintentar"
+  "retryDestinationSearch": "Reintentar",
+  "letterActions": "Opciones para {destination}",
+  "deleteLetter": "Eliminar carta",
+  "deleteLetterTitle": "¿Eliminar esta carta?",
+  "deleteLetterConfirmation": "La carta a {destination} se eliminará de forma permanente.",
+  "deleteLetterError": "No se pudo eliminar la carta. Inténtalo de nuevo.",
+  "resumeDraft": "Seguir escribiendo",
+  "viewEnvelope": "Ver sobre"
 }

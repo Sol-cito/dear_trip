@@ -136,5 +136,12 @@
   "clearCity": "都市をクリア",
   "destinationSelectionRequired": "一覧から国・地域を選択してください。都市は一覧から選ぶか、空欄にしてください。",
   "destinationLoadError": "旅行先を読み込めませんでした。",
-  "retryDestinationSearch": "再試行"
+  "retryDestinationSearch": "再試行",
+  "letterActions": "{destination}への手紙のオプション",
+  "deleteLetter": "手紙を削除",
+  "deleteLetterTitle": "この手紙を削除しますか？",
+  "deleteLetterConfirmation": "{destination}への手紙は完全に削除されます。",
+  "deleteLetterError": "手紙を削除できませんでした。もう一度お試しください。",
+  "resumeDraft": "続きを書く",
+  "viewEnvelope": "封筒を見る"
 }

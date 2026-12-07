@@ -222,4 +222,29 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get retryDestinationSearch => '再試行';
+
+  @override
+  String letterActions(String destination) {
+    return '$destinationへの手紙のオプション';
+  }
+
+  @override
+  String get deleteLetter => '手紙を削除';
+
+  @override
+  String get deleteLetterTitle => 'この手紙を削除しますか？';
+
+  @override
+  String deleteLetterConfirmation(String destination) {
+    return '$destinationへの手紙は完全に削除されます。';
+  }
+
+  @override
+  String get deleteLetterError => '手紙を削除できませんでした。もう一度お試しください。';
+
+  @override
+  String get resumeDraft => '続きを書く';
+
+  @override
+  String get viewEnvelope => '封筒を見る';
 }

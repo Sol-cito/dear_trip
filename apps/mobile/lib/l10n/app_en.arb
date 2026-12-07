@@ -143,5 +143,26 @@
   "clearCity": "Clear city",
   "destinationSelectionRequired": "Choose a country from the list. Choose a city from the list or leave the city blank.",
   "destinationLoadError": "Could not load destinations.",
-  "retryDestinationSearch": "Retry"
+  "retryDestinationSearch": "Retry",
+  "letterActions": "Options for {destination}",
+  "deleteLetter": "Delete letter",
+  "deleteLetterTitle": "Delete this letter?",
+  "deleteLetterConfirmation": "The letter to {destination} will be permanently deleted.",
+  "deleteLetterError": "Could not delete the letter. Try again.",
+  "@letterActions": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteLetterConfirmation": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "resumeDraft": "Continue writing",
+  "viewEnvelope": "View envelope"
 }

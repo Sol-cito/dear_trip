@@ -69,6 +69,7 @@ class CollectionScreen extends ConsumerWidget {
                                       (_, __) => const SizedBox(height: 14),
                                   itemBuilder:
                                       (_, index) => _JourneyCard(
+                                        key: ValueKey(items[index].id),
                                         trip: items[index],
                                         nowUtc:
                                             ref.read(clockProvider).nowUtc(),
@@ -132,24 +133,85 @@ class CollectionScreen extends ConsumerWidget {
   }
 }
 
-class _JourneyCard extends StatelessWidget {
-  const _JourneyCard({required this.trip, required this.nowUtc});
+enum _LetterAction { delete }
+
+class _JourneyCard extends ConsumerStatefulWidget {
+  const _JourneyCard({required this.trip, required this.nowUtc, super.key});
 
   final TripRecord trip;
   final DateTime nowUtc;
 
   @override
+  ConsumerState<_JourneyCard> createState() => _JourneyCardState();
+}
+
+class _JourneyCardState extends ConsumerState<_JourneyCard> {
+  bool _deleting = false;
+
+  Future<void> _confirmDeletion() async {
+    final trip = widget.trip;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        final l = AppLocalizations.of(context)!;
+        final errorColor = Theme.of(context).colorScheme.error;
+        return AlertDialog(
+          scrollable: true,
+          title: Text(l.deleteLetterTitle),
+          content: Text(l.deleteLetterConfirmation(trip.destination)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              style: TextButton.styleFrom(foregroundColor: errorColor),
+              child: Text(l.deleteLetter),
+            ),
+          ],
+        );
+      },
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _deleting = true);
+    try {
+      await ref.read(tripRepositoryProvider).delete(trip.id);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _deleting = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.deleteLetterError),
+        ),
+      );
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final trip = widget.trip;
     final l = AppLocalizations.of(context)!;
     final type = Theme.of(context).textTheme;
     final sealed = trip.status == 'sealed';
     final status =
         sealed
-            ? (trip.unlockAtUtc.isAfter(nowUtc) ? l.sealedLetter : l.openingDay)
+            ? (trip.unlockAtUtc.isAfter(widget.nowUtc)
+                ? l.sealedLetter
+                : l.openingDay)
             : l.draftLetter;
-    final dates = DateFormat.yMMMd(Localizations.localeOf(context).toString());
-    final start = dates.format(trip.startDate.toUtc());
-    final end = dates.format(trip.endDate.toUtc());
+    final locale = Localizations.localeOf(context).toString();
+    final dates = DateFormat.yMMMd(locale);
+    final startDate = trip.startDate.toUtc();
+    final endDate = trip.endDate.toUtc();
+    final start = dates.format(startDate);
+    final end = (startDate.year == endDate.year
+            ? DateFormat.MMMd(locale)
+            : dates)
+        .format(endDate);
+    final travelDates =
+        DateUtils.isSameDay(startDate, endDate) ? start : '$start – $end';
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(24),
       side: const BorderSide(color: DearTripColors.line),
@@ -158,88 +220,117 @@ class _JourneyCard extends StatelessWidget {
       color: DearTripColors.paper,
       shape: shape,
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        customBorder: shape,
-        onTap:
-            () => context.go('/trip/${trip.id}/${sealed ? 'sealed' : 'write'}'),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(22, 20, 20, 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Flexible(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color:
-                            sealed ? DearTripColors.mint : DearTripColors.wash,
-                        borderRadius: BorderRadius.circular(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 10, 10, 0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Flexible(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: sealed ? DearTripColors.mint : DearTripColors.wash,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
+                      child: Text(
+                        status,
+                        style: type.labelMedium?.copyWith(
+                          color:
+                              sealed
+                                  ? DearTripColors.ink
+                                  : DearTripColors.cobalt,
                         ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                PopupMenuButton<_LetterAction>(
+                  tooltip: l.letterActions(trip.destination),
+                  icon: const CircleAvatar(
+                    radius: 16,
+                    backgroundColor: DearTripColors.canvas,
+                    child: Icon(
+                      Icons.more_horiz,
+                      size: 20,
+                      color: DearTripColors.muted,
+                    ),
+                  ),
+                  enabled: !_deleting,
+                  onSelected: (_) => _confirmDeletion(),
+                  itemBuilder:
+                      (context) => [
+                        PopupMenuItem(
+                          value: _LetterAction.delete,
+                          child: Text(
+                            l.deleteLetter,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.error,
+                            ),
+                          ),
+                        ),
+                      ],
+                ),
+              ],
+            ),
+          ),
+          InkWell(
+            onTap:
+                _deleting
+                    ? null
+                    : () => context.go(
+                      '/trip/${trip.id}/${sealed ? 'sealed' : 'write'}',
+                    ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 6, 20, 18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(trip.destination, style: type.headlineMedium),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
                         child: Text(
-                          status,
-                          style: type.labelMedium?.copyWith(
-                            color:
-                                sealed
-                                    ? DearTripColors.ink
-                                    : DearTripColors.cobalt,
+                          travelDates,
+                          style: type.bodyMedium?.copyWith(
+                            color: DearTripColors.muted,
                           ),
                         ),
                       ),
-                    ),
+                      if (sealed) ...[
+                        const SizedBox(width: 10),
+                        Transform.rotate(
+                          angle: .08,
+                          child: const TravelPostage(width: 46),
+                        ),
+                      ],
+                    ],
                   ),
-                  const SizedBox(width: 16),
-                  ExcludeSemantics(
-                    child:
-                        sealed
-                            ? Transform.rotate(
-                              angle: .08,
-                              child: const TravelPostage(width: 50),
-                            )
-                            : const CircleAvatar(
-                              radius: 20,
-                              backgroundColor: DearTripColors.wash,
-                              child: Icon(
-                                Icons.edit_outlined,
-                                size: 21,
-                                color: DearTripColors.cobalt,
-                              ),
-                            ),
+                  const SizedBox(height: 14),
+                  const Divider(height: 1, color: DearTripColors.line),
+                  const SizedBox(height: 12),
+                  Text(
+                    sealed ? l.viewEnvelope : l.resumeDraft,
+                    style: type.labelMedium?.copyWith(
+                      color:
+                          _deleting
+                              ? DearTripColors.muted
+                              : DearTripColors.cobalt,
+                    ),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
-              Text(trip.destination, style: type.headlineMedium),
-              const SizedBox(height: 18),
-              const Divider(height: 1, color: DearTripColors.line),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      start == end ? start : '$start – $end',
-                      style: type.bodyMedium?.copyWith(
-                        color: DearTripColors.muted,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  const Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 19,
-                    color: DearTripColors.cobalt,
-                  ),
-                ],
-              ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

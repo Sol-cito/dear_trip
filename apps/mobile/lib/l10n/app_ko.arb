@@ -136,5 +136,12 @@
   "clearCity": "도시 선택 지우기",
   "destinationSelectionRequired": "나라를 목록에서 선택해 주세요. 도시는 목록에서 선택하거나 비워 두세요.",
   "destinationLoadError": "여행지 목록을 불러오지 못했어요.",
-  "retryDestinationSearch": "다시 시도"
+  "retryDestinationSearch": "다시 시도",
+  "letterActions": "{destination} 편지 옵션",
+  "deleteLetter": "편지 삭제",
+  "deleteLetterTitle": "편지를 삭제할까요?",
+  "deleteLetterConfirmation": "{destination} 여행의 편지를 삭제하면 복구할 수 없어요.",
+  "deleteLetterError": "편지를 삭제하지 못했어요. 다시 시도해 주세요.",
+  "resumeDraft": "이어서 쓰기",
+  "viewEnvelope": "봉투 보기"
 }

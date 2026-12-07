@@ -1,6 +1,6 @@
 # 0008 — Travel letter capacity
 
-The owner requested a maximum of ten travel letters (increased from the earlier limit of three). Count every stored trip, including drafts and sealed letters. Existing records above the limit remain accessible. Creating a new record checks the count inside the same SQLite transaction as the insert. Updates to existing records remain possible at or above capacity. Deleting a record frees capacity.
+The owner requested a maximum of ten travel letters (increased from the earlier limit of three). Count every stored trip, including drafts and sealed letters. Existing records above the limit remain accessible. Creating a new record checks the count inside the same SQLite transaction as the insert. Updates to existing records remain possible at or above capacity. Confirming deletion from a letter card’s options menu removes its local trip record and frees capacity.
 
 The collection displays capacity and disables creation at the limit. Opening the new-trip route directly shows the limit and a link to the collection. This supersedes the unlimited trip count in section 1 of the product handoff.
 

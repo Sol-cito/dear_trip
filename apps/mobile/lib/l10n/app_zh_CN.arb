@@ -136,5 +136,12 @@
   "clearCity": "清除城市",
   "destinationSelectionRequired": "请从列表选择国家或地区。城市请从列表选择或留空。",
   "destinationLoadError": "无法加载目的地。",
-  "retryDestinationSearch": "重试"
+  "retryDestinationSearch": "重试",
+  "letterActions": "{destination}的信件选项",
+  "deleteLetter": "删除信件",
+  "deleteLetterTitle": "要删除这封信吗？",
+  "deleteLetterConfirmation": "写给{destination}的信将被永久删除。",
+  "deleteLetterError": "无法删除信件，请重试。",
+  "resumeDraft": "继续写信",
+  "viewEnvelope": "查看信封"
 }

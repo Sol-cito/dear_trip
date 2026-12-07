@@ -136,5 +136,12 @@
   "clearCity": "Stadt löschen",
   "destinationSelectionRequired": "Wähle ein Land aus der Liste. Wähle eine Stadt aus der Liste oder lasse das Stadtfeld leer.",
   "destinationLoadError": "Reiseziele konnten nicht geladen werden.",
-  "retryDestinationSearch": "Erneut versuchen"
+  "retryDestinationSearch": "Erneut versuchen",
+  "letterActions": "Optionen für {destination}",
+  "deleteLetter": "Brief löschen",
+  "deleteLetterTitle": "Diesen Brief löschen?",
+  "deleteLetterConfirmation": "Der Brief an {destination} wird dauerhaft gelöscht.",
+  "deleteLetterError": "Der Brief konnte nicht gelöscht werden. Versuche es erneut.",
+  "resumeDraft": "Weiterschreiben",
+  "viewEnvelope": "Umschlag ansehen"
 }

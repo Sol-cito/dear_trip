@@ -222,4 +222,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retryDestinationSearch => 'Retry';
+
+  @override
+  String letterActions(String destination) {
+    return 'Options for $destination';
+  }
+
+  @override
+  String get deleteLetter => 'Delete letter';
+
+  @override
+  String get deleteLetterTitle => 'Delete this letter?';
+
+  @override
+  String deleteLetterConfirmation(String destination) {
+    return 'The letter to $destination will be permanently deleted.';
+  }
+
+  @override
+  String get deleteLetterError => 'Could not delete the letter. Try again.';
+
+  @override
+  String get resumeDraft => 'Continue writing';
+
+  @override
+  String get viewEnvelope => 'View envelope';
 }

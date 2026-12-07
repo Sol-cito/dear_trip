@@ -222,4 +222,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get retryDestinationSearch => 'Erneut versuchen';
+
+  @override
+  String letterActions(String destination) {
+    return 'Optionen für $destination';
+  }
+
+  @override
+  String get deleteLetter => 'Brief löschen';
+
+  @override
+  String get deleteLetterTitle => 'Diesen Brief löschen?';
+
+  @override
+  String deleteLetterConfirmation(String destination) {
+    return 'Der Brief an $destination wird dauerhaft gelöscht.';
+  }
+
+  @override
+  String get deleteLetterError => 'Der Brief konnte nicht gelöscht werden. Versuche es erneut.';
+
+  @override
+  String get resumeDraft => 'Weiterschreiben';
+
+  @override
+  String get viewEnvelope => 'Umschlag ansehen';
 }

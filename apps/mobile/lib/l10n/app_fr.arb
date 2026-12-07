@@ -136,5 +136,12 @@
   "clearCity": "Effacer la ville",
   "destinationSelectionRequired": "Choisissez un pays dans la liste. Choisissez une ville dans la liste ou laissez ce champ vide.",
   "destinationLoadError": "Impossible de charger les destinations.",
-  "retryDestinationSearch": "Réessayer"
+  "retryDestinationSearch": "Réessayer",
+  "letterActions": "Options pour {destination}",
+  "deleteLetter": "Supprimer la lettre",
+  "deleteLetterTitle": "Supprimer cette lettre ?",
+  "deleteLetterConfirmation": "La lettre à {destination} sera définitivement supprimée.",
+  "deleteLetterError": "Impossible de supprimer la lettre. Réessayez.",
+  "resumeDraft": "Continuer à écrire",
+  "viewEnvelope": "Voir l’enveloppe"
 }

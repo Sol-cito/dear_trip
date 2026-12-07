@@ -222,4 +222,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get retryDestinationSearch => 'Réessayer';
+
+  @override
+  String letterActions(String destination) {
+    return 'Options pour $destination';
+  }
+
+  @override
+  String get deleteLetter => 'Supprimer la lettre';
+
+  @override
+  String get deleteLetterTitle => 'Supprimer cette lettre ?';
+
+  @override
+  String deleteLetterConfirmation(String destination) {
+    return 'La lettre à $destination sera définitivement supprimée.';
+  }
+
+  @override
+  String get deleteLetterError => 'Impossible de supprimer la lettre. Réessayez.';
+
+  @override
+  String get resumeDraft => 'Continuer à écrire';
+
+  @override
+  String get viewEnvelope => 'Voir l’enveloppe';
 }

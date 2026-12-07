@@ -222,4 +222,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get retryDestinationSearch => 'Reintentar';
+
+  @override
+  String letterActions(String destination) {
+    return 'Opciones para $destination';
+  }
+
+  @override
+  String get deleteLetter => 'Eliminar carta';
+
+  @override
+  String get deleteLetterTitle => '¿Eliminar esta carta?';
+
+  @override
+  String deleteLetterConfirmation(String destination) {
+    return 'La carta a $destination se eliminará de forma permanente.';
+  }
+
+  @override
+  String get deleteLetterError => 'No se pudo eliminar la carta. Inténtalo de nuevo.';
+
+  @override
+  String get resumeDraft => 'Seguir escribiendo';
+
+  @override
+  String get viewEnvelope => 'Ver sobre';
 }

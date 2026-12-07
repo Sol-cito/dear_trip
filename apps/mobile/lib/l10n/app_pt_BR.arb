@@ -136,5 +136,12 @@
   "clearCity": "Limpar cidade",
   "destinationSelectionRequired": "Escolha um país na lista. Escolha uma cidade na lista ou deixe o campo vazio.",
   "destinationLoadError": "Não foi possível carregar os destinos.",
-  "retryDestinationSearch": "Tentar novamente"
+  "retryDestinationSearch": "Tentar novamente",
+  "letterActions": "Opções para {destination}",
+  "deleteLetter": "Excluir carta",
+  "deleteLetterTitle": "Excluir esta carta?",
+  "deleteLetterConfirmation": "A carta para {destination} será excluída permanentemente.",
+  "deleteLetterError": "Não foi possível excluir a carta. Tente novamente.",
+  "resumeDraft": "Continuar escrevendo",
+  "viewEnvelope": "Ver envelope"
 }

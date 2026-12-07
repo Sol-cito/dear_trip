@@ -222,6 +222,31 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get retryDestinationSearch => 'Tentar novamente';
+
+  @override
+  String letterActions(String destination) {
+    return 'Opções para $destination';
+  }
+
+  @override
+  String get deleteLetter => 'Excluir carta';
+
+  @override
+  String get deleteLetterTitle => 'Excluir esta carta?';
+
+  @override
+  String deleteLetterConfirmation(String destination) {
+    return 'A carta para $destination será excluída permanentemente.';
+  }
+
+  @override
+  String get deleteLetterError => 'Não foi possível excluir a carta. Tente novamente.';
+
+  @override
+  String get resumeDraft => 'Continuar escrevendo';
+
+  @override
+  String get viewEnvelope => 'Ver envelope';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -442,4 +467,29 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get retryDestinationSearch => 'Tentar novamente';
+
+  @override
+  String letterActions(String destination) {
+    return 'Opções para $destination';
+  }
+
+  @override
+  String get deleteLetter => 'Excluir carta';
+
+  @override
+  String get deleteLetterTitle => 'Excluir esta carta?';
+
+  @override
+  String deleteLetterConfirmation(String destination) {
+    return 'A carta para $destination será excluída permanentemente.';
+  }
+
+  @override
+  String get deleteLetterError => 'Não foi possível excluir a carta. Tente novamente.';
+
+  @override
+  String get resumeDraft => 'Continuar escrevendo';
+
+  @override
+  String get viewEnvelope => 'Ver envelope';
 }
