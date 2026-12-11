@@ -138,7 +138,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get untilReplyOpens => '距离回信开启';
+  String get untilReplyOpens => '距离准备回信还有';
 
   @override
   String get letterTuckedAway => '你的信将在信封中等待开启。';
@@ -249,15 +249,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewEnvelope => '查看信封';
 
   @override
-  String get openingNotificationTitle => '该打开信了';
+  String get openingNotificationTitle => '该选择旅行记录了';
 
   @override
   String openingNotificationBody(String destination) {
-    return '打开写给$destination的信。';
+    return '选择用于$destination回信的旅行记录。';
   }
 
   @override
-  String get openingNotificationPrivateBody => '打开封存的信。';
+  String get openingNotificationPrivateBody => '选择用于回信的旅行记录。';
 
   @override
   String get openingNotificationChannel => '信件开启';
@@ -299,7 +299,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hideDestination => '在通知中隐藏目的地';
 
   @override
-  String get openedLetter => '信已开启';
+  String get openedLetter => '选择旅行记录';
 
   @override
   String get openedLetterNext => '重读出发前的问候。添加回忆和接收回信将在后续更新中推出。';
@@ -716,7 +716,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   }
 
   @override
-  String get untilReplyOpens => '距离回信开启';
+  String get untilReplyOpens => '距离准备回信还有';
 
   @override
   String get letterTuckedAway => '你的信将在信封中等待开启。';
@@ -827,15 +827,15 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get viewEnvelope => '查看信封';
 
   @override
-  String get openingNotificationTitle => '该打开信了';
+  String get openingNotificationTitle => '该选择旅行记录了';
 
   @override
   String openingNotificationBody(String destination) {
-    return '打开写给$destination的信。';
+    return '选择用于$destination回信的旅行记录。';
   }
 
   @override
-  String get openingNotificationPrivateBody => '打开封存的信。';
+  String get openingNotificationPrivateBody => '选择用于回信的旅行记录。';
 
   @override
   String get openingNotificationChannel => '信件开启';
@@ -877,7 +877,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get hideDestination => '在通知中隐藏目的地';
 
   @override
-  String get openedLetter => '信已开启';
+  String get openedLetter => '选择旅行记录';
 
   @override
   String get openedLetterNext => '重读出发前的问候。添加回忆和接收回信将在后续更新中推出。';

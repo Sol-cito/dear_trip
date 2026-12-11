@@ -142,7 +142,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get untilReplyOpens => 'Hasta que se abra tu respuesta';
+  String get untilReplyOpens => 'Hasta preparar tu respuesta';
 
   @override
   String get letterTuckedAway =>
@@ -259,15 +259,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get viewEnvelope => 'Ver sobre';
 
   @override
-  String get openingNotificationTitle => 'Es hora de abrir tu carta';
+  String get openingNotificationTitle => 'Elige los registros de tu viaje';
 
   @override
   String openingNotificationBody(String destination) {
-    return 'Abre tu carta a $destination.';
+    return 'Elige los registros para tu respuesta de $destination.';
   }
 
   @override
-  String get openingNotificationPrivateBody => 'Abre tu carta sellada.';
+  String get openingNotificationPrivateBody =>
+      'Elige los registros del viaje para tu respuesta.';
 
   @override
   String get openingNotificationChannel => 'Apertura de cartas';
@@ -314,7 +315,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hideDestination => 'Ocultar destino en las notificaciones';
 
   @override
-  String get openedLetter => 'Tu carta está abierta';
+  String get openedLetter => 'Elegir registros del viaje';
 
   @override
   String get openedLetterNext =>

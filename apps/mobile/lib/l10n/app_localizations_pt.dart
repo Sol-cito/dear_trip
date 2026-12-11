@@ -142,7 +142,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get untilReplyOpens => 'Até sua resposta abrir';
+  String get untilReplyOpens => 'Até preparar sua resposta';
 
   @override
   String get letterTuckedAway => 'Sua carta está guardada até a hora chegar.';
@@ -258,15 +258,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get viewEnvelope => 'Ver envelope';
 
   @override
-  String get openingNotificationTitle => 'É hora de abrir sua carta';
+  String get openingNotificationTitle => 'Escolha os registros da viagem';
 
   @override
   String openingNotificationBody(String destination) {
-    return 'Abra sua carta para $destination.';
+    return 'Escolha os registros para sua resposta de $destination.';
   }
 
   @override
-  String get openingNotificationPrivateBody => 'Abra sua carta selada.';
+  String get openingNotificationPrivateBody =>
+      'Escolha os registros da viagem para sua resposta.';
 
   @override
   String get openingNotificationChannel => 'Abertura de cartas';
@@ -313,7 +314,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get hideDestination => 'Ocultar destino nas notificações';
 
   @override
-  String get openedLetter => 'Sua carta está aberta';
+  String get openedLetter => 'Escolher registros da viagem';
 
   @override
   String get openedLetterNext =>
@@ -758,7 +759,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get untilReplyOpens => 'Até sua resposta abrir';
+  String get untilReplyOpens => 'Até preparar sua resposta';
 
   @override
   String get letterTuckedAway => 'Sua carta está guardada até a hora chegar.';
@@ -874,15 +875,16 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get viewEnvelope => 'Ver envelope';
 
   @override
-  String get openingNotificationTitle => 'É hora de abrir sua carta';
+  String get openingNotificationTitle => 'Escolha os registros da viagem';
 
   @override
   String openingNotificationBody(String destination) {
-    return 'Abra sua carta para $destination.';
+    return 'Escolha os registros para sua resposta de $destination.';
   }
 
   @override
-  String get openingNotificationPrivateBody => 'Abra sua carta selada.';
+  String get openingNotificationPrivateBody =>
+      'Escolha os registros da viagem para sua resposta.';
 
   @override
   String get openingNotificationChannel => 'Abertura de cartas';
@@ -929,7 +931,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get hideDestination => 'Ocultar destino nas notificações';
 
   @override
-  String get openedLetter => 'Sua carta está aberta';
+  String get openedLetter => 'Escolher registros da viagem';
 
   @override
   String get openedLetterNext =>

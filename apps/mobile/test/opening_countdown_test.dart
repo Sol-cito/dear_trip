@@ -95,8 +95,8 @@ void main() {
       expect(find.text('  My hope\n🌊  '), findsNothing);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
-      expect(find.text('Your letter is open'), findsOneWidget);
-      expect(find.text('  My hope\n🌊  '), findsOneWidget);
+      expect(find.text('Bring your journey along?'), findsOneWidget);
+      expect(find.text('  My hope\n🌊  '), findsNothing);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(milliseconds: 1));
     },

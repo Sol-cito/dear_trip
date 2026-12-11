@@ -144,7 +144,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get untilReplyOpens => 'Bis sich deine Antwort öffnet';
+  String get untilReplyOpens => 'Bis zur Vorbereitung deiner Antwort';
 
   @override
   String get letterTuckedAway => 'Dein Brief wartet bis dahin im Umschlag.';
@@ -260,16 +260,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get viewEnvelope => 'Umschlag ansehen';
 
   @override
-  String get openingNotificationTitle => 'Zeit, deinen Brief zu öffnen';
+  String get openingNotificationTitle => 'Wähle deine Reiseaufzeichnungen';
 
   @override
   String openingNotificationBody(String destination) {
-    return 'Öffne deinen Brief an $destination.';
+    return 'Wähle die Aufzeichnungen für deine Antwort aus $destination.';
   }
 
   @override
   String get openingNotificationPrivateBody =>
-      'Öffne deinen versiegelten Brief.';
+      'Wähle die Reiseaufzeichnungen für deine Antwort.';
 
   @override
   String get openingNotificationChannel => 'Briefe öffnen';
@@ -316,7 +316,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hideDestination => 'Reiseziel in Mitteilungen ausblenden';
 
   @override
-  String get openedLetter => 'Dein Brief ist offen';
+  String get openedLetter => 'Reiseaufzeichnungen wählen';
 
   @override
   String get openedLetterNext =>

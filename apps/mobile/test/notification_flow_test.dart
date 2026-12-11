@@ -119,7 +119,7 @@ void main() {
   });
 
   testWidgets(
-    'cold notification opens original letter; deleted tap returns to collection',
+    'cold notification opens record selection; deleted tap returns to collection',
     (tester) async {
       final db = DearTripDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
@@ -144,8 +144,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Your letter is open'), findsOneWidget);
-      expect(find.text('  My hope\n🌊  '), findsOneWidget);
+      expect(find.text('Bring your journey along?'), findsOneWidget);
+      expect(find.text('  My hope\n🌊  '), findsNothing);
       expect((await repo.findById('letter'))!.openedAtUtc, isNotNull);
       await seed(repo, 'second', clock.now);
       final secondPayload = jsonEncode({

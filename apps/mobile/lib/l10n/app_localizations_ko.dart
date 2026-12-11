@@ -139,7 +139,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get untilReplyOpens => '답장이 열리기까지';
+  String get untilReplyOpens => '답장을 준비하기까지';
 
   @override
   String get letterTuckedAway => '편지는 때가 올 때까지 봉투에 보관돼요.';
@@ -251,15 +251,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewEnvelope => '봉투 보기';
 
   @override
-  String get openingNotificationTitle => '편지를 열 시간이에요';
+  String get openingNotificationTitle => '여행 기록을 모을 시간이에요';
 
   @override
   String openingNotificationBody(String destination) {
-    return '$destination에게 쓴 편지를 열어보세요.';
+    return '$destination에게 받을 답장에 담을 기록을 골라보세요.';
   }
 
   @override
-  String get openingNotificationPrivateBody => '봉인한 편지를 열어보세요.';
+  String get openingNotificationPrivateBody => '답장에 담을 여행 기록을 골라보세요.';
 
   @override
   String get openingNotificationChannel => '편지 개봉';
@@ -302,7 +302,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hideDestination => '알림에서 여행지 숨기기';
 
   @override
-  String get openedLetter => '편지가 열렸어요';
+  String get openedLetter => '여행 기록 고르기';
 
   @override
   String get openedLetterNext =>

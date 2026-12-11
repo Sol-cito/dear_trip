@@ -3,20 +3,26 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/clock/app_clock.dart';
-import '../../core/theme/dear_trip_theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'data/trip_providers.dart';
 import 'domain/opening_resolver.dart';
-import 'trip_stationery.dart';
+import '../memories/record_selection_wizard.dart';
+import '../memories/reply_materials_review.dart';
 
-class OpenedLetterScreen extends ConsumerStatefulWidget {
-  const OpenedLetterScreen({required this.tripId, super.key});
+class TripReplyFlowScreen extends ConsumerStatefulWidget {
+  const TripReplyFlowScreen({
+    required this.tripId,
+    this.review = false,
+    super.key,
+  });
+  final bool review;
   final String tripId;
   @override
-  ConsumerState<OpenedLetterScreen> createState() => _OpenedLetterScreenState();
+  ConsumerState<TripReplyFlowScreen> createState() =>
+      _TripReplyFlowScreenState();
 }
 
-class _OpenedLetterScreenState extends ConsumerState<OpenedLetterScreen> {
+class _TripReplyFlowScreenState extends ConsumerState<TripReplyFlowScreen> {
   late Future<OpeningResolution> _resolution;
   @override
   void initState() {
@@ -77,13 +83,28 @@ class _OpenedLetterScreenState extends ConsumerState<OpenedLetterScreen> {
           );
         }
         final trip = result.trip!;
+        if (!widget.review) {
+          return RecordSelectionWizard(
+            key: ValueKey(trip.id),
+            trip: trip,
+            onExit: () => context.go('/home'),
+            onPrepared:
+                () =>
+                    context.go('/trip/${Uri.encodeComponent(trip.id)}/prepare'),
+          );
+        }
         return Scaffold(
           appBar: AppBar(
-            title: Text(l.myJourneys),
+            title: Text(trip.destination),
             leading: IconButton(
               tooltip: l.back,
               icon: const BackButtonIcon(),
-              onPressed: () => context.go('/home'),
+              onPressed:
+                  () => context.go(
+                    widget.review
+                        ? '/trip/${Uri.encodeComponent(widget.tripId)}/open'
+                        : '/home',
+                  ),
             ),
           ),
           body: SafeArea(
@@ -92,46 +113,7 @@ class _OpenedLetterScreenState extends ConsumerState<OpenedLetterScreen> {
                 constraints: const BoxConstraints(maxWidth: 560),
                 child: ListView(
                   padding: const EdgeInsets.all(24),
-                  children: [
-                    Text(
-                      l.openedLetter,
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
-                    const SizedBox(height: 24),
-                    PostcardPaper(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          StampedHeading(
-                            heading: Text(
-                              l.dearDestination(trip.destination),
-                              style: Theme.of(context).textTheme.headlineSmall,
-                            ),
-                          ),
-                          const SizedBox(height: 28),
-                          SelectableText(
-                            trip.letterBody,
-                            style: Theme.of(
-                              context,
-                            ).textTheme.bodyLarge?.copyWith(
-                              fontFamily: 'Nanum Pen Script',
-                              fontFamilyFallback: const [
-                                DearTripTheme.bodyFamily,
-                              ],
-                              fontSize: 26,
-                              height: 1.5,
-                            ),
-                          ),
-                          const SizedBox(height: 80),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    Text(
-                      l.openedLetterNext,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
+                  children: [ReplyMaterialsReview(tripId: trip.id)],
                 ),
               ),
             ),

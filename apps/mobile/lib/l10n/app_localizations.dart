@@ -349,7 +349,7 @@ abstract class AppLocalizations {
   /// No description provided for @untilReplyOpens.
   ///
   /// In en, this message translates to:
-  /// **'Until your reply opens'**
+  /// **'Until you can prepare your reply'**
   String get untilReplyOpens;
 
   /// No description provided for @letterTuckedAway.
@@ -547,19 +547,19 @@ abstract class AppLocalizations {
   /// No description provided for @openingNotificationTitle.
   ///
   /// In en, this message translates to:
-  /// **'Time to open your letter'**
+  /// **'Time to choose your travel records'**
   String get openingNotificationTitle;
 
   /// No description provided for @openingNotificationBody.
   ///
   /// In en, this message translates to:
-  /// **'Open your letter to {destination}.'**
+  /// **'Choose the records for your reply from {destination}.'**
   String openingNotificationBody(String destination);
 
   /// No description provided for @openingNotificationPrivateBody.
   ///
   /// In en, this message translates to:
-  /// **'Open your sealed letter.'**
+  /// **'Choose the travel records for your reply.'**
   String get openingNotificationPrivateBody;
 
   /// No description provided for @openingNotificationChannel.
@@ -643,7 +643,7 @@ abstract class AppLocalizations {
   /// No description provided for @openedLetter.
   ///
   /// In en, this message translates to:
-  /// **'Your letter is open'**
+  /// **'Choose travel records'**
   String get openedLetter;
 
   /// No description provided for @openedLetterNext.

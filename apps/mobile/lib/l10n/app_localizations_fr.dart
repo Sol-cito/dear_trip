@@ -145,7 +145,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get untilReplyOpens => 'Avant l’ouverture de votre réponse';
+  String get untilReplyOpens => 'Avant de préparer votre réponse';
 
   @override
   String get letterTuckedAway =>
@@ -263,15 +263,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get viewEnvelope => 'Voir l’enveloppe';
 
   @override
-  String get openingNotificationTitle => 'Il est temps d’ouvrir votre lettre';
+  String get openingNotificationTitle => 'Choisissez vos souvenirs de voyage';
 
   @override
   String openingNotificationBody(String destination) {
-    return 'Ouvrez votre lettre à $destination.';
+    return 'Choisissez les souvenirs pour votre réponse de $destination.';
   }
 
   @override
-  String get openingNotificationPrivateBody => 'Ouvrez votre lettre scellée.';
+  String get openingNotificationPrivateBody =>
+      'Choisissez les souvenirs pour votre réponse.';
 
   @override
   String get openingNotificationChannel => 'Ouverture des lettres';
@@ -317,7 +318,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hideDestination => 'Masquer la destination dans les notifications';
 
   @override
-  String get openedLetter => 'Votre lettre est ouverte';
+  String get openedLetter => 'Choisir les souvenirs';
 
   @override
   String get openedLetterNext =>

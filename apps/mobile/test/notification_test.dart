@@ -74,7 +74,7 @@ void main() {
         await AppLocalizations.delegate.load(const Locale('ko')),
       );
       await coordinator.reconcile();
-      expect(scheduler.pending[id], '봉인한 편지를 열어보세요.');
+      expect(scheduler.pending[id], '답장에 담을 여행 기록을 골라보세요.');
       expect(scheduler.pending[id], isNot(contains('My hope')));
     },
   );

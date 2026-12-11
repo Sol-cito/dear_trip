@@ -10,7 +10,7 @@ import '../features/collection/collection_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/trips/trip_flow.dart';
-import '../features/trips/opened_letter_screen.dart';
+import '../features/trips/trip_reply_flow_screen.dart';
 import '../features/notifications/notification_host.dart';
 
 final appRouter = GoRouter(
@@ -41,9 +41,18 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/trip/:id/open',
       builder:
-          (_, state) => OpenedLetterScreen(
+          (_, state) => TripReplyFlowScreen(
             key: ValueKey(state.pathParameters['id']),
             tripId: state.pathParameters['id']!,
+          ),
+    ),
+    GoRoute(
+      path: '/trip/:id/prepare',
+      builder:
+          (_, state) => TripReplyFlowScreen(
+            key: ValueKey('prepare-${state.pathParameters['id']}'),
+            tripId: state.pathParameters['id']!,
+            review: true,
           ),
     ),
     GoRoute(

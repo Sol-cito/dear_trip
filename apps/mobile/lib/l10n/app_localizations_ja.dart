@@ -138,7 +138,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get untilReplyOpens => '返事を開くまで';
+  String get untilReplyOpens => '返信を準備できるまで';
 
   @override
   String get letterTuckedAway => '手紙はその時まで大切にしまわれています。';
@@ -250,15 +250,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get viewEnvelope => '封筒を見る';
 
   @override
-  String get openingNotificationTitle => '手紙を開く時間です';
+  String get openingNotificationTitle => '旅の記録を選ぶ時間です';
 
   @override
   String openingNotificationBody(String destination) {
-    return '$destinationへの手紙を開きましょう。';
+    return '$destinationからの返信に使う記録を選びましょう。';
   }
 
   @override
-  String get openingNotificationPrivateBody => '封をした手紙を開きましょう。';
+  String get openingNotificationPrivateBody => '返信に使う旅の記録を選びましょう。';
 
   @override
   String get openingNotificationChannel => '手紙の開封';
@@ -301,7 +301,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hideDestination => '通知で旅先を非表示';
 
   @override
-  String get openedLetter => '手紙が開きました';
+  String get openedLetter => '旅の記録を選ぶ';
 
   @override
   String get openedLetterNext => '旅の前の挨拶を読み返しましょう。思い出の追加と返信は今後のアップデートで利用できます。';
