@@ -1,3 +1,6 @@
+import '../movement/movement_controls.dart';
+import '../movement/movement_host.dart';
+import '../movement/movement_providers.dart';
 import 'dart:async';
 
 import '../notifications/notification_controls.dart';
@@ -524,6 +527,18 @@ class _LetterScreenState extends ConsumerState<LetterScreen>
   }
 
   Future<void> _seal() async {
+    if (MovementScope.enabledOf(context)) {
+      final coordinator = ref.read(movementCoordinatorProvider);
+      final access = await coordinator.check();
+      final consent = await ref
+          .read(movementRepositoryProvider)
+          .hasConsent(widget.tripId);
+      if (!mounted) return;
+      if (access?.ready != true || !consent) {
+        context.go('/trip/${Uri.encodeComponent(widget.tripId)}/write');
+        return;
+      }
+    }
     final l = AppLocalizations.of(context)!;
     final count = body.text.characters.length;
     if (count > _letterLimit || body.text.trim().isEmpty) {
@@ -579,6 +594,14 @@ class _LetterScreenState extends ConsumerState<LetterScreen>
     if (confirm != true || !mounted) return;
     setState(() => sealing = true);
     try {
+      if (MovementScope.enabledOf(context)) {
+        final access = await ref.read(movementCoordinatorProvider).check();
+        if (!mounted) return;
+        if (access?.ready != true) {
+          setState(() => sealing = false);
+          return;
+        }
+      }
       final now = ref.read(clockProvider).nowUtc();
       final unlock = ref
           .read(letterOpeningScheduleProvider)
@@ -597,9 +620,19 @@ class _LetterScreenState extends ConsumerState<LetterScreen>
       }
       final sealed = await ref
           .read(tripRepositoryProvider)
-          .sealDraft(widget.tripId, body.text, now, unlockAtUtc: unlock);
+          .sealDraft(
+            widget.tripId,
+            body.text,
+            now,
+            unlockAtUtc: unlock,
+            requireMovementConsent: MovementScope.enabledOf(context),
+          );
       if (mounted) {
         if (sealed) {
+          if (MovementScope.enabledOf(context)) {
+            await ref.read(movementCoordinatorProvider).reconcile();
+          }
+          if (!mounted) return;
           await offerOpeningNotifications(context, ref);
           if (!mounted) return;
           context.go('/trip/${widget.tripId}/sealed');
@@ -925,6 +958,7 @@ class _SealedScreenState extends ConsumerState<SealedScreen>
                     const Divider(height: 1, color: DearTripColors.line),
                     const SizedBox(height: 20),
                     NotificationControls(tripId: widget.tripId),
+                    MovementControls(tripId: widget.tripId),
                     const SizedBox(height: 20),
                     Text(
                       l.letterTuckedAway,

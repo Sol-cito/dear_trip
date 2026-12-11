@@ -1,3 +1,5 @@
+import '../features/movement/movement_host.dart';
+import '../features/movement/movement_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -27,9 +29,13 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/trip/:id/write',
       builder:
-          (_, state) => LetterScreen(
+          (_, state) => MovementGate(
             key: ValueKey(state.pathParameters['id']),
             tripId: state.pathParameters['id']!,
+            child: LetterScreen(
+              key: ValueKey(state.pathParameters['id']),
+              tripId: state.pathParameters['id']!,
+            ),
           ),
     ),
     GoRoute(
@@ -52,8 +58,13 @@ final appRouter = GoRouter(
 );
 
 class DearTripApp extends StatelessWidget {
-  const DearTripApp({this.enableNotifications = false, super.key});
+  const DearTripApp({
+    this.enableNotifications = false,
+    this.enableMovement = false,
+    super.key,
+  });
   final bool enableNotifications;
+  final bool enableMovement;
 
   @override
   Widget build(BuildContext context) => MaterialApp.router(
@@ -67,13 +78,21 @@ class DearTripApp extends StatelessWidget {
             systemNavigationBarColor: DearTripColors.canvas,
             systemNavigationBarIconBrightness: Brightness.dark,
           ),
-          child:
-              enableNotifications
-                  ? NotificationHost(navigate: appRouter.go, child: child!)
-                  : child!,
+          child: MovementScope(
+            enabled: enableMovement,
+            child:
+                enableMovement
+                    ? MovementHost(child: _notificationChild(child!))
+                    : _notificationChild(child!),
+          ),
         ),
     routerConfig: appRouter,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
   );
+
+  Widget _notificationChild(Widget child) =>
+      enableNotifications
+          ? NotificationHost(navigate: appRouter.go, child: child)
+          : child;
 }

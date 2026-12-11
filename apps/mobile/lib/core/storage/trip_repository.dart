@@ -1,13 +1,16 @@
 import 'package:drift/drift.dart';
 
 import 'dear_trip_database.dart';
+import 'private_memory_files.dart';
 
 class TripLimitReached implements Exception {
   const TripLimitReached();
 }
 
 class TripRepository {
-  const TripRepository(this.database);
+  const TripRepository(this.database, {this.memoryFiles});
+
+  final PrivateMemoryFiles? memoryFiles;
 
   final DearTripDatabase database;
   static const maxTrips = 10;
@@ -50,8 +53,16 @@ class TripRepository {
     String body,
     DateTime nowUtc, {
     required DateTime unlockAtUtc,
+    bool requireMovementConsent = false,
   }) async {
     return database.transaction(() async {
+      final consent =
+          await (database.select(database.movementConsentRecords)
+            ..where((row) => row.tripId.equals(id))).getSingleOrNull();
+      if (requireMovementConsent &&
+          (consent == null || consent.version != 1 || consent.stopped)) {
+        return false;
+      }
       final changed = await (database.update(database.tripRecords)..where(
         (table) => table.id.equals(id) & table.status.equals('draft'),
       )).write(
@@ -63,6 +74,11 @@ class TripRepository {
         ),
       );
       if (changed == 1) {
+        if (consent != null && !consent.stopped && consent.version == 1) {
+          await (database.update(database.movementConsentRecords)..where(
+            (row) => row.tripId.equals(id),
+          )).write(MovementConsentRecordsCompanion(sealedAtUtc: Value(nowUtc)));
+        }
         await database
             .into(database.openingNotificationRecords)
             .insert(
@@ -83,6 +99,23 @@ class TripRepository {
 
   Future<void> delete(String id) async {
     await database.transaction(() async {
+      final memories =
+          await (database.select(database.memoryDraftRecords)
+            ..where((r) => r.tripId.equals(id))).getSingleOrNull();
+      if (memories?.batchId case final batch?) {
+        await database
+            .into(database.memoryCleanupRecords)
+            .insertOnConflictUpdate(
+              MemoryCleanupRecordsCompanion.insert(relativePath: batch),
+            );
+      }
+      // A concurrent scan cannot commit after this row/letter is deleted.
+      await (database.delete(database.memoryDraftRecords)
+        ..where((r) => r.tripId.equals(id))).go();
+      await (database.delete(database.movementSampleRecords)
+        ..where((row) => row.tripId.equals(id))).go();
+      await (database.delete(database.movementConsentRecords)
+        ..where((row) => row.tripId.equals(id))).go();
       await (database.update(database.openingNotificationRecords)
         ..where((table) => table.tripId.equals(id))).write(
         const OpeningNotificationRecordsCompanion(
@@ -93,6 +126,12 @@ class TripRepository {
       await (database.delete(database.tripRecords)
         ..where((table) => table.id.equals(id))).go();
     });
+    await cleanMemoryFiles();
+  }
+
+  Future<void> cleanMemoryFiles() async {
+    final files = memoryFiles;
+    if (files != null) await MemoryCleanup(database, files).run();
   }
 
   Future<void> refreshOpeningStates(DateTime nowUtc) async {

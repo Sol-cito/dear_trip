@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/dear_trip_app.dart';
+import 'features/memories/memory_providers.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,5 +25,23 @@ void main() {
       ], await rootBundle.loadString('assets/places/$file'));
     }
   });
-  runApp(const ProviderScope(child: DearTripApp(enableNotifications: true)));
+  runApp(
+    const ProviderScope(
+      child: _MemoryMaintenance(
+        child: DearTripApp(enableNotifications: true, enableMovement: true),
+      ),
+    ),
+  );
+}
+
+// Start interrupted-file cleanup before any scan, without requesting permission
+// or enumerating the gallery at launch.
+class _MemoryMaintenance extends ConsumerWidget {
+  const _MemoryMaintenance({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.read(memoryServiceProvider);
+    return child;
+  }
 }

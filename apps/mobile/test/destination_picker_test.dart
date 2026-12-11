@@ -65,7 +65,7 @@ void main() {
     expect(await db.select(db.openingNotificationRecords).get(), isEmpty);
     expect(await db.select(db.notificationSettingsRecords).get(), isEmpty);
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 3);
+    expect(version.read<int>('user_version'), 6);
   });
 
   testWidgets(

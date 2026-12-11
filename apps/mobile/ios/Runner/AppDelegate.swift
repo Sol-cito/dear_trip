@@ -8,6 +8,12 @@ import UserNotifications
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    // Travel letters and coordinates are device-local; exclude app documents from backup.
+    if var documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
+      var values = URLResourceValues()
+      values.isExcludedFromBackup = true
+      try? documents.setResourceValues(values)
+    }
     GeneratedPluginRegistrant.register(with: self)
     UNUserNotificationCenter.current().delegate = self
     if let controller = window?.rootViewController as? FlutterViewController {

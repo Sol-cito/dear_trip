@@ -45,5 +45,17 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Allow access to automatically choose photos and video stills from your travel dates for reply materials. Only permitted items are reviewed on this device. You can continue without photos. Sending to AI requires separate consent.</string>
+	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
+	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Location access is required to write a travel letter. From sealing until its opening time, Dear Trip records location even when the app is closed or not in use. This captures the places you move through without keeping the app open, to help personalize a future reply.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Location access is required to write a travel letter. From sealing until its opening time, Dear Trip records location even when the app is closed or not in use. This captures the places you move through without keeping the app open, to help personalize a future reply.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
 </dict>
 </plist>

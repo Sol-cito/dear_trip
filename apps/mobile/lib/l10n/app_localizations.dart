@@ -68,7 +68,8 @@ import 'app_localizations_zh.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -76,7 +77,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -88,12 +90,13 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -106,7 +109,7 @@ abstract class AppLocalizations {
     Locale('pt'),
     Locale('pt', 'BR'),
     Locale('zh'),
-    Locale('zh', 'CN')
+    Locale('zh', 'CN'),
   ];
 
   /// No description provided for @appName.
@@ -678,9 +681,460 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value}s'**
   String countdownSeconds(String value);
+
+  /// No description provided for @movementConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your journey into the reply'**
+  String get movementConsentTitle;
+
+  /// No description provided for @movementConsentPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'From sealing until opening, we record location even when the app is closed or not in use. This helps include the places you travel through without keeping the app open.'**
+  String get movementConsentPurpose;
+
+  /// No description provided for @movementConsentStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations stay on this device until you delete the records or letter. Sending a movement summary to AI needs separate consent.'**
+  String get movementConsentStorage;
+
+  /// No description provided for @movementConsentLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop and delete records anytime in Settings. Approximate location works too. Battery saving or a stopped app can cause gaps.'**
+  String get movementConsentLimits;
+
+  /// No description provided for @movementServicesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location services to continue.'**
+  String get movementServicesOff;
+
+  /// No description provided for @movementBackgroundNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Background recording needs “Allow all the time” / “Always” access. Enable it in system settings if the prompt is unavailable.'**
+  String get movementBackgroundNeeded;
+
+  /// No description provided for @movementError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t access or save location. Check permissions and try again.'**
+  String get movementError;
+
+  /// No description provided for @movementChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get movementChecking;
+
+  /// No description provided for @movementAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and allow location'**
+  String get movementAgree;
+
+  /// No description provided for @movementOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open location permissions'**
+  String get movementOpenSettings;
+
+  /// No description provided for @movementNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording your journey'**
+  String get movementNotificationTitle;
+
+  /// No description provided for @movementNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is recorded until your sealed letters open. Stop and delete records in the app.'**
+  String get movementNotificationBody;
+
+  /// No description provided for @movementRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey records'**
+  String get movementRecords;
+
+  /// No description provided for @movementSampleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} location records saved'**
+  String movementSampleCount(int count);
+
+  /// No description provided for @movementRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording while your sealed letter waits.'**
+  String get movementRecording;
+
+  /// No description provided for @movementNotRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording is stopped or waiting for an eligible letter and location permission.'**
+  String get movementNotRecording;
+
+  /// No description provided for @movementRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh status'**
+  String get movementRefresh;
+
+  /// No description provided for @movementStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop and delete movement records?'**
+  String get movementStopTitle;
+
+  /// No description provided for @movementStopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording for the selected letter(s) will stop and their saved locations will be deleted. Your letters stay saved.'**
+  String get movementStopBody;
+
+  /// No description provided for @movementStopAndDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop and delete records'**
+  String get movementStopAndDelete;
+
+  /// No description provided for @memoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose records for your reply'**
+  String get memoriesTitle;
+
+  /// No description provided for @memoriesPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chosen photos, video stills and movement records will shape the letter and its contents.'**
+  String get memoriesPurpose;
+
+  /// No description provided for @memoriesPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the library access you allow is used. Small copies stay on this device until you remove them or delete the letter. Originals stay unchanged. AI transfer needs separate consent.'**
+  String get memoriesPrivacy;
+
+  /// No description provided for @memoriesLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited access: we can choose only from the items you allow.'**
+  String get memoriesLimited;
+
+  /// No description provided for @memoriesDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access is off. You can still prepare from your letter and permitted movement records.'**
+  String get memoriesDenied;
+
+  /// No description provided for @memoriesAutoSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-select travel memories'**
+  String get memoriesAutoSelect;
+
+  /// No description provided for @memoriesRescan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose again'**
+  String get memoriesRescan;
+
+  /// No description provided for @memoriesPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage photo access'**
+  String get memoriesPermissions;
+
+  /// No description provided for @memoriesCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel selection'**
+  String get memoriesCancel;
+
+  /// No description provided for @memoriesSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} moments kept'**
+  String memoriesSelected(int count);
+
+  /// No description provided for @memoriesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No suitable local media found in these dates. You can continue without photos.'**
+  String get memoriesEmpty;
+
+  /// No description provided for @memoriesPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Some items were sampled or unavailable. Cloud-only items are skipped. These are suggestions, not a complete travel record.'**
+  String get memoriesPartial;
+
+  /// No description provided for @memoriesVideoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos use one still image; video and audio are not analyzed.'**
+  String get memoriesVideoNote;
+
+  /// No description provided for @memoriesPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with these records'**
+  String get memoriesPrepare;
+
+  /// No description provided for @memoriesPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reply materials are saved.'**
+  String get memoriesPrepared;
+
+  /// No description provided for @memoriesTextOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without photos'**
+  String get memoriesTextOnly;
+
+  /// No description provided for @memoriesClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete these saved copies and prepare without photos? Your originals stay unchanged.'**
+  String get memoriesClearBody;
+
+  /// No description provided for @memoriesAiPending.
+  ///
+  /// In en, this message translates to:
+  /// **'AI replies are not connected yet. This saves materials locally and sends nothing to AI.'**
+  String get memoriesAiPending;
+
+  /// No description provided for @memoriesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t prepare memories. Check access or try again.'**
+  String get memoriesError;
+
+  /// No description provided for @memoriesProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewing {done} / {total}'**
+  String memoriesProgress(int done, int total);
+
+  /// No description provided for @memoriesVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video still'**
+  String get memoriesVideo;
+
+  /// No description provided for @memoriesPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get memoriesPhoto;
+
+  /// No description provided for @memoriesRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove moment {index}'**
+  String memoriesRemove(int index);
+
+  /// No description provided for @memoriesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Image unavailable'**
+  String get memoriesUnavailable;
+
+  /// No description provided for @replyRecordsStep.
+  ///
+  /// In en, this message translates to:
+  /// **'1 · Choose records'**
+  String get replyRecordsStep;
+
+  /// No description provided for @replyPreparationStep.
+  ///
+  /// In en, this message translates to:
+  /// **'2 · Prepare your reply'**
+  String get replyPreparationStep;
+
+  /// No description provided for @replyPreparationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reply materials are selected'**
+  String get replyPreparationTitle;
+
+  /// No description provided for @replyPreparationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the records to use when AI creates your reply. You can change your selection before continuing to generation.'**
+  String get replyPreparationBody;
+
+  /// No description provided for @replyChangeRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Change records'**
+  String get replyChangeRecords;
+
+  /// No description provided for @replyFlowOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose records → AI reply → Read letter'**
+  String get replyFlowOrder;
+
+  /// No description provided for @replyUseMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Include movement records'**
+  String get replyUseMovement;
+
+  /// No description provided for @replyMovementPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the movement records saved for this letter. Sending them to AI requires separate consent.'**
+  String get replyMovementPurpose;
+
+  /// No description provided for @replyNoMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'No movement records saved.'**
+  String get replyNoMovement;
+
+  /// No description provided for @replyMovementExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement records excluded'**
+  String get replyMovementExcluded;
+
+  /// No description provided for @recordsUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'About these records'**
+  String get recordsUsage;
+
+  /// No description provided for @recordsGpsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your journey along?'**
+  String get recordsGpsTitle;
+
+  /// No description provided for @recordsGpsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the movement saved during your trip.'**
+  String get recordsGpsSubtitle;
+
+  /// No description provided for @recordsGpsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved movement records'**
+  String get recordsGpsSaved;
+
+  /// No description provided for @recordsPhotosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a few moments?'**
+  String get recordsPhotosTitle;
+
+  /// No description provided for @recordsPhotosSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll find moments from your trip.'**
+  String get recordsPhotosSubtitle;
+
+  /// No description provided for @recordsPhotosEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos found for these dates.'**
+  String get recordsPhotosEmpty;
+
+  /// No description provided for @recordsPhotosDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access is off. You can continue without photos.'**
+  String get recordsPhotosDenied;
+
+  /// No description provided for @recordsWithoutPhotosNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next without photos'**
+  String get recordsWithoutPhotosNext;
+
+  /// No description provided for @recordsPickPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photos'**
+  String get recordsPickPhotos;
+
+  /// No description provided for @recordsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm selection'**
+  String get recordsConfirm;
+
+  /// No description provided for @recordsConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep these moments?'**
+  String get recordsConfirmTitle;
+
+  /// No description provided for @recordsConfirmSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll use them with the letter you wrote.'**
+  String get recordsConfirmSubtitle;
+
+  /// No description provided for @recordsTransferNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending to AI requires separate consent.'**
+  String get recordsTransferNote;
+
+  /// No description provided for @recordsEditGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Change movement selection'**
+  String get recordsEditGps;
+
+  /// No description provided for @recordsEditPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo selection'**
+  String get recordsEditPhotos;
+
+  /// No description provided for @recordsPhotoNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from your travel dates'**
+  String get recordsPhotoNotice;
+
+  /// No description provided for @recordsAllowPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and choose photos'**
+  String get recordsAllowPhotos;
+
+  /// No description provided for @recordsLimitedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected photos only'**
+  String get recordsLimitedShort;
+
+  /// No description provided for @recordsPartialShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Not every item was reviewed'**
+  String get recordsPartialShort;
+
+  /// No description provided for @recordsNoPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos'**
+  String get recordsNoPhotos;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -689,46 +1143,66 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['de', 'en', 'es', 'fr', 'ja', 'ko', 'pt', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'ja',
+    'ko',
+    'pt',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
   // Lookup logic when language+country codes are specified.
   switch (locale.languageCode) {
-    case 'pt': {
-  switch (locale.countryCode) {
-    case 'BR': return AppLocalizationsPtBr();
-   }
-  break;
-   }
-    case 'zh': {
-  switch (locale.countryCode) {
-    case 'CN': return AppLocalizationsZhCn();
-   }
-  break;
-   }
+    case 'pt':
+      {
+        switch (locale.countryCode) {
+          case 'BR':
+            return AppLocalizationsPtBr();
+        }
+        break;
+      }
+    case 'zh':
+      {
+        switch (locale.countryCode) {
+          case 'CN':
+            return AppLocalizationsZhCn();
+        }
+        break;
+      }
   }
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'de': return AppLocalizationsDe();
-    case 'en': return AppLocalizationsEn();
-    case 'es': return AppLocalizationsEs();
-    case 'fr': return AppLocalizationsFr();
-    case 'ja': return AppLocalizationsJa();
-    case 'ko': return AppLocalizationsKo();
-    case 'pt': return AppLocalizationsPt();
-    case 'zh': return AppLocalizationsZh();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

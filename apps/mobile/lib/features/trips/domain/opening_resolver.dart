@@ -28,6 +28,8 @@ class OpeningResolver {
     if (trip.unlockAtUtc.isAfter(now)) {
       return OpeningResolution(OpeningDestination.sealed, trip);
     }
+    // Acknowledge entry to the unlocked capsule and dismiss its reminder.
+    // This does not mark an AI reply as generated or read.
     await repository.markOpened(id, now);
     trip = await repository.findById(id);
     return trip == null

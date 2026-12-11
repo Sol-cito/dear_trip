@@ -215,5 +215,116 @@
         "type": "String"
       }
     }
-  }
+  },
+  "movementConsentTitle": "Bring your journey into the reply",
+  "movementConsentPurpose": "From sealing until opening, we record location even when the app is closed or not in use. This helps include the places you travel through without keeping the app open.",
+  "movementConsentStorage": "Locations stay on this device until you delete the records or letter. Sending a movement summary to AI needs separate consent.",
+  "movementConsentLimits": "Stop and delete records anytime in Settings. Approximate location works too. Battery saving or a stopped app can cause gaps.",
+  "movementServicesOff": "Turn on location services to continue.",
+  "movementBackgroundNeeded": "Background recording needs “Allow all the time” / “Always” access. Enable it in system settings if the prompt is unavailable.",
+  "movementError": "Couldn’t access or save location. Check permissions and try again.",
+  "movementChecking": "Checking…",
+  "movementAgree": "Agree and allow location",
+  "movementOpenSettings": "Open location permissions",
+  "movementNotificationTitle": "Recording your journey",
+  "movementNotificationBody": "Location is recorded until your sealed letters open. Stop and delete records in the app.",
+  "movementRecords": "Journey records",
+  "movementSampleCount": "{count} location records saved",
+  "movementRecording": "Recording while your sealed letter waits.",
+  "movementNotRecording": "Recording is stopped or waiting for an eligible letter and location permission.",
+  "movementRefresh": "Refresh status",
+  "movementStopTitle": "Stop and delete movement records?",
+  "movementStopBody": "Recording for the selected letter(s) will stop and their saved locations will be deleted. Your letters stay saved.",
+  "movementStopAndDelete": "Stop and delete records",
+  "@movementSampleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "memoriesTitle": "Choose records for your reply",
+  "memoriesPurpose": "Your chosen photos, video stills and movement records will shape the letter and its contents.",
+  "memoriesPrivacy": "Only the library access you allow is used. Small copies stay on this device until you remove them or delete the letter. Originals stay unchanged. AI transfer needs separate consent.",
+  "memoriesLimited": "Limited access: we can choose only from the items you allow.",
+  "memoriesDenied": "Photo access is off. You can still prepare from your letter and permitted movement records.",
+  "memoriesAutoSelect": "Auto-select travel memories",
+  "memoriesRescan": "Choose again",
+  "memoriesPermissions": "Manage photo access",
+  "memoriesCancel": "Cancel selection",
+  "memoriesSelected": "{count} moments kept",
+  "memoriesEmpty": "No suitable local media found in these dates. You can continue without photos.",
+  "memoriesPartial": "Some items were sampled or unavailable. Cloud-only items are skipped. These are suggestions, not a complete travel record.",
+  "memoriesVideoNote": "Videos use one still image; video and audio are not analyzed.",
+  "memoriesPrepare": "Continue with these records",
+  "memoriesPrepared": "Your reply materials are saved.",
+  "memoriesTextOnly": "Continue without photos",
+  "memoriesClearBody": "Delete these saved copies and prepare without photos? Your originals stay unchanged.",
+  "memoriesAiPending": "AI replies are not connected yet. This saves materials locally and sends nothing to AI.",
+  "memoriesError": "Couldn’t prepare memories. Check access or try again.",
+  "memoriesProgress": "Reviewing {done} / {total}",
+  "memoriesVideo": "Video still",
+  "memoriesPhoto": "Photo",
+  "memoriesRemove": "Remove moment {index}",
+  "memoriesUnavailable": "Image unavailable",
+  "@memoriesSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@memoriesProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@memoriesRemove": {
+    "placeholders": {
+      "index": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "replyRecordsStep": "1 · Choose records",
+  "replyPreparationStep": "2 · Prepare your reply",
+  "replyPreparationTitle": "Your reply materials are selected",
+  "replyPreparationBody": "These are the records to use when AI creates your reply. You can change your selection before continuing to generation.",
+  "replyChangeRecords": "Change records",
+  "replyFlowOrder": "Choose records → AI reply → Read letter",
+  "replyUseMovement": "Include movement records",
+  "replyMovementPurpose": "Use the movement records saved for this letter. Sending them to AI requires separate consent.",
+  "replyNoMovement": "No movement records saved.",
+  "replyMovementExcluded": "Movement records excluded",
+  "recordsUsage": "About these records",
+  "recordsGpsTitle": "Bring your journey along?",
+  "recordsGpsSubtitle": "Use the movement saved during your trip.",
+  "recordsGpsSaved": "Saved movement records",
+  "recordsPhotosTitle": "Add a few moments?",
+  "recordsPhotosSubtitle": "We’ll find moments from your trip.",
+  "recordsPhotosEmpty": "No photos found for these dates.",
+  "recordsPhotosDenied": "Photo access is off. You can continue without photos.",
+  "recordsWithoutPhotosNext": "Next without photos",
+  "recordsPickPhotos": "Choose photos",
+  "recordsConfirm": "Confirm selection",
+  "recordsConfirmTitle": "Keep these moments?",
+  "recordsConfirmSubtitle": "We’ll use them with the letter you wrote.",
+  "recordsTransferNote": "Sending to AI requires separate consent.",
+  "recordsEditGps": "Change movement selection",
+  "recordsEditPhotos": "Change photo selection",
+  "recordsPhotoNotice": "Choose from your travel dates",
+  "recordsAllowPhotos": "Agree and choose photos",
+  "recordsLimitedShort": "Selected photos only",
+  "recordsPartialShort": "Not every item was reviewed",
+  "recordsNoPhotos": "No photos"
 }

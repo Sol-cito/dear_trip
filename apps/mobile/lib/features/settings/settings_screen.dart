@@ -1,3 +1,4 @@
+import '../movement/movement_controls.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dear_trip/core/theme/dear_trip_theme.dart';
@@ -60,6 +61,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 14),
                 const NotificationControls(),
+                const MovementControls(),
                 if (kDebugMode)
                   SwitchListTile.adaptive(
                     contentPadding: EdgeInsets.zero,

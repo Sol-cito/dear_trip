@@ -24,7 +24,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get emptyCollection => 'Tu correspondencia aparecerá aquí.';
 
   @override
-  String get setupOnly => 'El proyecto está preparado. Podrás crear viajes en la próxima etapa.';
+  String get setupOnly =>
+      'El proyecto está preparado. Podrás crear viajes en la próxima etapa.';
 
   @override
   String get settings => 'Ajustes';
@@ -33,7 +34,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get back => 'Atrás';
 
   @override
-  String get localFirstNotice => 'Tus viajes se guardarán en este dispositivo. La IA y las compras están desactivadas durante la preparación.';
+  String get localFirstNotice =>
+      'Tus viajes se guardarán en este dispositivo. La IA y las compras están desactivadas durante la preparación.';
 
   @override
   String get writeFirstLetter => 'Escribir mi primera carta';
@@ -100,7 +102,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get sealWarning => 'Una vez sellada, no podrás leer ni editar la carta hasta la apertura.';
+  String get sealWarning =>
+      'Una vez sellada, no podrás leer ni editar la carta hasta la apertura.';
 
   @override
   String letterError(int limit) {
@@ -114,7 +117,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sealConfirmTitle => '¿Guardar la carta en el sobre?';
 
   @override
-  String get sealConfirmBody => 'No podrás leerla ni editarla hasta la apertura.';
+  String get sealConfirmBody =>
+      'No podrás leerla ni editarla hasta la apertura.';
 
   @override
   String get tripUnavailable => 'Esta carta no está disponible.';
@@ -141,7 +145,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get untilReplyOpens => 'Hasta que se abra tu respuesta';
 
   @override
-  String get letterTuckedAway => 'Tu carta está guardada hasta que llegue el momento.';
+  String get letterTuckedAway =>
+      'Tu carta está guardada hasta que llegue el momento.';
 
   @override
   String get sealedLetter => 'Carta sellada';
@@ -158,7 +163,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get automaticOpeningNote => 'Tu carta permanecerá sellada hasta después del viaje.';
+  String get automaticOpeningNote =>
+      'Tu carta permanecerá sellada hasta después del viaje.';
 
   @override
   String tripStep(int step) {
@@ -178,7 +184,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get destinationRequired => 'Introduce un destino.';
 
   @override
-  String get departureDateExpired => 'Elige hoy o una fecha de salida posterior.';
+  String get departureDateExpired =>
+      'Elige hoy o una fecha de salida posterior.';
 
   @override
   String get returnDateUnavailable => 'Elige una fecha de regreso posterior.';
@@ -209,13 +216,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get citySearchHint => 'Buscar ciudades';
 
   @override
-  String get cityOptionalHint => 'Elige una ciudad de la lista o deja el campo vacío.';
+  String get cityOptionalHint =>
+      'Elige una ciudad de la lista o deja el campo vacío.';
 
   @override
   String get clearCity => 'Borrar ciudad';
 
   @override
-  String get destinationSelectionRequired => 'Elige un país de la lista. Elige una ciudad de la lista o deja el campo vacío.';
+  String get destinationSelectionRequired =>
+      'Elige un país de la lista. Elige una ciudad de la lista o deja el campo vacío.';
 
   @override
   String get destinationLoadError => 'No se pudieron cargar los destinos.';
@@ -240,7 +249,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get deleteLetterError => 'No se pudo eliminar la carta. Inténtalo de nuevo.';
+  String get deleteLetterError =>
+      'No se pudo eliminar la carta. Inténtalo de nuevo.';
 
   @override
   String get resumeDraft => 'Seguir escribiendo';
@@ -263,19 +273,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openingNotificationChannel => 'Apertura de cartas';
 
   @override
-  String get openingNotificationDescription => 'Avisos cuando puedas abrir tus cartas';
+  String get openingNotificationDescription =>
+      'Avisos cuando puedas abrir tus cartas';
 
   @override
   String get openingReminder => 'Avisos de apertura';
 
   @override
-  String get openingReminderHint => 'Te avisaremos cuando puedas abrir tu carta.';
+  String get openingReminderHint =>
+      'Te avisaremos cuando puedas abrir tu carta.';
 
   @override
   String get notificationOfferTitle => '¿Te avisamos?';
 
   @override
-  String get notificationOfferBody => 'Permite las notificaciones para recibir el aviso de apertura. Si el permiso está bloqueado, puedes activarlo en los ajustes del sistema.';
+  String get notificationOfferBody =>
+      'Permite las notificaciones para recibir el aviso de apertura. Si el permiso está bloqueado, puedes activarlo en los ajustes del sistema.';
 
   @override
   String get allowNotifications => 'Permitir notificaciones';
@@ -284,7 +297,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notificationLater => 'Más tarde';
 
   @override
-  String get notificationAccessOff => 'Las notificaciones están desactivadas en los ajustes del sistema.';
+  String get notificationAccessOff =>
+      'Las notificaciones están desactivadas en los ajustes del sistema.';
 
   @override
   String get notificationSettings => 'Ajustes de notificaciones';
@@ -293,7 +307,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notificationRetry => 'Reintentar';
 
   @override
-  String get notificationError => 'No se pudieron actualizar los avisos. Inténtalo de nuevo.';
+  String get notificationError =>
+      'No se pudieron actualizar los avisos. Inténtalo de nuevo.';
 
   @override
   String get hideDestination => 'Ocultar destino en las notificaciones';
@@ -302,13 +317,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openedLetter => 'Tu carta está abierta';
 
   @override
-  String get openedLetterNext => 'Vuelve a leer tu saludo. Añadir recuerdos y recibir respuestas estará disponible en una próxima actualización.';
+  String get openedLetterNext =>
+      'Vuelve a leer tu saludo. Añadir recuerdos y recibir respuestas estará disponible en una próxima actualización.';
 
   @override
-  String get fiveMinuteOpeningTest => 'Prueba de desarrollo · Abrir 5 minutos después de sellar';
+  String get fiveMinuteOpeningTest =>
+      'Prueba de desarrollo · Abrir 5 minutos después de sellar';
 
   @override
-  String get fiveMinuteOpeningTestHint => 'Para cartas que selles a partir de ahora · El sistema puede retrasar los avisos.';
+  String get fiveMinuteOpeningTestHint =>
+      'Para cartas que selles a partir de ahora · El sistema puede retrasar los avisos.';
 
   @override
   String countdownHours(String value) {
@@ -324,4 +342,282 @@ class AppLocalizationsEs extends AppLocalizations {
   String countdownSeconds(String value) {
     return '$value s';
   }
+
+  @override
+  String get movementConsentTitle => 'Tu viaje en la respuesta';
+
+  @override
+  String get movementConsentPurpose =>
+      'Desde el sellado hasta la apertura, registramos la ubicación incluso con la app cerrada o sin uso, para incorporar las zonas recorridas a la respuesta sin mantener la app abierta.';
+
+  @override
+  String get movementConsentStorage =>
+      'Las ubicaciones permanecen en este dispositivo hasta que borres los registros o la carta. Enviar un resumen a la IA requiere otro consentimiento.';
+
+  @override
+  String get movementConsentLimits =>
+      'Puedes detener y borrar los registros en Ajustes. La ubicación aproximada sirve. El ahorro de batería o detener la app pueden causar lagunas.';
+
+  @override
+  String get movementServicesOff => 'Activa los servicios de ubicación.';
+
+  @override
+  String get movementBackgroundNeeded =>
+      'El registro en segundo plano requiere acceso «Permitir siempre». Si no aparece la solicitud, cámbialo en los ajustes del sistema.';
+
+  @override
+  String get movementError =>
+      'No se pudo acceder a la ubicación o guardarla. Comprueba los permisos y reintenta.';
+
+  @override
+  String get movementChecking => 'Comprobando…';
+
+  @override
+  String get movementAgree => 'Aceptar y permitir ubicación';
+
+  @override
+  String get movementOpenSettings => 'Abrir permisos de ubicación';
+
+  @override
+  String get movementNotificationTitle => 'Registrando tu viaje';
+
+  @override
+  String get movementNotificationBody =>
+      'Se registra la ubicación hasta abrir las cartas. Puedes detener y borrar los registros en la app.';
+
+  @override
+  String get movementRecords => 'Registros del viaje';
+
+  @override
+  String movementSampleCount(int count) {
+    final intl.NumberFormat countNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString ubicaciones guardadas';
+  }
+
+  @override
+  String get movementRecording => 'Registrando mientras tu carta está sellada.';
+
+  @override
+  String get movementNotRecording =>
+      'Registro detenido o esperando una carta sellada y permiso de ubicación.';
+
+  @override
+  String get movementRefresh => 'Actualizar estado';
+
+  @override
+  String get movementStopTitle => '¿Detener y borrar los registros?';
+
+  @override
+  String get movementStopBody =>
+      'Se detendrá el registro de las cartas seleccionadas y se borrarán sus ubicaciones. Las cartas se conservarán.';
+
+  @override
+  String get movementStopAndDelete => 'Detener y borrar registros';
+
+  @override
+  String get memoriesTitle => 'Elige los registros para tu respuesta';
+
+  @override
+  String get memoriesPurpose =>
+      'Las fotos, imágenes de vídeos y registros de movimiento elegidos darán forma a la carta.';
+
+  @override
+  String get memoriesPrivacy =>
+      'Solo revisamos los elementos permitidos. Guardamos copias pequeñas en este dispositivo hasta que las borres o elimines la carta. No cambiamos los originales. Enviar a la IA requiere otro consentimiento.';
+
+  @override
+  String get memoriesLimited =>
+      'Acceso limitado: solo elegimos entre los elementos permitidos.';
+
+  @override
+  String get memoriesDenied =>
+      'Sin acceso a fotos, puedes preparar con tu carta y los registros de movimiento autorizados.';
+
+  @override
+  String get memoriesAutoSelect => 'Elegir fotos automáticamente';
+
+  @override
+  String get memoriesRescan => 'Volver a elegir';
+
+  @override
+  String get memoriesPermissions => 'Gestionar acceso a fotos';
+
+  @override
+  String get memoriesCancel => 'Cancelar selección';
+
+  @override
+  String memoriesSelected(int count) {
+    final intl.NumberFormat countNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString momentos guardados';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'No hay medios locales adecuados en estas fechas. Puedes continuar sin fotos.';
+
+  @override
+  String get memoriesPartial =>
+      'Algunos elementos se revisaron por muestreo o no estaban disponibles. Se omiten los que están solo en la nube. No es un registro completo del viaje.';
+
+  @override
+  String get memoriesVideoNote =>
+      'Los vídeos usan una sola imagen fija. No se analizan el vídeo ni el audio.';
+
+  @override
+  String get memoriesPrepare => 'Continuar con estos registros';
+
+  @override
+  String get memoriesPrepared => 'El material de tu respuesta está guardado.';
+
+  @override
+  String get memoriesTextOnly => 'Continuar sin fotos';
+
+  @override
+  String get memoriesClearBody =>
+      '¿Borrar estas copias y continuar sin fotos? Los originales no cambian.';
+
+  @override
+  String get memoriesAiPending =>
+      'Las respuestas con IA aún no están conectadas. Solo se guarda material localmente, sin enviarlo a la IA.';
+
+  @override
+  String get memoriesError =>
+      'No se pudo preparar. Revisa el acceso o vuelve a intentarlo.';
+
+  @override
+  String memoriesProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Revisando $doneString / $totalString';
+  }
+
+  @override
+  String get memoriesVideo => 'Imagen de vídeo';
+
+  @override
+  String get memoriesPhoto => 'Foto';
+
+  @override
+  String memoriesRemove(int index) {
+    final intl.NumberFormat indexNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String indexString = indexNumberFormat.format(index);
+
+    return 'Quitar momento $indexString';
+  }
+
+  @override
+  String get memoriesUnavailable => 'Imagen no disponible';
+
+  @override
+  String get replyRecordsStep => '1 · Elegir registros';
+
+  @override
+  String get replyPreparationStep => '2 · Preparar respuesta';
+
+  @override
+  String get replyPreparationTitle =>
+      'El material de tu respuesta está elegido';
+
+  @override
+  String get replyPreparationBody =>
+      'La IA usará estos registros para crear tu respuesta. Puedes cambiar la selección antes de generarla.';
+
+  @override
+  String get replyChangeRecords => 'Cambiar registros';
+
+  @override
+  String get replyFlowOrder => 'Elegir → Respuesta con IA → Leer carta';
+
+  @override
+  String get replyUseMovement => 'Incluir registros de movimiento';
+
+  @override
+  String get replyMovementPurpose =>
+      'Usa los movimientos guardados para esta carta. Enviarlos a la IA requiere otro consentimiento.';
+
+  @override
+  String get replyNoMovement => 'No hay movimientos guardados.';
+
+  @override
+  String get replyMovementExcluded => 'Registros de movimiento excluidos';
+
+  @override
+  String get recordsUsage => 'Acerca de estos registros';
+
+  @override
+  String get recordsGpsTitle => '¿Incluimos tu recorrido?';
+
+  @override
+  String get recordsGpsSubtitle =>
+      'Usa los movimientos guardados durante el viaje.';
+
+  @override
+  String get recordsGpsSaved => 'Movimientos guardados';
+
+  @override
+  String get recordsPhotosTitle => '¿Añadimos unas fotos?';
+
+  @override
+  String get recordsPhotosSubtitle =>
+      'Elegiremos momentos del viaje automáticamente.';
+
+  @override
+  String get recordsPhotosEmpty => 'No hay fotos en estas fechas.';
+
+  @override
+  String get recordsPhotosDenied =>
+      'El acceso a fotos está desactivado. Puedes seguir sin fotos.';
+
+  @override
+  String get recordsWithoutPhotosNext => 'Siguiente sin fotos';
+
+  @override
+  String get recordsPickPhotos => 'Elegir fotos';
+
+  @override
+  String get recordsConfirm => 'Confirmar selección';
+
+  @override
+  String get recordsConfirmTitle => '¿Guardamos estos momentos?';
+
+  @override
+  String get recordsConfirmSubtitle => 'Los usaremos junto con tu carta.';
+
+  @override
+  String get recordsTransferNote =>
+      'Enviar a la IA requiere otro consentimiento.';
+
+  @override
+  String get recordsEditGps => 'Cambiar movimientos';
+
+  @override
+  String get recordsEditPhotos => 'Cambiar fotos';
+
+  @override
+  String get recordsPhotoNotice => 'Elegir fotos de las fechas del viaje';
+
+  @override
+  String get recordsAllowPhotos => 'Aceptar y elegir fotos';
+
+  @override
+  String get recordsLimitedShort => 'Solo fotos permitidas';
+
+  @override
+  String get recordsPartialShort => 'Solo se revisó parte del contenido';
+
+  @override
+  String get recordsNoPhotos => 'Sin fotos';
 }

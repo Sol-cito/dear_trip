@@ -1,0 +1,3 @@
+"NSLocationWhenInUseUsageDescription" = "撰写旅行信需要位置权限。从封存到开启时间，Dear Trip会在应用关闭或未使用时记录位置，让你无需一直打开应用也能记录途经地区，为未来的回信提供参考。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "撰写旅行信需要位置权限。从封存到开启时间，Dear Trip会在应用关闭或未使用时记录位置，让你无需一直打开应用也能记录途经地区，为未来的回信提供参考。";
+"NSPhotoLibraryUsageDescription" = "请求访问照片，以自动挑选旅行日期内的照片和视频静态图作为回信素材。仅在设备查看已授权内容。不加照片也可继续。发送给AI需另行同意。";

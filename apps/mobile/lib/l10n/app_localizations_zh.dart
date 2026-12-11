@@ -324,11 +324,267 @@ class AppLocalizationsZh extends AppLocalizations {
   String countdownSeconds(String value) {
     return '$value秒';
   }
+
+  @override
+  String get movementConsentTitle => '让旅途足迹融入回信';
+
+  @override
+  String get movementConsentPurpose =>
+      '从封存到开启，即使应用关闭或未使用，我们也会记录位置，让你无需一直打开应用，也能将途经地区融入回信。';
+
+  @override
+  String get movementConsentStorage => '位置保存在此设备，直至你删除记录或信件。向AI发送移动摘要前会另行征求同意。';
+
+  @override
+  String get movementConsentLimits =>
+      '可随时在设置中停止并删除记录。大致位置也可使用。省电或应用停止可能造成记录缺失。';
+
+  @override
+  String get movementServicesOff => '请开启设备的位置服务。';
+
+  @override
+  String get movementBackgroundNeeded => '后台记录需要“始终允许”位置访问。如未出现权限窗口，请在系统设置中更改。';
+
+  @override
+  String get movementError => '无法读取或保存位置，请检查权限后重试。';
+
+  @override
+  String get movementChecking => '正在检查…';
+
+  @override
+  String get movementAgree => '同意并允许位置访问';
+
+  @override
+  String get movementOpenSettings => '打开位置权限设置';
+
+  @override
+  String get movementNotificationTitle => '正在记录旅途足迹';
+
+  @override
+  String get movementNotificationBody => '记录位置直至信件开启。可在应用中停止并删除。';
+
+  @override
+  String get movementRecords => '旅途移动记录';
+
+  @override
+  String movementSampleCount(int count) {
+    final intl.NumberFormat countNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '已保存$countString条位置记录';
+  }
+
+  @override
+  String get movementRecording => '等待封存的信件开启时记录位置。';
+
+  @override
+  String get movementNotRecording => '记录已停止，或正在等待封存的信件和位置权限。';
+
+  @override
+  String get movementRefresh => '刷新状态';
+
+  @override
+  String get movementStopTitle => '停止并删除移动记录？';
+
+  @override
+  String get movementStopBody => '将停止所选信件的位置记录并删除已保存的位置。信件会保留。';
+
+  @override
+  String get movementStopAndDelete => '停止并删除记录';
+
+  @override
+  String get memoriesTitle => '选择回信要用的记录';
+
+  @override
+  String get memoriesPurpose => '所选照片、视频静态图和移动记录将用于构成信件内容。';
+
+  @override
+  String get memoriesPrivacy =>
+      '只查看你授权的内容，并在此设备保存小型副本。删除副本或信件时会一并移除，不改动原件。发送给AI需另行同意。';
+
+  @override
+  String get memoriesLimited => '当前为部分访问权限，只会从已授权内容中挑选。';
+
+  @override
+  String get memoriesDenied => '不允许照片访问也可以用信件和已同意的移动记录准备素材。';
+
+  @override
+  String get memoriesAutoSelect => '自动挑选旅行照片';
+
+  @override
+  String get memoriesRescan => '重新挑选';
+
+  @override
+  String get memoriesPermissions => '管理照片权限';
+
+  @override
+  String get memoriesCancel => '取消挑选';
+
+  @override
+  String memoriesSelected(int count) {
+    final intl.NumberFormat countNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '已保留$countString个瞬间';
+  }
+
+  @override
+  String get memoriesEmpty => '此日期范围内没有合适的本地照片，可以不加照片继续。';
+
+  @override
+  String get memoriesPartial => '仅抽样查看了部分内容，或部分内容无法加载。仅在云端的内容会跳过，这不是完整的旅行记录。';
+
+  @override
+  String get memoriesVideoNote => '视频只使用一张静态图，不分析视频或声音。';
+
+  @override
+  String get memoriesPrepare => '使用这些记录继续';
+
+  @override
+  String get memoriesPrepared => '回信素材已保存。';
+
+  @override
+  String get memoriesTextOnly => '不加照片继续';
+
+  @override
+  String get memoriesClearBody => '删除这些副本并不加照片继续吗？原件保持不变。';
+
+  @override
+  String get memoriesAiPending => 'AI回信尚未接入。目前只在设备保存素材，不会发送给AI。';
+
+  @override
+  String get memoriesError => '无法准备素材，请检查权限或重试。';
+
+  @override
+  String memoriesProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '正在查看 $doneString / $totalString';
+  }
+
+  @override
+  String get memoriesVideo => '视频静态图';
+
+  @override
+  String get memoriesPhoto => '照片';
+
+  @override
+  String memoriesRemove(int index) {
+    final intl.NumberFormat indexNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String indexString = indexNumberFormat.format(index);
+
+    return '移除第$indexString个瞬间';
+  }
+
+  @override
+  String get memoriesUnavailable => '无法显示图片';
+
+  @override
+  String get replyRecordsStep => '1 · 选择记录';
+
+  @override
+  String get replyPreparationStep => '2 · 准备回信';
+
+  @override
+  String get replyPreparationTitle => '回信素材已选好';
+
+  @override
+  String get replyPreparationBody => '这些是AI生成回信时参考的记录。开始生成前，你可以更改选择。';
+
+  @override
+  String get replyChangeRecords => '重新选择记录';
+
+  @override
+  String get replyFlowOrder => '选择记录 → AI生成回信 → 阅读信件';
+
+  @override
+  String get replyUseMovement => '包含移动记录';
+
+  @override
+  String get replyMovementPurpose => '使用为这封信保存的移动记录。发送给AI需要另行同意。';
+
+  @override
+  String get replyNoMovement => '没有已保存的移动记录。';
+
+  @override
+  String get replyMovementExcluded => '不包含移动记录';
+
+  @override
+  String get recordsUsage => '记录使用说明';
+
+  @override
+  String get recordsGpsTitle => '加上旅行足迹吗？';
+
+  @override
+  String get recordsGpsSubtitle => '参考旅行期间保存的移动记录。';
+
+  @override
+  String get recordsGpsSaved => '已保存的移动记录';
+
+  @override
+  String get recordsPhotosTitle => '也加上照片吗？';
+
+  @override
+  String get recordsPhotosSubtitle => '我们会自动挑选旅行瞬间。';
+
+  @override
+  String get recordsPhotosEmpty => '这些日期没有找到照片。';
+
+  @override
+  String get recordsPhotosDenied => '照片访问已关闭，不加照片也可以继续。';
+
+  @override
+  String get recordsWithoutPhotosNext => '不加照片，下一步';
+
+  @override
+  String get recordsPickPhotos => '选择照片';
+
+  @override
+  String get recordsConfirm => '确认选择';
+
+  @override
+  String get recordsConfirmTitle => '保留这些瞬间吗？';
+
+  @override
+  String get recordsConfirmSubtitle => '与之前写下的信一起用于回信。';
+
+  @override
+  String get recordsTransferNote => '发送给AI之前会另行征求同意。';
+
+  @override
+  String get recordsEditGps => '重新选择移动记录';
+
+  @override
+  String get recordsEditPhotos => '重新选择照片';
+
+  @override
+  String get recordsPhotoNotice => '仅查看旅行日期内的照片';
+
+  @override
+  String get recordsAllowPhotos => '同意并选择照片';
+
+  @override
+  String get recordsLimitedShort => '仅使用已授权的照片';
+
+  @override
+  String get recordsPartialShort => '仅查看了部分记录';
+
+  @override
+  String get recordsNoPhotos => '不加照片';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
 class AppLocalizationsZhCn extends AppLocalizationsZh {
-  AppLocalizationsZhCn(): super('zh_CN');
+  AppLocalizationsZhCn() : super('zh_CN');
 
   @override
   String get appName => 'Dear Trip';
@@ -646,4 +902,260 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String countdownSeconds(String value) {
     return '$value秒';
   }
+
+  @override
+  String get movementConsentTitle => '让旅途足迹融入回信';
+
+  @override
+  String get movementConsentPurpose =>
+      '从封存到开启，即使应用关闭或未使用，我们也会记录位置，让你无需一直打开应用，也能将途经地区融入回信。';
+
+  @override
+  String get movementConsentStorage => '位置保存在此设备，直至你删除记录或信件。向AI发送移动摘要前会另行征求同意。';
+
+  @override
+  String get movementConsentLimits =>
+      '可随时在设置中停止并删除记录。大致位置也可使用。省电或应用停止可能造成记录缺失。';
+
+  @override
+  String get movementServicesOff => '请开启设备的位置服务。';
+
+  @override
+  String get movementBackgroundNeeded => '后台记录需要“始终允许”位置访问。如未出现权限窗口，请在系统设置中更改。';
+
+  @override
+  String get movementError => '无法读取或保存位置，请检查权限后重试。';
+
+  @override
+  String get movementChecking => '正在检查…';
+
+  @override
+  String get movementAgree => '同意并允许位置访问';
+
+  @override
+  String get movementOpenSettings => '打开位置权限设置';
+
+  @override
+  String get movementNotificationTitle => '正在记录旅途足迹';
+
+  @override
+  String get movementNotificationBody => '记录位置直至信件开启。可在应用中停止并删除。';
+
+  @override
+  String get movementRecords => '旅途移动记录';
+
+  @override
+  String movementSampleCount(int count) {
+    final intl.NumberFormat countNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '已保存$countString条位置记录';
+  }
+
+  @override
+  String get movementRecording => '等待封存的信件开启时记录位置。';
+
+  @override
+  String get movementNotRecording => '记录已停止，或正在等待封存的信件和位置权限。';
+
+  @override
+  String get movementRefresh => '刷新状态';
+
+  @override
+  String get movementStopTitle => '停止并删除移动记录？';
+
+  @override
+  String get movementStopBody => '将停止所选信件的位置记录并删除已保存的位置。信件会保留。';
+
+  @override
+  String get movementStopAndDelete => '停止并删除记录';
+
+  @override
+  String get memoriesTitle => '选择回信要用的记录';
+
+  @override
+  String get memoriesPurpose => '所选照片、视频静态图和移动记录将用于构成信件内容。';
+
+  @override
+  String get memoriesPrivacy =>
+      '只查看你授权的内容，并在此设备保存小型副本。删除副本或信件时会一并移除，不改动原件。发送给AI需另行同意。';
+
+  @override
+  String get memoriesLimited => '当前为部分访问权限，只会从已授权内容中挑选。';
+
+  @override
+  String get memoriesDenied => '不允许照片访问也可以用信件和已同意的移动记录准备素材。';
+
+  @override
+  String get memoriesAutoSelect => '自动挑选旅行照片';
+
+  @override
+  String get memoriesRescan => '重新挑选';
+
+  @override
+  String get memoriesPermissions => '管理照片权限';
+
+  @override
+  String get memoriesCancel => '取消挑选';
+
+  @override
+  String memoriesSelected(int count) {
+    final intl.NumberFormat countNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '已保留$countString个瞬间';
+  }
+
+  @override
+  String get memoriesEmpty => '此日期范围内没有合适的本地照片，可以不加照片继续。';
+
+  @override
+  String get memoriesPartial => '仅抽样查看了部分内容，或部分内容无法加载。仅在云端的内容会跳过，这不是完整的旅行记录。';
+
+  @override
+  String get memoriesVideoNote => '视频只使用一张静态图，不分析视频或声音。';
+
+  @override
+  String get memoriesPrepare => '使用这些记录继续';
+
+  @override
+  String get memoriesPrepared => '回信素材已保存。';
+
+  @override
+  String get memoriesTextOnly => '不加照片继续';
+
+  @override
+  String get memoriesClearBody => '删除这些副本并不加照片继续吗？原件保持不变。';
+
+  @override
+  String get memoriesAiPending => 'AI回信尚未接入。目前只在设备保存素材，不会发送给AI。';
+
+  @override
+  String get memoriesError => '无法准备素材，请检查权限或重试。';
+
+  @override
+  String memoriesProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '正在查看 $doneString / $totalString';
+  }
+
+  @override
+  String get memoriesVideo => '视频静态图';
+
+  @override
+  String get memoriesPhoto => '照片';
+
+  @override
+  String memoriesRemove(int index) {
+    final intl.NumberFormat indexNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String indexString = indexNumberFormat.format(index);
+
+    return '移除第$indexString个瞬间';
+  }
+
+  @override
+  String get memoriesUnavailable => '无法显示图片';
+
+  @override
+  String get replyRecordsStep => '1 · 选择记录';
+
+  @override
+  String get replyPreparationStep => '2 · 准备回信';
+
+  @override
+  String get replyPreparationTitle => '回信素材已选好';
+
+  @override
+  String get replyPreparationBody => '这些是AI生成回信时参考的记录。开始生成前，你可以更改选择。';
+
+  @override
+  String get replyChangeRecords => '重新选择记录';
+
+  @override
+  String get replyFlowOrder => '选择记录 → AI生成回信 → 阅读信件';
+
+  @override
+  String get replyUseMovement => '包含移动记录';
+
+  @override
+  String get replyMovementPurpose => '使用为这封信保存的移动记录。发送给AI需要另行同意。';
+
+  @override
+  String get replyNoMovement => '没有已保存的移动记录。';
+
+  @override
+  String get replyMovementExcluded => '不包含移动记录';
+
+  @override
+  String get recordsUsage => '记录使用说明';
+
+  @override
+  String get recordsGpsTitle => '加上旅行足迹吗？';
+
+  @override
+  String get recordsGpsSubtitle => '参考旅行期间保存的移动记录。';
+
+  @override
+  String get recordsGpsSaved => '已保存的移动记录';
+
+  @override
+  String get recordsPhotosTitle => '也加上照片吗？';
+
+  @override
+  String get recordsPhotosSubtitle => '我们会自动挑选旅行瞬间。';
+
+  @override
+  String get recordsPhotosEmpty => '这些日期没有找到照片。';
+
+  @override
+  String get recordsPhotosDenied => '照片访问已关闭，不加照片也可以继续。';
+
+  @override
+  String get recordsWithoutPhotosNext => '不加照片，下一步';
+
+  @override
+  String get recordsPickPhotos => '选择照片';
+
+  @override
+  String get recordsConfirm => '确认选择';
+
+  @override
+  String get recordsConfirmTitle => '保留这些瞬间吗？';
+
+  @override
+  String get recordsConfirmSubtitle => '与之前写下的信一起用于回信。';
+
+  @override
+  String get recordsTransferNote => '发送给AI之前会另行征求同意。';
+
+  @override
+  String get recordsEditGps => '重新选择移动记录';
+
+  @override
+  String get recordsEditPhotos => '重新选择照片';
+
+  @override
+  String get recordsPhotoNotice => '仅查看旅行日期内的照片';
+
+  @override
+  String get recordsAllowPhotos => '同意并选择照片';
+
+  @override
+  String get recordsLimitedShort => '仅使用已授权的照片';
+
+  @override
+  String get recordsPartialShort => '仅查看了部分记录';
+
+  @override
+  String get recordsNoPhotos => '不加照片';
 }

@@ -59,3 +59,16 @@ Notification verification: automated state, permission, adapter, migration and w
 Open Settings and turn on **Developer test · Open 5 minutes after sealing**, then create or resume a draft and seal it. The saved opening instant and its real local notification are set to five minutes after sealing. Allow notifications, leave reminders enabled and put the app in the background to observe delivery. Android's inexact alarms may arrive later than the requested time; this setting cannot guarantee delivery within five minutes.
 
 The switch defaults to off, is session-only and is absent from profile/release builds. It applies only when sealing a new letter; existing sealed letters keep their saved opening instant. A test letter's saved five-minute instant and its OS registration survive an app restart even though the switch resets to off. Turn the switch off to return newly sealed letters to the trip-date schedule.
+
+### Movement consent and local recording
+
+The production entry point now enables location consent at the letter editor. App launch does not request location. Writing requires the in-app disclosure plus foreground/background permission and enabled location services; denied users can still access the collection, access existing unlocked travel records and delete content. Native permission dialogs and the disclosure are localized. If the OS blocks another prompt, use the settings link.
+
+Recording begins only after a consented draft is sealed, ends at the saved opening instant, and uses one shared platform stream for overlapping letters. Coordinates remain in SQLite. Settings and sealed envelopes show record counts and allow confirmed stop/deletion. Existing sealed letters are not tracked retroactively. AI upload, reverse geocoding and movement-derived replies are not implemented.
+
+Android uses a location foreground service with a persistent notification; iOS enables background location updates with Always authorization. This is not an uninterrupted tracker across force-stop, process death or reboot. Open the app to resume an eligible session; OS battery controls can cause gaps. Actual physical-device permissions, delivery, movement, battery and backup behavior still need verification. The mandatory-location product decision also remains subject to store review. See [movement consent and recording](docs/decisions/0011-movement-consent-and-recording.md).
+
+The movement disclosure uses a scrollable explanation with a fixed bottom action area. Permission/settings actions share a single primary button, and the user can return without granting access.
+
+
+The local travel-media adapters, bounded curation, private derivative storage and reply-material repository are available as a data-layer foundation. The unlocked record-selection UI follows in the next commit. No live AI request is enabled.

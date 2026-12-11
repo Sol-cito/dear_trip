@@ -52,11 +52,65 @@ class NotificationSettingsRecords extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+class MovementConsentRecords extends Table {
+  TextColumn get tripId => text()();
+  IntColumn get version => integer()();
+  DateTimeColumn get acceptedAtUtc => dateTime()();
+  DateTimeColumn get sealedAtUtc => dateTime().nullable()();
+  BoolColumn get stopped => boolean().withDefault(const Constant(false))();
+  @override
+  Set<Column> get primaryKey => {tripId};
+}
+
+class MovementSampleRecords extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get tripId => text()();
+  IntColumn get observedAtMillis => integer()();
+  RealColumn get latitude => real()();
+  RealColumn get longitude => real()();
+  RealColumn get accuracyMeters => real()();
+  BoolColumn get simulated => boolean()();
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {tripId, observedAtMillis},
+  ];
+}
+
+// One saved, reviewable selection per unlocked letter. JSON is a versioned local
+// contract; no library identifiers, original paths, or original media are saved.
+class MemoryDraftRecords extends Table {
+  TextColumn get tripId => text()();
+  TextColumn get pendingToken => text().nullable()();
+  TextColumn get batchId => text().nullable()();
+  TextColumn get selectionJson => text().withDefault(const Constant('[]'))();
+  BoolColumn get includeMovement =>
+      boolean().withDefault(const Constant(true))();
+  TextColumn get access => text().withDefault(const Constant('none'))();
+  IntColumn get examined => integer().withDefault(const Constant(0))();
+  IntColumn get available => integer().withDefault(const Constant(0))();
+  BoolColumn get partial => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get preparedAtUtc => dateTime().nullable()();
+  @override
+  Set<Column> get primaryKey => {tripId};
+}
+
+// Deletion is durable across an interrupted scan, replacement, or trip deletion.
+class MemoryCleanupRecords extends Table {
+  TextColumn get relativePath => text()();
+  TextColumn get state => text().withDefault(const Constant('obsolete'))();
+  @override
+  Set<Column> get primaryKey => {relativePath};
+}
+
 @DriftDatabase(
   tables: [
     TripRecords,
     OpeningNotificationRecords,
     NotificationSettingsRecords,
+    MovementConsentRecords,
+    MovementSampleRecords,
+    MemoryDraftRecords,
+    MemoryCleanupRecords,
   ],
 )
 class DearTripDatabase extends _$DearTripDatabase {
@@ -65,7 +119,7 @@ class DearTripDatabase extends _$DearTripDatabase {
   DearTripDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -83,6 +137,23 @@ class DearTripDatabase extends _$DearTripDatabase {
         await migrator.addColumn(tripRecords, tripRecords.openedAtUtc);
         await migrator.createTable(openingNotificationRecords);
         await migrator.createTable(notificationSettingsRecords);
+      }
+      if (from < 4) {
+        await migrator.createTable(movementConsentRecords);
+        await migrator.createTable(movementSampleRecords);
+      }
+      if (from < 5) {
+        await migrator.createTable(memoryDraftRecords);
+        await migrator.createTable(memoryCleanupRecords);
+      } else if (from < 6) {
+        await migrator.addColumn(
+          memoryDraftRecords,
+          memoryDraftRecords.includeMovement,
+        );
+        // Existing saved copies survive; ask users to review the new GPS choice.
+        await customStatement(
+          'UPDATE memory_draft_records SET prepared_at_utc = NULL',
+        );
       }
     },
   );

@@ -24,7 +24,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyCollection => 'Your correspondence will appear here.';
 
   @override
-  String get setupOnly => 'Project setup is complete. Journey creation arrives in the next milestone.';
+  String get setupOnly =>
+      'Project setup is complete. Journey creation arrives in the next milestone.';
 
   @override
   String get settings => 'Settings';
@@ -33,7 +34,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
-  String get localFirstNotice => 'Your journeys will be stored on this device. AI and purchases are disabled during setup.';
+  String get localFirstNotice =>
+      'Your journeys will be stored on this device. AI and purchases are disabled during setup.';
 
   @override
   String get writeFirstLetter => 'Write my first letter';
@@ -100,7 +102,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sealWarning => 'Once sealed, you cannot read or edit this letter until the opening time.';
+  String get sealWarning =>
+      'Once sealed, you cannot read or edit this letter until the opening time.';
 
   @override
   String letterError(int limit) {
@@ -114,7 +117,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sealConfirmTitle => 'Put this letter in its envelope?';
 
   @override
-  String get sealConfirmBody => 'You cannot read or edit it until the chosen opening time.';
+  String get sealConfirmBody =>
+      'You cannot read or edit it until the chosen opening time.';
 
   @override
   String get tripUnavailable => 'This letter is unavailable.';
@@ -158,7 +162,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get automaticOpeningNote => 'Your letter will stay sealed until after your trip.';
+  String get automaticOpeningNote =>
+      'Your letter will stay sealed until after your trip.';
 
   @override
   String tripStep(int step) {
@@ -209,13 +214,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get citySearchHint => 'Search cities';
 
   @override
-  String get cityOptionalHint => 'Choose a city from the list, or leave it blank to travel to the country.';
+  String get cityOptionalHint =>
+      'Choose a city from the list, or leave it blank to travel to the country.';
 
   @override
   String get clearCity => 'Clear city';
 
   @override
-  String get destinationSelectionRequired => 'Choose a country from the list. Choose a city from the list or leave the city blank.';
+  String get destinationSelectionRequired =>
+      'Choose a country from the list. Choose a city from the list or leave the city blank.';
 
   @override
   String get destinationLoadError => 'Could not load destinations.';
@@ -263,19 +270,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openingNotificationChannel => 'Letter openings';
 
   @override
-  String get openingNotificationDescription => 'Reminders when your letters are ready to open';
+  String get openingNotificationDescription =>
+      'Reminders when your letters are ready to open';
 
   @override
   String get openingReminder => 'Opening reminders';
 
   @override
-  String get openingReminderHint => 'We’ll remind you when your letter is ready.';
+  String get openingReminderHint =>
+      'We’ll remind you when your letter is ready.';
 
   @override
   String get notificationOfferTitle => 'Shall we remind you?';
 
   @override
-  String get notificationOfferBody => 'Allow notifications to hear when your letter opens. If permission is blocked, you can enable it in system settings.';
+  String get notificationOfferBody =>
+      'Allow notifications to hear when your letter opens. If permission is blocked, you can enable it in system settings.';
 
   @override
   String get allowNotifications => 'Allow notifications';
@@ -284,7 +294,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationLater => 'Later';
 
   @override
-  String get notificationAccessOff => 'Notifications are off in system settings.';
+  String get notificationAccessOff =>
+      'Notifications are off in system settings.';
 
   @override
   String get notificationSettings => 'Notification settings';
@@ -293,7 +304,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationRetry => 'Retry';
 
   @override
-  String get notificationError => 'Couldn’t update reminders. Please try again.';
+  String get notificationError =>
+      'Couldn’t update reminders. Please try again.';
 
   @override
   String get hideDestination => 'Hide destination in notifications';
@@ -302,13 +314,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openedLetter => 'Your letter is open';
 
   @override
-  String get openedLetterNext => 'Keep this greeting close. Adding memories and receiving a reply will be available in a later update.';
+  String get openedLetterNext =>
+      'Keep this greeting close. Adding memories and receiving a reply will be available in a later update.';
 
   @override
-  String get fiveMinuteOpeningTest => 'Developer test · Open 5 minutes after sealing';
+  String get fiveMinuteOpeningTest =>
+      'Developer test · Open 5 minutes after sealing';
 
   @override
-  String get fiveMinuteOpeningTestHint => 'Applies to newly sealed letters · The OS may delay notifications.';
+  String get fiveMinuteOpeningTestHint =>
+      'Applies to newly sealed letters · The OS may delay notifications.';
 
   @override
   String countdownHours(String value) {
@@ -324,4 +339,279 @@ class AppLocalizationsEn extends AppLocalizations {
   String countdownSeconds(String value) {
     return '${value}s';
   }
+
+  @override
+  String get movementConsentTitle => 'Bring your journey into the reply';
+
+  @override
+  String get movementConsentPurpose =>
+      'From sealing until opening, we record location even when the app is closed or not in use. This helps include the places you travel through without keeping the app open.';
+
+  @override
+  String get movementConsentStorage =>
+      'Locations stay on this device until you delete the records or letter. Sending a movement summary to AI needs separate consent.';
+
+  @override
+  String get movementConsentLimits =>
+      'Stop and delete records anytime in Settings. Approximate location works too. Battery saving or a stopped app can cause gaps.';
+
+  @override
+  String get movementServicesOff => 'Turn on location services to continue.';
+
+  @override
+  String get movementBackgroundNeeded =>
+      'Background recording needs “Allow all the time” / “Always” access. Enable it in system settings if the prompt is unavailable.';
+
+  @override
+  String get movementError =>
+      'Couldn’t access or save location. Check permissions and try again.';
+
+  @override
+  String get movementChecking => 'Checking…';
+
+  @override
+  String get movementAgree => 'Agree and allow location';
+
+  @override
+  String get movementOpenSettings => 'Open location permissions';
+
+  @override
+  String get movementNotificationTitle => 'Recording your journey';
+
+  @override
+  String get movementNotificationBody =>
+      'Location is recorded until your sealed letters open. Stop and delete records in the app.';
+
+  @override
+  String get movementRecords => 'Journey records';
+
+  @override
+  String movementSampleCount(int count) {
+    final intl.NumberFormat countNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString location records saved';
+  }
+
+  @override
+  String get movementRecording => 'Recording while your sealed letter waits.';
+
+  @override
+  String get movementNotRecording =>
+      'Recording is stopped or waiting for an eligible letter and location permission.';
+
+  @override
+  String get movementRefresh => 'Refresh status';
+
+  @override
+  String get movementStopTitle => 'Stop and delete movement records?';
+
+  @override
+  String get movementStopBody =>
+      'Recording for the selected letter(s) will stop and their saved locations will be deleted. Your letters stay saved.';
+
+  @override
+  String get movementStopAndDelete => 'Stop and delete records';
+
+  @override
+  String get memoriesTitle => 'Choose records for your reply';
+
+  @override
+  String get memoriesPurpose =>
+      'Your chosen photos, video stills and movement records will shape the letter and its contents.';
+
+  @override
+  String get memoriesPrivacy =>
+      'Only the library access you allow is used. Small copies stay on this device until you remove them or delete the letter. Originals stay unchanged. AI transfer needs separate consent.';
+
+  @override
+  String get memoriesLimited =>
+      'Limited access: we can choose only from the items you allow.';
+
+  @override
+  String get memoriesDenied =>
+      'Photo access is off. You can still prepare from your letter and permitted movement records.';
+
+  @override
+  String get memoriesAutoSelect => 'Auto-select travel memories';
+
+  @override
+  String get memoriesRescan => 'Choose again';
+
+  @override
+  String get memoriesPermissions => 'Manage photo access';
+
+  @override
+  String get memoriesCancel => 'Cancel selection';
+
+  @override
+  String memoriesSelected(int count) {
+    final intl.NumberFormat countNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString moments kept';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'No suitable local media found in these dates. You can continue without photos.';
+
+  @override
+  String get memoriesPartial =>
+      'Some items were sampled or unavailable. Cloud-only items are skipped. These are suggestions, not a complete travel record.';
+
+  @override
+  String get memoriesVideoNote =>
+      'Videos use one still image; video and audio are not analyzed.';
+
+  @override
+  String get memoriesPrepare => 'Continue with these records';
+
+  @override
+  String get memoriesPrepared => 'Your reply materials are saved.';
+
+  @override
+  String get memoriesTextOnly => 'Continue without photos';
+
+  @override
+  String get memoriesClearBody =>
+      'Delete these saved copies and prepare without photos? Your originals stay unchanged.';
+
+  @override
+  String get memoriesAiPending =>
+      'AI replies are not connected yet. This saves materials locally and sends nothing to AI.';
+
+  @override
+  String get memoriesError =>
+      'Couldn’t prepare memories. Check access or try again.';
+
+  @override
+  String memoriesProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Reviewing $doneString / $totalString';
+  }
+
+  @override
+  String get memoriesVideo => 'Video still';
+
+  @override
+  String get memoriesPhoto => 'Photo';
+
+  @override
+  String memoriesRemove(int index) {
+    final intl.NumberFormat indexNumberFormat = intl
+        .NumberFormat.decimalPattern(localeName);
+    final String indexString = indexNumberFormat.format(index);
+
+    return 'Remove moment $indexString';
+  }
+
+  @override
+  String get memoriesUnavailable => 'Image unavailable';
+
+  @override
+  String get replyRecordsStep => '1 · Choose records';
+
+  @override
+  String get replyPreparationStep => '2 · Prepare your reply';
+
+  @override
+  String get replyPreparationTitle => 'Your reply materials are selected';
+
+  @override
+  String get replyPreparationBody =>
+      'These are the records to use when AI creates your reply. You can change your selection before continuing to generation.';
+
+  @override
+  String get replyChangeRecords => 'Change records';
+
+  @override
+  String get replyFlowOrder => 'Choose records → AI reply → Read letter';
+
+  @override
+  String get replyUseMovement => 'Include movement records';
+
+  @override
+  String get replyMovementPurpose =>
+      'Use the movement records saved for this letter. Sending them to AI requires separate consent.';
+
+  @override
+  String get replyNoMovement => 'No movement records saved.';
+
+  @override
+  String get replyMovementExcluded => 'Movement records excluded';
+
+  @override
+  String get recordsUsage => 'About these records';
+
+  @override
+  String get recordsGpsTitle => 'Bring your journey along?';
+
+  @override
+  String get recordsGpsSubtitle => 'Use the movement saved during your trip.';
+
+  @override
+  String get recordsGpsSaved => 'Saved movement records';
+
+  @override
+  String get recordsPhotosTitle => 'Add a few moments?';
+
+  @override
+  String get recordsPhotosSubtitle => 'We’ll find moments from your trip.';
+
+  @override
+  String get recordsPhotosEmpty => 'No photos found for these dates.';
+
+  @override
+  String get recordsPhotosDenied =>
+      'Photo access is off. You can continue without photos.';
+
+  @override
+  String get recordsWithoutPhotosNext => 'Next without photos';
+
+  @override
+  String get recordsPickPhotos => 'Choose photos';
+
+  @override
+  String get recordsConfirm => 'Confirm selection';
+
+  @override
+  String get recordsConfirmTitle => 'Keep these moments?';
+
+  @override
+  String get recordsConfirmSubtitle =>
+      'We’ll use them with the letter you wrote.';
+
+  @override
+  String get recordsTransferNote => 'Sending to AI requires separate consent.';
+
+  @override
+  String get recordsEditGps => 'Change movement selection';
+
+  @override
+  String get recordsEditPhotos => 'Change photo selection';
+
+  @override
+  String get recordsPhotoNotice => 'Choose from your travel dates';
+
+  @override
+  String get recordsAllowPhotos => 'Agree and choose photos';
+
+  @override
+  String get recordsLimitedShort => 'Selected photos only';
+
+  @override
+  String get recordsPartialShort => 'Not every item was reviewed';
+
+  @override
+  String get recordsNoPhotos => 'No photos';
 }
